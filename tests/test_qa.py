@@ -91,7 +91,7 @@ def test_answer_audio_is_made_once_however_often_it_is_requested(web, monkeypatc
     web, store, tok = web
     calls = []
 
-    def fake_speak(text, out, usage=None, stage="tts"):
+    def fake_speak(text, out, usage=None, stage="tts", retries=2):
         calls.append(text)
         time.sleep(0.3)
         Path(out).parent.mkdir(parents=True, exist_ok=True)

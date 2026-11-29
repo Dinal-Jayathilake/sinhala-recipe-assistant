@@ -1,8 +1,14 @@
-"""Sinhala audio with Gemini TTS (ADR-0005): one clip for the intro + ingredients, one per step."""
+"""Sinhala audio with Gemini TTS (ADR-0005): one clip for the intro + ingredients, one per step.
+
+Every clip is heard back before it is kept (ADR-0013): a text model transcribes it and the clip is recorded again
+when the transcript is too far from the script. In a 20-clip listen test, gemini-3.8-flash-tts put an invented
+sentence in front of the text in 2 clips and read 460 as 140 in a third.
+"""
 from __future__ import annotations
 
 import logging
 import os
+import re
 import subprocess
 import tempfile
 import threading
@@ -24,6 +30,12 @@ WORKERS = int(os.environ.get("TTS_WORKERS", "3"))
 # instruction aloud...") before the answer. The text is therefore sent on its own. TTS_STYLE is for experiments only:
 # anything set there is spoken whenever the model takes it as text.
 STYLE = os.environ.get("TTS_STYLE", "").strip()
+# Hear-back check: off with TTS_VERIFY=0. MAX_CER is the share of Sinhala letters the transcript may get wrong; good
+# clips came back at 0 to 0.06, the wrong number at 0.12, invented sentences at 0.5 and above.
+VERIFY = os.environ.get("TTS_VERIFY", "1") != "0"
+MAX_CER = float(os.environ.get("TTS_MAX_CER", "0.1"))
+LISTEN_PROMPT = ("Transcribe this Sinhala speech exactly as spoken, in Sinhala script, numbers written as words the "
+                 "way they are said. Output only the transcript.")
 
 
 def _write_once(data: bytes, out: Path) -> None:
@@ -36,32 +48,85 @@ def _write_once(data: bytes, out: Path) -> None:
     os.replace(tmp, out)
 
 
-def _pcm_to_mp3(pcm: bytes, out: Path, rate: int = 24000) -> None:
+def _pcm_to_mp3(pcm: bytes, rate: int = 24000) -> bytes:
     r = subprocess.run(
         ["ffmpeg", "-loglevel", "error", "-f", "s16le", "-ar", str(rate), "-ac", "1", "-i", "pipe:0",
          "-codec:a", "libmp3lame", "-b:a", "48k", "-f", "mp3", "pipe:1"],
         input=pcm, capture_output=True, check=True,
     )
-    _write_once(r.stdout, out)
+    return r.stdout
 
 
-def speak(text: str, out: Path, usage: Usage | None = None, stage: str = "tts") -> Path:
+def norm(s: str) -> str:
+    """Sinhala letters and signs only (drops spaces, punctuation, digits, ZWJ): compares what is said, not layout."""
+    return "".join(ch for ch in s if 0x0D80 <= ord(ch) <= 0x0DFF)
+
+
+def cer(ref: str, hyp: str) -> float:
+    """Character error rate of hyp against ref, on Sinhala letters only."""
+    a, b = norm(ref), norm(hyp)
+    if not a:
+        return 0.0 if not b else 1.0
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i] + [0] * len(b)
+        for j, cb in enumerate(b, 1):
+            cur[j] = min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb))
+        prev = cur
+    return round(prev[-1] / len(a), 3)
+
+
+def hear(mp3: bytes, usage: Usage | None = None, stage: str = "listen") -> str:
+    """What a listener would hear: a text model's transcript of the clip."""
+    contents = types.Content(role="user", parts=[
+        types.Part(inline_data=types.Blob(mime_type="audio/mp3", data=mp3)), types.Part(text=LISTEN_PROMPT)])
+    resp, _ = generate(stage, contents, usage=usage)
+    return re.sub(r"\s+", " ", (resp.text or "").strip())
+
+
+def _record(prompt: str, usage: Usage | None, stage: str) -> bytes:
     cfg = {
         "response_modalities": ["AUDIO"],
         "speech_config": types.SpeechConfig(
             voice_config=types.VoiceConfig(prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=VOICE))
         ),
     }
-    text = spell_out(text)
     # models=None: the stage name ("tts-3", "tts-intro", "tts-qa") selects the TTS chain (TTS_MODELS)
-    prompt = f"{STYLE}\n\n{text}" if STYLE else text
     resp, model = generate(stage, prompt, usage=usage, config_extra=cfg, attempts_per_model=3)
     part = resp.candidates[0].content.parts[0]
     rate = 24000
     mt = part.inline_data.mime_type or ""
     if "rate=" in mt:
         rate = int(mt.split("rate=")[1].split(";")[0])
-    _pcm_to_mp3(part.inline_data.data, out, rate)
+    return _pcm_to_mp3(part.inline_data.data, rate)
+
+
+def speak(text: str, out: Path, usage: Usage | None = None, stage: str = "tts", retries: int = 2) -> Path:
+    """Record text to out. Unless VERIFY is off, each take is heard back and up to `retries` more are recorded
+    while the transcript is too far from the script; the closest take is kept. If the check itself fails (no
+    transcript), the take is kept as it is: a clip that may be fine beats no clip."""
+    text = spell_out(text)
+    prompt = f"{STYLE}\n\n{text}" if STYLE else text
+    best: tuple[float, bytes] | None = None
+    for take in range(1 + (retries if VERIFY else 0)):
+        mp3 = _record(prompt, usage, stage)
+        if not VERIFY:
+            best = (0.0, mp3)
+            break
+        try:
+            score = cer(text, hear(mp3, usage, stage=f"listen-{stage}"))
+        except Exception as e:  # noqa: BLE001
+            log.warning("%s: could not hear the clip back (%s); keeping it", stage, str(e)[:120])
+            best = best or (0.0, mp3)
+            break
+        if best is None or score < best[0]:
+            best = (score, mp3)
+        if score <= MAX_CER:
+            break
+        log.warning("%s: take %d heard back %.0f%% off the script, recording again", stage, take + 1, score * 100)
+    if best[0] > MAX_CER:
+        log.warning("%s: kept the closest take, still %.0f%% off", stage, best[0] * 100)
+    _write_once(best[1], out)
     return out
 
 

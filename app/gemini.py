@@ -18,9 +18,11 @@ log = logging.getLogger("gemini")
 
 # Each stage has its own fallback chain (first model that answers wins) and thinking level. Defaults come from the
 # model benchmark (bench/REPORT.md, ADR-0010). The stage is picked from the name passed to generate():
-# "extract", "extract-fix" -> extract; "adapt", "adapt-fix1" -> adapt; "qa", "qa-hear" -> qa; "tts-3" -> tts.
-# Override with env vars, comma separated: EXTRACT_MODELS, ADAPT_MODELS, QA_MODELS, TTS_MODELS. A more specific
-# name wins when set, e.g. TTS_QA_MODELS for the spoken Q&A answers ("tts-qa") or ADAPT_FIX_MODELS for fix rounds.
+# "extract", "extract-fix" -> extract; "adapt", "adapt-fix1" -> adapt; "qa", "qa-hear" -> qa; "tts-3" -> tts;
+# "listen-tts-3" -> listen (hearing a clip back, voice.hear).
+# Override with env vars, comma separated: EXTRACT_MODELS, ADAPT_MODELS, QA_MODELS, TTS_MODELS, LISTEN_MODELS.
+# A more specific name wins when set, e.g. TTS_QA_MODELS for the spoken Q&A answers ("tts-qa") or ADAPT_FIX_MODELS
+# for fix rounds.
 # TEXT_MODELS (older setting) still works: it applies to every text stage that has no stage-specific variable.
 DEFAULT_TEXT_MODELS = ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.5-flash"]
 DEFAULT_MODELS = {
@@ -40,7 +42,7 @@ DEFAULT_MODELS = {
 # The most specific name wins: stage "adapt-fix2" reads ADAPT_FIX_THINKING, then ADAPT_THINKING.
 # qa=low: same judged answer quality, scale_recipe still called, about half the wait. adapt_fix=low: a fix round
 # only corrects listed problems; low thinking fixed 5 of 5 in one round, about 15 s faster.
-DEFAULT_THINKING: dict[str, str] = {"qa": "low", "adapt_fix": "low"}
+DEFAULT_THINKING: dict[str, str] = {"qa": "low", "adapt_fix": "low", "listen": "low"}
 THINKING_LEVELS = {"minimal", "low", "medium", "high", "xhigh"}
 
 
@@ -51,7 +53,7 @@ def _env_list(name: str) -> Optional[list[str]]:
 
 def stage_kind(stage: str) -> Optional[str]:
     s = stage.lower()
-    return next((k for k in ("extract", "adapt", "qa", "tts") if s.startswith(k)), None)
+    return next((k for k in ("extract", "adapt", "qa", "tts", "listen") if s.startswith(k)), None)
 
 
 def models_for(stage: str) -> list[str]:

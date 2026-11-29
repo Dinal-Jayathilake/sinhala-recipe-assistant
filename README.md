@@ -34,8 +34,9 @@ Each stage has its own model fallback chain and thinking level (defaults in `app
 | Adapt (Sinhala) | gemini-4-hydrogen, 3.8-flash, 3.7-flash | default; fix rounds `low` | `ADAPT_MODELS`, `ADAPT_THINKING`, `ADAPT_FIX_THINKING` |
 | Q&A | gemini-3.8-flash, 3.7-flash, 3.5-flash | `low` | `QA_MODELS`, `QA_THINKING` |
 | Voice (TTS) | gemini-3.8-flash-tts, 3.1-flash-tts-preview, 2.5-flash-preview-tts, 2.5-pro-preview-tts | none | `TTS_MODELS`, `TTS_QA_MODELS`, `TTS_WORKERS` |
+| Hearing each clip back | gemini-3.8-flash, 3.7-flash, 3.5-flash | `low` | `LISTEN_MODELS`, `TTS_VERIFY`, `TTS_MAX_CER` |
 
-The stage comes from the name the code passes to `generate()` (`extract`, `adapt-fix1`, `qa`, `tts-3`, ...), and the most specific variable wins (`TTS_QA_MODELS` before `TTS_MODELS`). `TEXT_MODELS` still works as a fallback for all text stages. TTS models have small daily request quotas (100/day for gemini-3.8-flash-tts on Tier 1, about 7 recipes): when a model returns a per-day 429 the app moves to the next model at once and skips it until the quota resets, so keep every working TTS model in `TTS_MODELS`.
+The stage comes from the name the code passes to `generate()` (`extract`, `adapt-fix1`, `qa`, `tts-3`, ...), and the most specific variable wins (`TTS_QA_MODELS` before `TTS_MODELS`). `TEXT_MODELS` still works as a fallback for all text stages. TTS models have small daily request quotas (100/day for gemini-3.8-flash-tts on Tier 1, about 7 recipes): when a model returns a per-day 429 the app moves to the next model at once and skips it until the quota resets, so keep every working TTS model in `TTS_MODELS`. Every clip is transcribed back and recorded again if it is more than 10% off the script ([ADR-0013](docs/decisions/0013-hear-every-clip-back.md)); `TTS_VERIFY=0` turns that off.
 
 Rerun the model benchmark with `BENCH_ENV_FILE=.env python3 -m bench.run_extract` (and `run_adapt`, `run_qa`, `run_tts`, `run_e2e`); see `bench/REPORT.md`.
 

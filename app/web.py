@@ -227,7 +227,7 @@ def ensure_qa_audio(token: str, qid: int, text: str) -> threading.Event:
 
     def run():
         try:
-            voice.speak(text, _qa_mp3(token, qid), stage="tts-qa")
+            voice.speak(text, _qa_mp3(token, qid), stage="tts-qa", retries=1)  # one re-take: the chef is waiting
         except Exception:
             log.exception("qa audio failed for %s/%s", token, qid)
             with _qa_audio_lock:
