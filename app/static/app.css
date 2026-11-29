@@ -501,15 +501,6 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 .step-tools .play.is-playing .disc, .step-tools .play.is-paused .disc, .step-tools .play.is-loading .disc { background-color: var(--accent); color: var(--on-accent); }
 .step-tools .play .lbl { font-size: var(--fs-lg); }
 .step-tools .seek { flex: 1 1 100%; margin-top: calc(-1 * var(--sp-2)); }
-.timer { display: inline-flex; align-items: center; gap: var(--sp-3); height: var(--ctl-xl); padding: 0 var(--sp-5) 0 var(--sp-1); border-radius: var(--pill); background-color: var(--surface); box-shadow: inset 0 0 0 1.5px var(--border-control); color: var(--text); touch-action: manipulation; }
-.t-ring { width: var(--ctl-lg); height: var(--ctl-lg); flex: none; display: grid; place-items: center; border-radius: 50%; background-color: var(--surface-2); }
-.t-ring .i { width: 22px; height: 22px; }
-.t-act { font-weight: 700; font-size: var(--fs-md); }
-.t-left { font: italic 400 var(--fs-2xl)/1 var(--f-flair); font-variant-numeric: tabular-nums; }
-.timer.is-running .t-ring { background-color: var(--accent-subtle); color: var(--accent-text); }
-.timer.is-ringing { box-shadow: inset 0 0 0 2px var(--danger-text); }
-.timer.is-ringing .t-ring { background-color: var(--danger-subtle); color: var(--danger-text); }
-.timer.is-ringing .t-left { color: var(--danger-text); }
 .step-nav { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-2); }
 .step-nav .btn { width: 100%; }
 .step-nav .btn.is-ready { box-shadow: inset 0 0 0 2.5px var(--text); }
@@ -517,7 +508,7 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 .js .step.is-current { animation: step-in var(--d3) var(--ease-out); }
 .js .step.is-current.is-back { animation-name: step-in-back; }
 .no-js .step + .step { margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid var(--border); }
-.no-js .step-nav, .no-js .askbar, .no-js .timer, .no-js [data-js-only] { display: none !important; }
+.no-js .step-nav, .no-js .askbar, .no-js [data-js-only] { display: none !important; }
 
 /* every step, as a list */
 .all-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: var(--sp-2); width: 100%; padding: var(--sp-3) var(--sp-4); text-align: left; color: var(--text); font-size: var(--fs-md); line-height: 1.7; }
@@ -539,7 +530,7 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 
 /* "to the top": a plain link at the end of the page; with JavaScript it floats at the top once you have scrolled
-   past the tiles, beside the content column, away from the ask bar and timers at the bottom */
+   past the tiles, beside the content column, away from the ask bar at the bottom */
 .to-top { justify-self: center; display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--ctl-lg); padding: 0 var(--sp-5) 0 var(--sp-4); border-radius: var(--pill); background-color: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--border-control); font-weight: 700; font-size: var(--fs-md); line-height: 1.3; text-decoration: none; touch-action: manipulation; }
 .to-top .i { width: 20px; height: 20px; }
 .to-top.is-float { position: fixed; z-index: 30; top: calc(var(--sp-3) + env(safe-area-inset-top)); right: max(var(--gutter), calc((100% - 40rem) / 2 + var(--gutter))); box-shadow: var(--float), inset 0 0 0 1.5px var(--border-control); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity var(--d2) ease, transform var(--d2) var(--ease-out), visibility 0s linear var(--d2); }
@@ -623,14 +614,6 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 .voice-note .i { width: 18px; height: 18px; }
 .voice-note .i-spinner { animation: spin 900ms linear infinite; }
 
-/* timers that keep running while you move between steps */
-.dock { position: fixed; left: 0; right: 0; bottom: var(--askbar-h, var(--askbar)); z-index: 20; display: flex; justify-content: center; gap: var(--sp-2); flex-wrap: wrap; padding: 0 var(--sp-3) var(--sp-2); pointer-events: none; }
-.dock:empty { display: none; }
-.dock button { pointer-events: auto; display: inline-flex; align-items: center; gap: var(--sp-2); height: var(--ctl-lg); padding: 0 var(--sp-4) 0 var(--sp-3); border-radius: var(--pill); background-color: var(--surface); color: var(--text); box-shadow: var(--float), inset 0 0 0 1.5px var(--border-control); font: 700 var(--fs-sm)/1 var(--f-si); }
-.dock button .t { font: italic 400 var(--fs-xl)/1 var(--f-flair); font-variant-numeric: tabular-nums; }
-.dock button .i { width: 18px; height: 18px; }
-.dock button.is-ringing { background-color: var(--danger-subtle); color: var(--danger-text); box-shadow: var(--float), inset 0 0 0 2px var(--danger-text); }
-.sheet:not([hidden]) ~ .dock { display: none; }
 
 /* 404 for the chef */
 .side-chef.no-bar { padding-bottom: 0; }
@@ -642,13 +625,10 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 @keyframes landed { 0%, 40% { background-color: var(--accent-subtle); box-shadow: 0 0 0 8px var(--accent-subtle); } 100% { background-color: transparent; box-shadow: 0 0 0 8px transparent; } }
 @keyframes step-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
 @keyframes step-in-back { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
-@keyframes ring { 0%, 100% { transform: none; } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(4deg); } }
-.is-ringing .t-ring .i, .dock .is-ringing .i { animation: ring 900ms ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
   .js .step.is-current { animation: none; }
-  .i.spin, .wait-line .i, .play.is-loading .disc .i-spinner, .askbar[data-state="sending"] .mic .m-disc .i-mic, .voice-note .i-spinner,
-  .is-ringing .t-ring .i, .dock .is-ringing .i { animation: none; }
+  .i.spin, .wait-line .i, .play.is-loading .disc .i-spinner, .askbar[data-state="sending"] .mic .m-disc .i-mic, .voice-note .i-spinner { animation: none; }
   .sheet[hidden] .sheet-in { transform: none; }
   .play .disc .i { transition: opacity var(--d2) ease; transform: none !important; }
   .mic .lvl span { transition: none; }

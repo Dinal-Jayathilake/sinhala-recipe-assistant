@@ -37,3 +37,5 @@ We will look at the design again once the whole flow is working end to end.
 * While checking the new screens we found that a running timer flickered red every quarter of a second. `classList.toggle('is-ringing', !!t && t.ringing)` passes `undefined` while a timer is running, and the browser treats that as "no second argument", so the class flipped on every tick. It now passes a real boolean. The bug was there before the redesign; the old styles only hid it better.
 * Icons: Lucide (ISC) and Simple Icons (CC0), as before.
 * Fonts: `@fontsource-variable/*` 5.3.0, SIL Open Font License. The licences are in `app/static/fonts/`.
+
+> Note, 29 Nov 2026: the step timer mentioned above was removed because it was not a requirement.

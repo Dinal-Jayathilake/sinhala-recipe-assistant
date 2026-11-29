@@ -91,11 +91,6 @@
             </a>
             {{ seek_bar('/r/' ~ token ~ '/a/' ~ clip, 'පියවර ' ~ s.n ~ ': ඉස්සරහට හෝ පස්සට යන්න', clip_seconds(token, clip)) }}
             {% endif %}
-            {% if s.duration_minutes %}
-            <button class="timer" type="button" data-timer data-min="{{ s.duration_minutes }}" data-step="{{ s.n }}">
-              <span class="t-ring" aria-hidden="true">{{ icon('timer') }}</span><span class="t-act" data-lbl="{{ s.duration_minutes|minutes_si }} ටයිමරය">{{ s.duration_minutes|minutes_si }} ටයිමරය</span><span class="t-left"></span>
-            </button>
-            {% endif %}
           </div>
         </li>
         {% endfor %}
@@ -165,7 +160,6 @@
     <div class="sheet-a" data-sheet-a aria-live="polite"></div>
   </div>
 </div>
-<div class="dock" data-dock></div>
 
 <div class="askbar" data-askbar data-state="idle">
   <div class="askbar-in">

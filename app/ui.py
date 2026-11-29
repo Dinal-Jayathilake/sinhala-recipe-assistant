@@ -41,7 +41,6 @@ _LUCIDE = {
     "x": '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     "check": '<path d="M20 6 9 17l-5-5"/>',
     "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
-    "timer": '<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
     "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/>'
              '<path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
     "arrow-left": '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
@@ -101,12 +100,12 @@ _BRANDS = {  # Simple Icons, CC0
 }
 _SOLID = {"play", "pause"}  # outline shapes that read better filled at button size
 
-CHEF_ICONS = ("play", "pause", "mic", "keyboard", "send", "x", "check", "clock", "timer", "users", "arrow-left",
+CHEF_ICONS = ("play", "pause", "mic", "keyboard", "send", "x", "check", "clock", "users", "arrow-left",
               "arrow-right", "external", "bulb", "spinner", "flame", "list", "list-ordered", "question", "alert",
               "wifi-off", "youtube", "pot", "eye", "sun", "moon", "arrow-up")
 SENDER_ICONS = ("play", "pause", "check", "arrow-left", "arrow-right", "external", "copy", "refresh", "alert",
               "spinner", "circle-check", "circle-x", "lock", "mic", "keyboard", "whatsapp", "youtube", "clock",
-              "users", "x", "pot", "question", "bulb", "timer", "eye", "link", "arrow-up", "chevron-right", "receipt", "sun", "moon")
+              "users", "x", "pot", "question", "bulb", "eye", "link", "arrow-up", "chevron-right", "receipt", "sun", "moon")
 
 
 def icon(name: str, cls: str = "") -> Markup:

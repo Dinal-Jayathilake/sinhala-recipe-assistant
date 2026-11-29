@@ -1,4 +1,4 @@
-/* The chef's page: step audio, cook mode, timers, ingredient ticks, moving around the page, and the Q&A display.
+/* The chef's page: step audio, cook mode, ingredient ticks, moving around the page, and the Q&A display.
  * Questions themselves (mic, upload, answer audio) live in ask.js; this file only listens to its events
  * (ask:state / ask:question / ask:answer / ask:failed / ask:audio) and renders them. Seek bars are driven by seek.js;
  * this file tells it which clip each player holds and how to start one. See docs/visual-design.md.
@@ -178,14 +178,13 @@
     store.set('step', i);
     var cook = $('#cook');
     if (opts.scroll) {
-      // from the list of all steps or a timer chip: glide up to the step, light it up and put focus on it
+      // from the list of all steps: glide up to the step, light it up and put focus on it
       cook.scrollIntoView({ behavior: smooth(), block: 'start' });
       land(steps[i], steps[i]);
     } else if (opts.announce && steps[i].getBoundingClientRect().top < 0) {
       // Next or Back pressed low on a long step: bring the new step's start into view, not its middle
       cook.scrollIntoView({ behavior: smooth(), block: 'start' });
     }
-    renderDock();
   }
   function stepAudio(i) { return steps[i] && $('[data-step-audio]', steps[i]); }
 
@@ -225,89 +224,6 @@
   });
   updateTally();
 
-  // ---------- timers: keep running while you move between steps ----------
-  var timers = {};           // step number -> {end, ms, btn, ringing}
-  var dock = $('[data-dock]');
-  var tick = null, actx = null, ringAt = 0;
-  var SAY = { stop: 'නවත්වන්න', done: 'කාලය හරි!', step: 'පියවර' };
-
-  function beep() {
-    try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
-      if (actx.resume) actx.resume();
-      [0, 0.35, 0.7].forEach(function (t) {
-        var o = actx.createOscillator(), g = actx.createGain();
-        o.frequency.value = 880; g.gain.value = 0.25;
-        o.connect(g); g.connect(actx.destination);
-        o.start(actx.currentTime + t); o.stop(actx.currentTime + t + 0.22);
-      });
-    } catch (e) {}
-  }
-  function primeSound() {
-    try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.resume) actx.resume(); } catch (e) {}
-  }
-  function saveTimers() {
-    var o = {};
-    Object.keys(timers).forEach(function (k) { o[k] = { end: timers[k].end, ms: timers[k].ms }; });
-    store.set('timers', o);
-  }
-  function timerBtn(n) { return $('[data-timer][data-step="' + n + '"]'); }
-  function paintTimer(n) {
-    var t = timers[n], b = timerBtn(n);
-    if (!b) return;
-    var act = $('.t-act', b), left = $('.t-left', b);
-    b.classList.toggle('is-running', !!t && !t.ringing);
-    b.classList.toggle('is-ringing', !!(t && t.ringing)); // a bare undefined would flip the class on every tick
-    if (!t) { act.textContent = act.dataset.lbl; left.textContent = ''; return; }
-    act.textContent = t.ringing ? SAY.done : SAY.stop;
-    left.textContent = t.ringing ? '0:00' : mmss((t.end - Date.now()) / 1000);
-  }
-  function renderDock() {
-    if (!dock) return;
-    var keys = Object.keys(timers).filter(function (n) { return !steps[cur] || +n !== cur + 1; });
-    dock.innerHTML = keys.map(function (n) {
-      var t = timers[n];
-      return '<button type="button" data-dock-step="' + n + '" class="' + (t.ringing ? 'is-ringing' : '') + '">' +
-        iconSvg('timer') + '<span>' + SAY.step + ' ' + n + '</span><span class="t">' +
-        (t.ringing ? SAY.done : mmss((t.end - Date.now()) / 1000)) + '</span></button>';
-    }).join('');
-  }
-  function loop() {
-    var now = Date.now(), any = false, ringing = false;
-    Object.keys(timers).forEach(function (n) {
-      var t = timers[n]; any = true;
-      if (!t.ringing && now >= t.end) { t.ringing = true; ringAt = 0; }
-      if (t.ringing) ringing = true;
-      paintTimer(n);
-    });
-    if (ringing && now - ringAt > 4000 && now - ringAt < 600000) { ringAt = now; beep(); vibrate([400, 200, 400, 200, 400]); }
-    renderDock();
-    if (!any) { clearInterval(tick); tick = null; }
-  }
-  function startLoop() { if (!tick) tick = setInterval(loop, 250); loop(); }
-  function toggleTimer(n) {
-    if (timers[n]) { delete timers[n]; paintTimer(n); saveTimers(); renderDock(); return; }
-    var b = timerBtn(n); if (!b) return;
-    var ms = Math.round(+b.dataset.min * 60000);
-    timers[n] = { end: Date.now() + ms, ms: ms };
-    primeSound(); // phones only allow sound that was started from a tap, so wake the beeper now
-    saveTimers(); startLoop(); wake();
-  }
-  $$('[data-timer]').forEach(function (b) { on(b, 'click', function () { toggleTimer(b.dataset.step); }); });
-  on(dock, 'click', function (e) {
-    var b = e.target.closest('[data-dock-step]'); if (!b) return;
-    var n = b.dataset.dockStep;
-    if (timers[n] && timers[n].ringing) { delete timers[n]; saveTimers(); paintTimer(n); }
-    show(+n - 1, { scroll: true, announce: true });
-  });
-  (function restore() {
-    var saved = store.get('timers') || {}, now = Date.now();
-    Object.keys(saved).forEach(function (n) {
-      if (timerBtn(n) && saved[n].end > now - 600000) timers[n] = { end: saved[n].end, ms: saved[n].ms, ringing: saved[n].end <= now };
-    });
-    if (Object.keys(timers).length) startLoop();
-  })();
-
   // ---------- questions: render what ask.js reports ----------
   var bar = $('[data-askbar]');
   if (!bar) return;
@@ -330,7 +246,7 @@
   var shown = null;     // qid in the sheet
   var waitTimer = null;
 
-  // keep the sheet and the timer dock sitting just above the bar, whatever its height
+  // keep the sheet sitting just above the bar, whatever its height
   function measure() { doc.documentElement.style.setProperty('--askbar-h', bar.offsetHeight + 'px'); }
   measure();
   if (window.ResizeObserver) new ResizeObserver(measure).observe(bar); else on(window, 'resize', measure);

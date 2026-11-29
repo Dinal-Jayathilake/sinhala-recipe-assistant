@@ -36,3 +36,5 @@ The green was picked over blush because it reads as food and fresh, and its stro
 ## More Information
 * Colour ramps: a sage grey (OKLCH hue 160) and a green (hue 152), twelve steps each, every step with one job (pages, fills, lines, solid, text). Components use only the semantic tokens.
 * While testing the new pages we also fixed a login redirect that accepted `//other-site` as a "same site" path.
+
+> Note, 29 Nov 2026: the step timer mentioned above was removed because it was not a requirement.

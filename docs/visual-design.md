@@ -16,7 +16,7 @@ A little warmth keeps it from feeling clinical: faint grain on artwork, tiles an
 2. **One thing at a time.** Cook mode shows one step. The ask bar has one big button.
 3. **Arm's length, wet hands.** Sinhala body text is 18 px with a 1.75 line height, and the step text is 24 px. Next, Back, the mic and the keyboard button are 56 to 64 px, in the bottom half for the thumb.
 4. **One focal point.** One filled green control per screen. Secondary actions are outlined (1.5 px, `--border-control`).
-5. **It works without JavaScript.** Every play control is a link to the MP3, and the whole recipe, every step included, is readable with scripts off. JavaScript adds cook mode, timers, ticks, seek bars and questions.
+5. **It works without JavaScript.** Every play control is a link to the MP3, and the whole recipe, every step included, is readable with scripts off. JavaScript adds cook mode, ticks, seek bars and questions.
 6. **Nothing moves the layout.** Labels that change reserve their width, fonts use `font-display: swap`, and pictures have a fixed aspect ratio with a placeholder behind them.
 7. **Never leave someone wondering where they are.** In-page links glide (instantly under reduced motion), the place you land on glows soft green for a moment and takes focus, and there is always a way back: "උඩටම යන්න" on the chef's page, "All recipes" in words on the sender's.
 
@@ -67,17 +67,17 @@ Rules:
 | `SRA Sinhala` | Noto Sans Sinhala, 400–700 | all Sinhala text; its digits file covers numbers inside Sinhala |
 | `SRA Yaldevi` | Yaldevi, 700 | Sinhala recipe titles and section headings |
 | `SRA Urbanist` | Urbanist, 500–800 | all English text |
-| `SRA Flair` | Instrument Serif italic | the second line of a headline, timer digits |
+| `SRA Flair` | Instrument Serif italic | the second line of a headline |
 | `SRA Hand` | Caveat, 600 | the short handwritten note on artwork ("1:42 so far") |
 
-Sinhala lines run at 1.7 to 1.75 because the vowel signs above and below need room. Numbers that change (timers, the elapsed clock, tallies) use tabular figures. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`.
+Sinhala lines run at 1.7 to 1.75 because the vowel signs above and below need room. Numbers that change (the elapsed clock, tallies) use tabular figures. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`.
 
 ### Space, shape and motion
 
 * **Space:** 4, 8, 12, 16, 20, 24, 32, 40, 48, 64 and 80 px. The page gutter is 16 px on phones and 32 px from 600 px up. The chef's page is at most 40 rem wide.
 * **Controls:** 24, 32, 40, 48, 56 and 64 px.
 * **Corners:** 8 px inside a sheet, 24 px for sheets and tiles, 32 px for big panels, round for controls.
-* **Motion:** `--ease-out: cubic-bezier(.2, .8, .2, 1)` with 120, 200 and 320 ms. The new step slides in from the side you're moving towards, the answer sheet rises from the ask bar, and the timer icon shakes when time is up. In-page links scroll smoothly (`scroll-behavior` on `html`), and the heading or step you land on fades from soft green over 1.6 s once scrolling stops. Under `prefers-reduced-motion` the slide, shake, spinners and smooth scrolling stop; the landing glow is a colour fade and stays.
+* **Motion:** `--ease-out: cubic-bezier(.2, .8, .2, 1)` with 120, 200 and 320 ms. The new step slides in from the side you're moving towards, the answer sheet rises from the ask bar. In-page links scroll smoothly (`scroll-behavior` on `html`), and the heading or step you land on fades from soft green over 1.6 s once scrolling stops. Under `prefers-reduced-motion` the slide, spinners and smooth scrolling stop; the landing glow is a colour fade and stays.
 
 ## 4. Components
 
@@ -92,8 +92,7 @@ Sinhala lines run at 1.7 to 1.75 because the vowel signs above and below need ro
 | **Review sections** (`.gsec`) | review | Ingredients, steps, tips, what the video didn't say, the chef's questions and how it was made, each a row that opens in place. Ingredients and steps show what the tool understood next to what the chef reads; on a phone the EN and SI labels hang in their own column. |
 | **Bento** (`.bento`, `.tile`) | chef top | The green lead tile plays the ingredients clip (its link covers the tile) and carries that clip's seek bar where the progress line used to be; the white tile glides to cook mode and shows the number of steps. |
 | **Ingredient row** (`.ings`, `.ing`, `.check`) | chef | A round checkbox, the name, the amount, then the note and the substitute ("නැත්නම් …") in a quiet fill. Ticked rows are struck through and the tally shows "2 / 16". |
-| **Step** (`.step`, `.step-no`, `.step-bar`, `.cue`) | chef cook mode | The number in a black circle, "පියවර 12න් 2" and the time, a progress line, the step at 24 px, "බලාගන්න" (what to look for), then the green play button, its seek bar and the timer. Next or Back pressed low on a long step scrolls the new step's start into view; a jump from "සියලුම පියවර" or a timer chip glides to the step, lights it and moves focus to it. |
-| **Timer** (`.timer`, `.dock`) | steps with a duration | An outlined pill; running, it shows the time left in Instrument Serif digits. Timers keep running between steps and through a reload; other steps' timers sit as chips above the ask bar. |
+| **Step** (`.step`, `.step-no`, `.step-bar`, `.cue`) | chef cook mode | The number in a black circle, "පියවර 12න් 2" and the time, a progress line, the step at 24 px, "බලාගන්න" (what to look for), then the green play button, its seek bar (the step's duration sits beside its number). Next or Back pressed low on a long step scrolls the new step's start into view; a jump from "සියලුම පියවර" glides to the step, lights it and moves focus to it. |
 | **Ask bar** (`.askbar`, `.mic`, `.square`, `.ask-form`) | chef, floating at the bottom | A white pill: keyboard button, "ප්‍රශ්නයක් අහන්න / කතා කරන්න, නැත්නම් ලියන්න", and a black mic. Recording shows a cancel button, level bars, a clock and a green send button. |
 | **Answer sheet** (`.sheet[data-sheet]`) | above the ask bar | The question, then the wait line, then the answer, its play button and seek bar. Every answer is also kept in "ඔබේ ප්‍රශ්න" lower on the page; the two seek bars move together. |
 | **Seek bar** (`.seek`, `.seek-in`, `.seek-t`) | under every clip: lead tile, each step, the whole recipe, answers, review steps | A native range input: a 6 px `--accent-track` line filled with `--accent` up to a 24 px `--accent` dot, whose clear border makes a 44 px hit area. Elapsed time on the left, the clip's length on the right (read from the MP3 header by `ui.mp3_seconds`, so it shows before anything loads). Dragging seeks live (at most every 150 ms); letting go of a clip that isn't playing plays it from there; a clip that isn't loaded yet starts where its bar was put. Arrows move 5 s. Screen readers hear "තත්පර 12, මුළු විනාඩි 1 තත්පර 5" / "12 s of 1 min 5 s". `static/seek.js` drives it; hidden without JavaScript, where the play link opens the phone's own player. |
@@ -106,7 +105,7 @@ Icons are one inline SVG sprite per page (`ui.sprite()`): Lucide line icons, plu
 
 Checked on 29 Nov 2026 against a local run with fixture recipes (the five test videos, one in progress, one failed).
 
-* **Screens:** home, sign in (with and without a wrong password), progress, error, review (closed and every section open), both 404s, and the chef's page (top, ticked ingredients, cook mode, a running timer, recording, typing, the answer sheet, all steps) at 390 px in light and dark, and at 1280 px.
+* **Screens:** home, sign in (with and without a wrong password), progress, error, review (closed and every section open), both 404s, and the chef's page (top, ticked ingredients, cook mode, recording, typing, the answer sheet, all steps) at 390 px in light and dark, and at 1280 px.
 * **Flow:** password gate, WhatsApp share text, chef link without the password, every audio clip, a typed question, a follow-up, and a spoken question through a fake microphone, all against the real models. The answer starts playing about 7 s after sending.
 * **No JavaScript:** the chef's page shows all 12 steps with 14 working audio links, and hides the ask bar.
 * **Reflow:** no horizontal scroll at 320, 360 or 390 px on any page, with every review section open.
