@@ -9,11 +9,17 @@
 <meta name="theme-color" content="#141715" media="(prefers-color-scheme: dark)" data-tc="dark">
 <title>{% block title %}Sinhala recipes{% endblock %}</title>
 <script>
-/* Runs before the page paints: a theme picked with the toggle (light or dark) beats the phone's setting. */
+/* Runs before the page paints: a theme picked with the toggle (light or dark) beats the phone's setting. The choice
+   is kept in localStorage and in a cookie, so it survives where one of the two is blocked. */
 (function (d) {
   d.className = 'js';
-  var t; try { t = localStorage.getItem('theme'); } catch (e) {}
-  if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+  window.savedTheme = function () {
+    var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = (document.cookie.match(/(?:^|; )theme=(light|dark)/) || [])[1];
+    return t === 'light' || t === 'dark' ? t : null;
+  };
+  var t = window.savedTheme();
+  if (t) d.setAttribute('data-theme', t);
 })(document.documentElement);
 </script>
 {% block preload %}
@@ -27,25 +33,60 @@
 {% block sprite %}{{ sprite(SENDER_ICONS) }}{% endblock %}
 {{ doodles() }}
 {% block body %}{% endblock %}
+<a class="to-top" href="#" data-to-top hidden aria-label="{% block totop %}Back to top{% endblock %}" title="{{ self.totop() }}">{{ icon('arrow-up') }}</a>
 <script>
 (function (d) {
   var COLORS = {light: '#F5F8F6', dark: '#141715'};
-  function current() {
-    return d.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  function system() { return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+  function current() { return d.getAttribute('data-theme') || system(); }
+  function paintBar() {
+    var t = d.getAttribute('data-theme');
+    document.querySelectorAll('meta[data-tc]').forEach(function (m) { m.content = COLORS[t || m.getAttribute('data-tc')]; });
   }
-  function paintBar(t) {
-    document.querySelectorAll('meta[data-tc]').forEach(function (m) { m.content = COLORS[t]; });
+  // The saved choice, applied again: a page brought back by the Back button, or left open in another tab, was
+  // drawn before the choice changed and would otherwise keep the old look.
+  function sync() {
+    var t = window.savedTheme();
+    if (t) d.setAttribute('data-theme', t); else d.removeAttribute('data-theme');
+    paintBar();
   }
-  if (d.hasAttribute('data-theme')) paintBar(current());
+  sync();
+  window.addEventListener('pageshow', sync);
+  window.addEventListener('storage', function (e) { if (!e.key || e.key === 'theme') sync(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) sync(); });
   document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
     b.hidden = false;
     b.addEventListener('click', function () {
       var t = current() === 'dark' ? 'light' : 'dark';
-      d.setAttribute('data-theme', t);
       try { localStorage.setItem('theme', t); } catch (e) {}
-      paintBar(t);
+      document.cookie = 'theme=' + t + '; path=/; max-age=31536000; samesite=lax';
+      d.setAttribute('data-theme', t);
+      paintBar();
     });
   });
+
+  // "To the top": one round button on every page, bottom right, shown once the page has been scrolled a screen
+  // down. On the chef's page it sits just above the ask bar (--askbar-h) and steps aside for the answer sheet.
+  var top = document.querySelector('[data-to-top]');
+  if (top) {
+    top.hidden = false;
+    var shown = false;
+    var check = function () {
+      var on = window.scrollY > Math.max(400, window.innerHeight * 0.8);
+      if (on !== shown) { shown = on; top.classList.toggle('is-shown', on); top.tabIndex = on ? 0 : -1; }
+    };
+    top.tabIndex = -1;
+    window.addEventListener('scroll', check, {passive: true});
+    window.addEventListener('resize', check);
+    check();
+    top.addEventListener('click', function (e) {
+      e.preventDefault();
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top: 0, behavior: calm ? 'auto' : 'smooth'});
+      var h = document.querySelector('h1');
+      if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); }
+    });
+  }
 })(document.documentElement);
 </script>
 </body>

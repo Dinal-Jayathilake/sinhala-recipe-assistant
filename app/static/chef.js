@@ -127,22 +127,13 @@
     setTimeout(function () { if (!moved) go(); }, 150);   // already there: nothing to wait for
     setTimeout(go, 2000);                                  // never wait for ever
   }
-  // links to a place on this page (the step-by-step tile, "to the top"): the browser glides there (app.css)
+  // links to a place on this page (the step-by-step tile): the browser glides there (app.css)
   on(doc, 'click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a || e.defaultPrevented) return;
+    if (!a || e.defaultPrevented || a.getAttribute('href').length < 2) return;
     var t = doc.getElementById(a.getAttribute('href').slice(1));
     if (t) setTimeout(function () { land(t); }, 0);
   });
-  // "to the top": floats at the top of the screen once the tiles have scrolled away
-  var toTop = $('[data-to-top]'), topMark = $('.bento') || $('.c-head');
-  if (toTop && topMark && window.IntersectionObserver) {
-    toTop.classList.add('is-float');
-    new IntersectionObserver(function (es) {
-      var en = es[es.length - 1];
-      toTop.classList.toggle('is-shown', !en.isIntersecting && en.boundingClientRect.top < 0);
-    }).observe(topMark);
-  }
   on(doc, 'click', function (e) {
     var b = e.target.closest && e.target.closest('[data-play]');
     if (b) { e.preventDefault(); playClip(b); }

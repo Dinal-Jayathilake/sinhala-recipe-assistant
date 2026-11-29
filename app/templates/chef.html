@@ -2,6 +2,7 @@
 {% block lang %}si{% endblock %}
 {% block title %}{{ si.title_si }}{% endblock %}
 {% block bodyclass %}side-chef{% endblock %}
+{% block totop %}උඩටම යන්න{% endblock %}
 {% block preload %}
 <link rel="preload" href="{{ font('noto-sans-sinhala-si.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ font('yaldevi-700-si.woff2') }}" as="font" type="font/woff2" crossorigin>
@@ -11,7 +12,7 @@
 {% block body %}
 {% set n_steps = si.steps|length %}
 <main class="c-wrap">
-  <header class="c-head" id="top">
+  <header class="c-head">
     <div class="c-title-row"><h1 class="c-title">{{ si.title_si }}</h1>{{ theme_toggle("එළිය හෝ අඳුරු පෙනුම මාරු කරන්න") }}</div>
     <p class="metas lg">
       {% if si.time_si %}<span>{{ icon('clock') }}<span class="vh">මුළු කාලය </span>{{ si.time_si }}</span>{% endif %}
@@ -144,10 +145,6 @@
       {%- endfor %}
     </ol>
   </section>
-
-  {# Without JavaScript this is a plain link at the end of the page; chef.js floats it at the top once the tiles
-     have scrolled away, so there is always a way back to the start. #}
-  <a class="to-top" href="#top" data-to-top>{{ icon('arrow-up') }}<span>උඩටම යන්න</span></a>
 </main>
 
 <div class="sheet" data-sheet hidden>

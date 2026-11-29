@@ -71,7 +71,7 @@ def test_chef_page_has_a_seek_bar_per_clip_and_a_way_back_to_the_top(site):
     page = client.get(f"/r/{tok}").text
     assert page.count('class="seek"') == 1 + n                      # the ingredients clip and every step
     assert 'data-seek="/r/ui-test/a/intro.mp3' in page and ">0:03<" in page   # length read from the file
-    assert 'id="top"' in page and 'href="#top" data-to-top' in page
+    assert 'data-to-top hidden aria-label="උඩටම යන්න"' in page
     assert page.count("data-play") == 1 + n                          # the play links still work without JavaScript
     assert "/static/seek.js" in page
 
