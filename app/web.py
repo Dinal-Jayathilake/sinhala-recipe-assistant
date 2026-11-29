@@ -62,7 +62,9 @@ def login(password: str = Form(...), next: str = Form("/")):
     if PASSWORD and not hmac.compare_digest(password.strip(), PASSWORD):
         time.sleep(1)
         return RedirectResponse(f"/login?bad=1&next={urllib.parse.quote(next)}", status_code=303)
-    resp = RedirectResponse(next if next.startswith("/") else "/", status_code=303)
+    # Only same-site paths: "//host" and "/\\host" are read by browsers as another site.
+    safe = next.startswith("/") and not next.startswith(("//", "/\\"))
+    resp = RedirectResponse(next if safe else "/", status_code=303)
     resp.set_cookie(COOKIE, _sig(), max_age=60 * 60 * 24 * 60, httponly=True, samesite="lax",
                     secure=os.environ.get("SECURE_COOKIES", "1") == "1")
     return resp
