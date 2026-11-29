@@ -155,7 +155,9 @@ def test_a_failed_recipe_keeps_what_it_spent(monkeypatch, tmp_path, lines):
     st = store.get_status("tok5")
     assert st["state"] == "error" and st["usage"][0]["stage"] == "extract" and st["stages"][0]["stage"] == "extract"
     crash = [r for r in lines if r["severity"] == "ERROR"][-1]
+    assert crash["event"] == "recipe_failed" and crash["stage"] == "extract" and crash["error_type"] == "RuntimeError"
     assert crash["recipe"] == "tok5" and crash["video_id"] == "Gynu6NydVJQ" and "Traceback" in crash["message"]
+    assert crash["error"] == "extract: all models failed"
     assert [r["event"] for r in lines if r.get("event", "").startswith("recipe_")][:2] == ["recipe_started", "recipe_stage"]
 
 
@@ -166,3 +168,32 @@ def test_trace_name_needs_a_project(monkeypatch):
     monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "proj")
     assert obs.trace_for("abc/1;o=1") == "projects/proj/traces/abc"
     assert obs.trace_for(None) is None
+
+
+def test_nothing_in_the_app_logs_free_text():
+    """Every record is a named event with fields, so one filter works everywhere. A bare log.info(...) or print()
+    in app code would break that."""
+    import re
+    from pathlib import Path
+    bad = []
+    for f in sorted(Path(obs.__file__).parent.glob("*.py")):
+        if f.name == "obs.py":
+            continue
+        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            if re.search(r"\blog(ger|ging)?\.(debug|info|warning|error|exception|critical)\(|^\s*print\(", line):
+                if "__main__" not in line and f.name != "numbers_si.py":  # its self-check prints when run by hand
+                    bad.append(f"{f.name}:{n}")
+    assert bad == []
+
+
+def test_event_names_are_snake_case_and_listed_in_the_docs():
+    import re
+    from pathlib import Path
+    app = Path(obs.__file__).parent
+    names = set()
+    for f in app.glob("*.py"):
+        names |= set(re.findall(r'obs\.(?:event|failure)\(\s*"([^"]+)"', f.read_text(encoding="utf-8")))
+    assert names and all(re.fullmatch(r"[a-z]+(_[a-z]+)+", n) for n in names)
+    doc = (app.parent / "docs" / "observability.md").read_text(encoding="utf-8")
+    assert sorted(n for n in names if f"`{n}`" not in doc) == []
+

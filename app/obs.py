@@ -61,9 +61,22 @@ def now_iso(t: float | None = None) -> str:
 
 
 def event(name: str, level: int = logging.INFO, **fields: Any) -> dict:
-    """One structured record. Returns the fields with the context and time added, for callers that keep them."""
+    """One structured record. Returns the fields with the context and time added, for callers that keep them.
+
+    Names are snake_case, subject first, then what happened: recipe_done, model_call, clip_take, question_failed.
+    Levels: INFO for what is meant to happen, WARNING for something that went wrong and was handled (a retry, a
+    re-take, a fallback), ERROR for something a person was let down by (use failure() inside an except block)."""
     rec = {"event": name, "at": now_iso(), **context(), **{k: v for k, v in fields.items() if v is not None}}
     log.log(level, name, extra={"fields": rec})
+    return rec
+
+
+def failure(name: str, **fields: Any) -> dict:
+    """An ERROR event with the current exception's type, message and stack trace. Call it inside `except`."""
+    exc = sys.exc_info()[1]
+    rec = {"event": name, "at": now_iso(), **context(), **{k: v for k, v in fields.items() if v is not None},
+           "error": str(exc)[:300] if exc else None}
+    log.error(name, extra={"fields": rec}, exc_info=exc is not None)
     return rec
 
 

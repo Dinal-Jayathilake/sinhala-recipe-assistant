@@ -22,7 +22,6 @@ from . import obs, pipeline, qa, store, ui, voice
 from .gemini import Usage
 
 obs.setup()
-log = logging.getLogger("web")
 
 ROOT = Path(__file__).resolve().parent
 PASSWORD = os.environ.get("APP_PASSWORD", "")
@@ -49,7 +48,7 @@ async def request_context(req: Request, call_next):
                       seconds=round(time.time() - t, 2))
         return resp
     except Exception:
-        log.exception("request crashed: %s %s", req.method, req.url.path)
+        obs.failure("request_crashed", method=req.method, seconds=round(time.time() - t, 2))
         raise
     finally:
         obs.unbind(tok)
@@ -137,7 +136,8 @@ def _job(token: str, url: str):
         obs.event("recipe_done", seconds=recipe["seconds"], fix_rounds=rounds, checks_passed=not remaining,
                   steps=len(recipe["sinhala"]["steps"]), ingredients=len(recipe["sinhala"]["ingredients"]))
     except Exception as e:
-        log.exception("recipe failed after %.1fs", time.time() - t0)
+        obs.failure("recipe_failed", seconds=round(time.time() - t0, 2),
+                    stage=(stages[-1]["stage"] if stages else None))
         # keep what a failed run spent: it never reaches a recipe.json
         store.set_status(token, "error", f"Something went wrong: {str(e)[:300]}", usage=usage.calls,
                          takes=usage.takes, stages=stages)
@@ -287,7 +287,7 @@ def ensure_qa_audio(token: str, qid: int, text: str) -> threading.Event:
         try:
             voice.speak(text, _qa_mp3(token, qid), usage, stage="tts-qa", retries=1)  # one re-take: he is waiting
         except Exception:
-            log.exception("answer audio failed")
+            obs.failure("answer_audio_failed")
             with _qa_audio_lock:
                 _qa_audio.pop(key, None)  # allow one more try on the next request
         finally:
@@ -295,7 +295,7 @@ def ensure_qa_audio(token: str, qid: int, text: str) -> threading.Event:
                 try:
                     store.add_qa_usage(token, qid, usage.calls, usage.takes)
                 except Exception:
-                    log.exception("could not save the answer audio's usage")
+                    obs.failure("answer_audio_usage_not_saved")
             ev.set()
 
     threading.Thread(target=obs.in_context(run), daemon=True).start()
@@ -337,10 +337,10 @@ async def ask(token: str, text: str = Form(""), audio_file: UploadFile | None = 
         qid, ans = await run_in_threadpool(obs.in_context(work))
     except (qa.TooShort, qa.Unclear) as e:
         reason = "too_short" if isinstance(e, qa.TooShort) else "unclear"
-        obs.event("question_not_heard", reason=reason, seconds=round(time.time() - t0, 2), usage=usage.calls)
+        obs.event("question_not_heard", reason=reason, seconds=round(time.time() - t0, 2))
         return JSONResponse({"error": SAY[reason], "reason": reason}, status_code=422)
     except Exception:
-        log.exception("question failed after %.1fs", time.time() - t0)
+        obs.failure("question_failed", seconds=round(time.time() - t0, 2))
         return JSONResponse({"error": SAY["server"], "reason": "server"}, status_code=502)
     obs.event("question_answered", question=qid, seconds=round(time.time() - t0, 2), model=ans.get("model"),
               scaled=bool(ans.get("scaled")))

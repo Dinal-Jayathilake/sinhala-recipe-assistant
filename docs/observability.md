@@ -46,25 +46,52 @@ resource.labels.service_name="sinhala-recipes" AND severity>=ERROR
 
 "Show entries for this trace" on any line lists everything written while that request was served.
 
+## Conventions
+
+Every record the app writes is a named event with fields. There is no free-text logging in `app/` (a test fails if
+a bare `log.info(...)` or `print()` is added).
+
+* **Names** are snake_case, subject first, then what happened: `recipe_done`, `model_call`, `question_failed`.
+* **Levels** mean the same thing everywhere:
+  * `INFO`: what is meant to happen.
+  * `WARNING`: something went wrong and the app handled it (a retry, a re-take, a fallback model).
+  * `ERROR`: someone was let down (a recipe or a question failed, a request crashed). These carry `error`,
+    `error_type` and the stack trace, and Error Reporting groups them.
+* **Field names** are the same in every event: `seconds` for a duration, `at` for when it started (UTC), `stage`
+  and `model` for a model call, `recipe` / `question` / `video_id` for what it belongs to.
+* **Context is automatic.** Code does not pass the recipe or request around; `obs.bind()` sets it once and every
+  event under it carries it.
+* **Never logged:** passwords, keys, cookies, and what the cook typed or said (only its size).
+
 ## Events
 
-| Event | When | Main fields |
-|---|---|---|
-| `recipe_started` / `recipe_done` | a recipe job starts / finishes | `seconds`, `fix_rounds`, `checks_passed` |
-| `recipe_stage` | extract, adapt or voice finished | `stage`, `seconds` |
-| `recipe_rejected` | the video is not a recipe | `reason` |
-| `model_call` | one attempt at one model call (WARNING when it failed) | see base data below |
-| `model_quota_exhausted` | a model hit its daily limit and is skipped for a while | `model`, `quota_id`, `skip_seconds` |
-| `model_chain_failed` | every model in a stage's chain failed | `stage`, `models`, `error` |
-| `checks_failed` / `checks_still_failing` | automatic checks sent the text back / gave up | `round`, `problems` |
-| `clip_take` | one recording was heard back | `take`, `off_script`, `limit` |
-| `clip_kept_off_script` | no take passed, the closest was kept | `off_script` |
-| `question_asked` / `question_answered` / `question_not_heard` | a follow-up question | `by_voice`, `seconds`, `reason` |
-| `answer_not_clean` | an answer had English or JSON in it and was asked again | `problems` |
-| `login_failed` | a wrong password was entered | |
-| `request_failed` | a request ended in a 5xx | `status`, `seconds` |
-
-Passwords, keys and what the cook typed or said are never logged.
+| Event | Level | When | Main fields |
+|---|---|---|---|
+| `recipe_started` | INFO | a recipe job starts | |
+| `recipe_stage` | INFO | extract, adapt or voice finished | `stage`, `seconds` |
+| `recipe_done` | INFO | the recipe is ready | `seconds`, `fix_rounds`, `checks_passed`, `steps` |
+| `recipe_rejected` | WARNING | the video is not a recipe | `reason` |
+| `recipe_failed` | ERROR | the job crashed | `stage`, `seconds`, `error` |
+| `model_call` | INFO / WARNING | one attempt at one model call; WARNING when it failed | see base data below |
+| `model_thinking_rejected` | WARNING | a model refused the thinking setting; retried without it | `model`, `thinking` |
+| `model_quota_exhausted` | WARNING | a model hit its daily limit and is skipped for a while | `model`, `quota_id`, `skip_seconds` |
+| `model_chain_failed` | ERROR | every model in a stage's chain failed | `stage`, `models`, `error` |
+| `checks_failed` | INFO | automatic checks sent the text back for a fix round | `stage`, `round`, `problems` |
+| `checks_still_failing` | WARNING | fix rounds ran out with problems left | `round`, `problems` |
+| `clip_take` | INFO / WARNING | one recording was heard back; WARNING when it was off the script | `take`, `off_script`, `limit` |
+| `clip_check_failed` | WARNING | a clip could not be heard back, so it was kept unchecked | `take`, `error` |
+| `clip_kept_off_script` | WARNING | no take passed, the closest was kept | `off_script` |
+| `question_asked` | INFO | a follow-up question arrived | `by_voice`, `audio_bytes`, `text_chars` |
+| `question_answered` | INFO | the written answer is ready | `seconds`, `model`, `scaled` |
+| `question_not_heard` | INFO | the recording was too short or unclear | `reason`, `seconds` |
+| `question_failed` | ERROR | answering crashed | `seconds`, `error` |
+| `answer_not_clean` | WARNING | an answer had English or JSON in it and was asked again | `problems` |
+| `answer_speech_numbers_differ` | WARNING | the spoken answer's numbers differed, so the written one is read | |
+| `answer_audio_failed` | ERROR | the answer's voice could not be made | `error` |
+| `answer_audio_usage_not_saved` | ERROR | the voice was made but its base data could not be stored | `error` |
+| `login_failed` | WARNING | a wrong password was entered | |
+| `request_failed` | ERROR | a request ended in a 5xx | `method`, `status`, `seconds` |
+| `request_crashed` | ERROR | a request raised an error nothing handled | `method`, `seconds`, `error` |
 
 ## Base data
 

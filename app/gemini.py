@@ -16,7 +16,6 @@ from pydantic import BaseModel
 
 from . import obs
 
-log = logging.getLogger("gemini")
 
 # Each stage has its own fallback chain (first model that answers wins) and thinking level. Defaults come from the
 # model benchmark (bench/REPORT.md, ADR-0010). The stage is picked from the name passed to generate():
@@ -283,7 +282,8 @@ def generate(stage: str, contents, *, schema: Optional[Type[BaseModel]] = None, 
                         time.sleep(min(q["retry_s"] or 10 * (attempt + 1), MAX_WAIT_S))
                 else:
                     if e.code == 400 and tc is not None and "think" in str(e).lower():
-                        log.warning("%s: %s rejects thinking=%s; using its default", stage, model, level)
+                        obs.event("model_thinking_rejected", level=logging.WARNING, stage=stage, model=model,
+                                  thinking=level)
                         mcfg.pop("thinking_config", None)
                         tc = None
                         continue  # same model, no thinking setting; doesn't count as an attempt
