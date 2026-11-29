@@ -21,6 +21,7 @@ We generate a **spoken script** separate from the written text: numbers as Sinha
 ### Consequences
 * Good, because it needs one vendor and one key, and per-step replay suits cooking.
 * Bad, because preview TTS models can change. We store the MP3s so existing recipes never change.
+* Bad, because the style instruction can't be given separately. The TTS models refuse a system instruction, and a direction put in front of the text was sometimes read out loud ("Read this Sinhala cooking instruction aloud..." before an answer, found on 29 Nov 2026). Since then the model gets the Sinhala text alone and the voice's own default tone. `tests/test_voice.py` guards this.
 
 ### Confirmation
 Pending: **a native speaker's ear test** of the Gemini TTS feasibility samples against Azure si-LK samples. The winner is recorded here with the reason.

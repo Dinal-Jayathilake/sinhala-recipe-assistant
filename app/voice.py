@@ -19,11 +19,11 @@ log = logging.getLogger("voice")
 VOICE = os.environ.get("TTS_VOICE", "Kore")
 # Clips generated at once. See bench/REPORT.md (TTS workers) before raising it: more workers hit 429 rate limits.
 WORKERS = int(os.environ.get("TTS_WORKERS", "3"))
-STYLE = os.environ.get(
-    "TTS_STYLE",
-    "Read this Sinhala cooking instruction aloud in a warm, calm Sri Lankan voice, at an unhurried pace, "
-    "pausing briefly between sentences:",
-)
+# The TTS models take no system instruction ("Developer instruction is not enabled"), so a tone direction can only
+# go in front of the text, and gemini-3.8-flash-tts sometimes reads it out loud ("Read this Sinhala cooking
+# instruction aloud...") before the answer. The text is therefore sent on its own. TTS_STYLE is for experiments only:
+# anything set there is spoken whenever the model takes it as text.
+STYLE = os.environ.get("TTS_STYLE", "").strip()
 
 
 def _write_once(data: bytes, out: Path) -> None:
@@ -54,7 +54,8 @@ def speak(text: str, out: Path, usage: Usage | None = None, stage: str = "tts") 
     }
     text = spell_out(text)
     # models=None: the stage name ("tts-3", "tts-intro", "tts-qa") selects the TTS chain (TTS_MODELS)
-    resp, model = generate(stage, f"{STYLE}\n\n{text}", usage=usage, config_extra=cfg, attempts_per_model=3)
+    prompt = f"{STYLE}\n\n{text}" if STYLE else text
+    resp, model = generate(stage, prompt, usage=usage, config_extra=cfg, attempts_per_model=3)
     part = resp.candidates[0].content.parts[0]
     rate = 24000
     mt = part.inline_data.mime_type or ""
