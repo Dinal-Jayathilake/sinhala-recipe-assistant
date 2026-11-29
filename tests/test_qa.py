@@ -1,5 +1,6 @@
 """Offline tests for the Q&A fixes: recording decoding, the speech gate, single-flight answer audio, non-blocking /ask."""
 import array
+import json
 import math
 import random
 import shutil
@@ -274,3 +275,20 @@ def test_spoken_answer_says_the_written_numbers():
     assert qa.speech_for(out) == "වතුර ලීටර් 1 3/4ක් ගන්න."
     out = {"answer_si": "කඩල 420 g ගන්න.", "speech_si": "කඩල ග්‍රෑම් 420ක් ගන්න."}
     assert qa.speech_for(out) == "කඩල ග්‍රෑම් 420ක් ගන්න."
+
+
+def test_chef_page_keeps_earlier_answers(web):
+    web, store, tok = web
+    bench = Path(__file__).resolve().parent.parent / "bench" / "results"
+    store.save_recipe(tok, {"token": tok, "video_id": "Gynu6NydVJQ", "video_url": "https://www.youtube.com/watch?v=Gynu6NydVJQ",
+                            "english": json.loads((bench / "extract/3.8-flash/Gynu6NydVJQ.json").read_text()),
+                            "sinhala": json.loads((bench / "adapt/4-hydrogen/Gynu6NydVJQ.json").read_text())})
+    from fastapi.testclient import TestClient
+    page = TestClient(web.app).get(f"/r/{tok}").text
+    assert 'id="answers" aria-labelledby="qa-h" hidden' in page  # nothing asked yet
+    first = store.add_qa(tok, {"heard_si": "පළමු ප්‍රශ්නය", "answer_si": "පළමු උත්තරය", "by_voice": True})
+    store.add_qa(tok, {"asked_text": "දෙවැනි ප්‍රශ්නය", "heard_si": "", "answer_si": "දෙවැනි උත්තරය"})
+    page = TestClient(web.app).get(f"/r/{tok}").text
+    assert 'aria-labelledby="qa-h" hidden' not in page
+    assert page.index("දෙවැනි උත්තරය") < page.index("පළමු උත්තරය")  # newest first
+    assert "දෙවැනි ප්‍රශ්නය" in page and f'/r/{tok}/qa/{first}.mp3' in page

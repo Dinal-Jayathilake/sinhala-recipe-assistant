@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent
 PASSWORD = os.environ.get("APP_PASSWORD", "")
 SECRET = os.environ.get("APP_SECRET", "") or hashlib.sha256((PASSWORD + "salt-si-recipes").encode()).hexdigest()
 QUESTIONS_PER_RECIPE_PER_DAY = int(os.environ.get("QA_LIMIT", "80"))
+CHEF_ANSWERS = 10  # earlier answers shown on the chef's page, newest first
 
 app = FastAPI(title="Sinhala recipe assistant", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
@@ -169,7 +170,8 @@ def chef(req: Request, token: str):
     r = store.get_recipe(token)
     if not r:
         raise HTTPException(404, "not found")
-    return tpl.TemplateResponse(req, "chef.html", {"r": r, "si": r["sinhala"], "token": token})
+    qa = [q for q in store.qa_log(token) if q.get("answer_si") and q.get("id") is not None][-CHEF_ANSWERS:][::-1]
+    return tpl.TemplateResponse(req, "chef.html", {"r": r, "si": r["sinhala"], "token": token, "qa": qa})
 
 
 @app.get("/r/{token}/a/{name}")

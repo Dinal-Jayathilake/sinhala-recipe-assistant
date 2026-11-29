@@ -137,9 +137,19 @@
 
   <a class="video-row" href="{{ r.video_url }}" target="_blank" rel="noopener">{{ icon('youtube', 'yt') }}<span>මුල් වීඩියෝව බලන්න</span>{{ icon('external', 'ext') }}</a>
 
-  <section class="c-sec" id="answers" aria-labelledby="qa-h" hidden>
+  {# Earlier answers come from the server, newest first, so a reload or a locked phone doesn't lose them. #}
+  <section class="c-sec" id="answers" aria-labelledby="qa-h"{% if not qa %} hidden{% endif %}>
     <div class="sec-head"><h2 id="qa-h">ඔබේ ප්‍රශ්න</h2></div>
-    <ol class="qa-thread" data-qa-list></ol>
+    <ol class="qa-thread" data-qa-list>
+      {%- for q in qa %}
+      <li class="qa-card">
+        <p class="qa-ask">{{ icon('mic' if q.by_voice else 'keyboard') }}<span>{{ q.heard_si or q.asked_text }}</span></p>
+        <div class="qa-ans"><p>{{ q.answer_si }}</p>
+          <a class="play play-quiet" href="/r/{{ token }}/qa/{{ q.id }}.mp3" role="button" aria-pressed="false" data-answer="{{ q.id }}"><span class="disc" aria-hidden="true">{{ icon('play', 'i-play') }}{{ icon('pause', 'i-pause') }}{{ icon('spinner', 'i-spinner') }}</span><span class="lbl">උත්තරය අහන්න</span></a>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
   </section>
 </main>
 
