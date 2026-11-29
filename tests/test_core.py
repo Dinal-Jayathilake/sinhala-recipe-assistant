@@ -69,6 +69,13 @@ def extraction():
         equipment=["oven"], steps=[Step(n=1, text="Preheat to 350F", ingredient_ids=["butter"], temperature_f=350)])
 
 
+def test_fahrenheit_wins_when_the_extractor_fills_both():
+    # Seen on the roast chicken video: 425 F came back with an unrounded 218 C next to it.
+    e = extraction()
+    e.steps[0].temperature_f, e.steps[0].temperature_c = 425, 218
+    assert conversion_table(e)["step_temperatures_c"] == {1: 220}
+
+
 def test_clean_recipe_passes_all_checks():
     e = extraction()
     assert checks.run_all(e, recipe_si(), conversion_table(e)) == []

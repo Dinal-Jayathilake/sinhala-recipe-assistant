@@ -107,8 +107,10 @@ def conversion_table(extraction) -> dict:
         }
     temps = {}
     for s in extraction.steps:
-        if s.temperature_c is not None:
-            temps[s.n] = int(s.temperature_c)
-        elif s.temperature_f is not None:
+        # Fahrenheit first: the extractor sometimes fills both, and its own Celsius is unrounded (425 F -> 218 C),
+        # which no oven dial shows.
+        if s.temperature_f is not None:
             temps[s.n] = f_to_c(s.temperature_f)
+        elif s.temperature_c is not None:
+            temps[s.n] = int(s.temperature_c)
     return {"ingredients": ing, "step_temperatures_c": temps}
