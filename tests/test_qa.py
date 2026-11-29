@@ -194,3 +194,83 @@ def test_scaling_down_never_gives_zero():
     assert rows["ලුණු"] == qa.PINCH
     assert rows["බටර්"].endswith("30")
     assert not any(a.split()[-1] in ("0", "0.0") for a in rows.values())
+
+
+# ---------- the answer text (raw JSON once reached the chef) ----------
+
+RECIPE = {"english": {"title": "Hummus", "servings": 6, "ingredients": [], "steps": [], "tips": [], "gaps": []},
+          "sinhala": {"title_si": "හුමුස්", "kitchen_note_si": "", "tips_si": [], "steps": [], "ingredients": [
+              {"name_si": "කඩල", "amount_si": "ග්‍රෑම් 250", "quantity_metric": 250, "unit_metric": "g"}]}}
+LEAKED = ('මේ රෙසිපියට බටර් දාන්නේ නැහැ. Format strictly as json: {"heard_si": "බටර් නැත්නම්?", '
+          '"answer_si": "මේ රෙසිපියට බටර් දාන්නේ නැහැ, ඔලිව් තෙල් දාන්න.", "speech_si": "ඔලිව් තෙල් දාන්න."}')
+
+
+class Reply:
+    def __init__(self, parsed=None, text="", calls=None):
+        self.parsed, self.text, self.function_calls = parsed, text, calls
+        self.candidates = [type("C", (), {"content": "model turn with the call"})()]
+
+
+class Call:
+    def __init__(self, servings):
+        self.id, self.name, self.args = "c1", "scale_recipe", {"servings": servings}
+
+
+def fake_model(monkeypatch, *replies):
+    seen = []
+
+    def generate(stage, contents, **kw):
+        seen.append({"stage": stage, "contents": contents, **kw})
+        return replies[len(seen) - 1], "fake-model"
+    monkeypatch.setattr(qa, "generate", generate)
+    return seen
+
+
+def test_json_wrapped_in_prose_never_reaches_the_chef(monkeypatch):
+    fake_model(monkeypatch, Reply(text=LEAKED))
+    out = qa.answer(RECIPE, text="බටර් නැත්නම් මොනවද දාන්නේ?")
+    assert out["answer_si"] == "මේ රෙසිපියට බටර් දාන්නේ නැහැ, ඔලිව් තෙල් දාන්න."
+    assert "{" not in out["answer_si"] + out["speech_si"] and "json" not in out["answer_si"].lower()
+
+
+def test_cut_off_json_keeps_only_the_sinhala():
+    assert qa.salvage(LEAKED[:LEAKED.index('"answer_si"') + 5])["answer_si"] == "මේ රෙසිපියට බටර් දාන්නේ නැහැ."
+    assert qa.salvage('{"answer_si": "තෙල් දාන්න", "speech_si": "තෙල්')["answer_si"] == "තෙල් දාන්න"
+    assert qa.salvage("") == {}
+
+
+def test_answers_are_asked_for_in_a_fixed_format(monkeypatch):
+    seen = fake_model(monkeypatch, Reply(parsed=qa.Answer(answer_si="ඔව්.", speech_si="ඔව්.")))
+    out = qa.answer(RECIPE, text="හරිද?")
+    assert seen[0]["schema"] is qa.Answer
+    assert seen[0]["config_extra"]["automatic_function_calling"].disable
+    assert out["answer_si"] == "ඔව්."
+
+
+def test_typed_question_is_shown_as_typed(monkeypatch):
+    fake_model(monkeypatch, Reply(parsed=qa.Answer(answer_si="ඔව්.", speech_si="ඔව්.")))
+    assert qa.answer(RECIPE, text=" තහිනි නැත්නම්? ")["heard_si"] == "තහිනි නැත්නම්?"
+
+
+def test_scaling_is_one_tool_round_then_an_answer(monkeypatch):
+    seen = fake_model(monkeypatch, Reply(calls=[Call(12)]),
+                      Reply(parsed=qa.Answer(answer_si="කඩල 500 g ගන්න.", speech_si="කඩල ග්‍රෑම් 500ක් ගන්න.")))
+    out = qa.answer(RECIPE, text="12 දෙනෙකුට?")
+    assert len(seen) == 2 and out["scaled"] == [{"servings": 12}]
+    result = seen[1]["contents"][-1].parts[0].function_response.response["result"]
+    assert result["ingredients"] == [{"ingredient": "කඩල", "amount": "ග්‍රෑම් 500"}]
+    assert seen[1]["config_extra"]["tool_config"].function_calling_config.mode == "NONE"
+    assert seen[1]["models"] == ["fake-model"]  # same model: its tool call carries a thought signature
+
+
+def test_english_in_the_answer_is_asked_again(monkeypatch):
+    seen = fake_model(monkeypatch, Reply(parsed=qa.Answer(answer_si="Hummus is ready.", speech_si="Hummus.")),
+                      Reply(parsed=qa.Answer(answer_si="හුමුස් ලෑස්තියි.", speech_si="හුමුස් ලෑස්තියි.")))
+    assert qa.answer(RECIPE, text="?")["answer_si"] == "හුමුස් ලෑස්තියි." and len(seen) == 2
+
+
+def test_spoken_answer_says_the_written_numbers():
+    out = {"answer_si": "වතුර ලීටර් 1 3/4ක් (කෝප්ප 7) ගන්න.", "speech_si": "වතුර ලීටර් එකයි කාලක් ගන්න."}
+    assert qa.speech_for(out) == "වතුර ලීටර් 1 3/4ක් ගන්න."
+    out = {"answer_si": "කඩල 420 g ගන්න.", "speech_si": "කඩල ග්‍රෑම් 420ක් ගන්න."}
+    assert qa.speech_for(out) == "කඩල ග්‍රෑම් 420ක් ගන්න."

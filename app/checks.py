@@ -40,27 +40,37 @@ def _sinhala_strings(r: RecipeSi):
         yield "tips_si", t
 
 
+def script_problems(text: str) -> set[str]:
+    """What in this text isn't Sinhala: letters of other scripts, Latin words other than units, stray symbols such as
+    braces, and doubled vowel signs. Empty = clean."""
+    bad = set()
+    for ch in text:
+        cp = ord(ch)
+        if SINHALA[0] <= cp <= SINHALA[1] or cp in ZW or ch.isdigit() and ch.isascii() or ch in ALLOWED_SYMBOLS:
+            continue
+        if ch.isascii() and ch.isalpha():
+            continue  # Latin handled per token below
+        bad.add(ch)
+    for tok in re.findall(r"[A-Za-z]+", text):
+        if tok.lower() not in ALLOWED_LATIN_TOKENS:
+            bad.add(tok)
+    for a, b in zip(text, text[1:]):
+        if a == b and a in SIGNS:
+            bad.add(f"doubled vowel sign {a}{b}")
+    return bad
+
+
+def describe(bad: set[str]) -> str:
+    return ", ".join(sorted(f"'{b}' ({_script_name(b)})" for b in bad))
+
+
 def check_script(r: RecipeSi) -> list[str]:
     """Only Sinhala letters, digits, punctuation and a few unit abbreviations are allowed."""
     problems = []
     for field, text in _sinhala_strings(r):
-        bad = set()
-        for ch in text:
-            cp = ord(ch)
-            if SINHALA[0] <= cp <= SINHALA[1] or cp in ZW or ch.isdigit() and ch.isascii() or ch in ALLOWED_SYMBOLS:
-                continue
-            if ch.isascii() and ch.isalpha():
-                continue  # Latin handled per token below
-            bad.add(ch)
-        for tok in re.findall(r"[A-Za-z]+", text):
-            if tok.lower() not in ALLOWED_LATIN_TOKENS:
-                bad.add(tok)
-        for a, b in zip(text, text[1:]):
-            if a == b and a in SIGNS:
-                bad.add(f"doubled vowel sign {a}{b}")
+        bad = script_problems(text)
         if bad:
-            names = ", ".join(sorted(f"'{b}' ({_script_name(b)})" for b in bad))
-            problems.append(f"{field}: non-Sinhala text {names} in: {text[:80]}")
+            problems.append(f"{field}: non-Sinhala text {describe(bad)} in: {text[:80]}")
     return problems
 
 

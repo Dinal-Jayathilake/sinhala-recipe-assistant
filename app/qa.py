@@ -12,8 +12,9 @@ from pathlib import Path
 from typing import Optional
 
 from google.genai import types
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+from .checks import _numbers_in, describe, script_problems
 from .gemini import Usage, generate, parse
 from .units import frac, nice
 
@@ -30,8 +31,7 @@ Answer like a helpful person standing next to him in the kitchen:
 - If the question is garbled or you can't tell what he means, kindly ask him to say it again instead of guessing.
 - Write ONLY in Sinhala script (loanwords transliterated, e.g. ඕවන්, බටර්). Units g, ml, °C are allowed.
 
-Reply with JSON only, no code fences:
-{"heard_si": "<the question as you understood it, in Sinhala>", "answer_si": "<answer for reading; digits allowed>", "speech_si": "<same answer as natural speech for a voice to read: no brackets or symbols; numbers stay as digits with the unit word before them, e.g. ග්‍රෑම් 140ක්>"}
+answer_si is the answer for reading (digits allowed). speech_si is the same answer as natural speech for a voice to read: no brackets or symbols, and exactly the same numbers as answer_si, written as digits (fractions too: 3/4, 1 1/2, never as words) with the unit word before them, e.g. ග්‍රෑම් 140ක්, තේ හැඳි 3/4ක්.
 """
 
 UNIT_SI = {"g": "ග්‍රෑම්", "kg": "කිලෝ", "ml": "මිලි ලීටර්", "l": "ලීටර්", "cm": "සෙන්ටිමීටර්",
@@ -181,6 +181,103 @@ def _recipe_context(recipe: dict) -> str:
     return "RECIPE:\n" + json.dumps(slim, ensure_ascii=False)
 
 
+class Answer(BaseModel):
+    answer_si: str = Field(description="the answer for reading, in Sinhala script; digits allowed")
+    speech_si: str = Field(description="the same answer as natural Sinhala speech for a voice to read")
+
+
+def _run_tool(scaler, call) -> dict:
+    if call.name != "scale_recipe":
+        return {"error": f"unknown tool {call.name}"}
+    try:
+        n = int(round(float((call.args or {}).get("servings"))))
+    except (TypeError, ValueError):
+        return {"error": "servings must be a number of people"}
+    if not 1 <= n <= 200:
+        return {"error": "ask him how many people, from 1 to 200"}
+    return scaler(n)
+
+
+def _ask(recipe: dict, contents: list, usage: Optional[Usage]) -> tuple[dict, str, list]:
+    """One answer, always as the Answer schema. scale_recipe is run by this code rather than by the SDK's automatic
+    function calling: free text plus a tool let the model reply with its JSON wrapped in prose ("... Format strictly
+    as json: {...}"), which reached the chef, and with a schema the automatic loop kept calling the tool (9 calls for
+    a question about butter). Here the model gets one tool round, then must answer."""
+    scaler = make_scaler(recipe)
+    extra = {"tools": [scaler], "automatic_function_calling": types.AutomaticFunctionCallingConfig(disable=True)}
+    resp, model = generate("qa", contents, system=SYSTEM, schema=Answer, usage=usage, config_extra=extra)
+    calls = list(resp.function_calls or [])
+    if calls:
+        results = [types.Part(function_response=types.FunctionResponse(
+            id=c.id, name=c.name, response={"result": _run_tool(scaler, c)})) for c in calls]
+        contents = contents + [resp.candidates[0].content, types.Content(role="user", parts=results)]
+        no_more = types.ToolConfig(function_calling_config=types.FunctionCallingConfig(mode="NONE"))
+        resp, model = generate("qa", contents, system=SYSTEM, schema=Answer, usage=usage, models=[model],
+                               config_extra={**extra, "tool_config": no_more})
+    return read_answer(resp), model, [dict(c.args or {}) for c in calls]
+
+
+def read_answer(resp) -> dict:
+    parsed = getattr(resp, "parsed", None)
+    if isinstance(parsed, Answer):
+        return parsed.model_dump()
+    return salvage(resp.text or "")
+
+
+_FIELD = r'"%s"\s*:\s*"((?:[^"\\]|\\.)*)"'
+
+
+def salvage(raw: str) -> dict:
+    """The answer from a reply that isn't clean JSON: a JSON object inside prose, a cut-off object, or plain text.
+    Never returns the JSON itself or the words around it as the answer."""
+    dec = json.JSONDecoder()
+    for m in re.finditer(r"\{", raw):
+        try:
+            obj, _ = dec.raw_decode(raw, m.start())
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and isinstance(obj.get("answer_si"), str) and obj["answer_si"].strip():
+            return {"answer_si": obj["answer_si"], "speech_si": str(obj.get("speech_si") or obj["answer_si"])}
+    out = {}
+    for k in ("answer_si", "speech_si"):
+        m = re.search(_FIELD % k, raw, re.S)
+        if m:
+            try:
+                out[k] = json.loads(f'"{m.group(1)}"')
+            except json.JSONDecodeError:
+                out[k] = m.group(1)
+    if out.get("answer_si", "").strip():
+        out.setdefault("speech_si", out["answer_si"])
+        return out
+    text = re.split(r"\{|```|\bjson\b", raw, maxsplit=1, flags=re.I)[0]
+    text = re.sub(r"(?:[\s:,-]*[A-Za-z]+)+[\s:,.-]*$", "", text).strip()  # "... Format strictly as" before the JSON
+    return {"answer_si": text, "speech_si": text} if text else {}
+
+
+def _tidy(text: str) -> str:
+    # the model sometimes adds English glosses, "(Hummus)", despite the prompt
+    return re.sub(r"\s*\(\s*[A-Za-z][A-Za-z\s'-]{2,}\)", "", text).strip()
+
+
+def speech_for(out: dict) -> str:
+    """The model's spoken version, unless its numbers differ from the written answer's (it once wrote 1 3/4 litres
+    and said "one and a quarter"). Then the written answer is read instead, without its asides in brackets: the voice
+    step spells out its digits."""
+    text, speech = out["answer_si"], (out.get("speech_si") or "").strip()
+    written = set(_numbers_in(text))
+    if speech and set(_numbers_in(speech)) <= written and set(_numbers_in(re.sub(r"\([^)]*\)", "", text))) <= set(
+            _numbers_in(speech)):
+        return speech
+    return re.sub(r"\s*\([^)]*\)", "", text).strip()  # asides in brackets repeat an amount another way
+
+
+def problems(out: dict) -> set[str]:
+    """Anything in the answer that isn't plain Sinhala: JSON, English words, other scripts."""
+    if not out.get("answer_si", "").strip():
+        return {"empty answer"}
+    return script_problems(out["answer_si"]) | script_problems(out.get("speech_si", ""))
+
+
 def answer(recipe: dict, *, text: Optional[str] = None, audio: Optional[bytes] = None,
            history: Optional[list[dict]] = None, usage: Optional[Usage] = None) -> dict:
     heard = hear(audio, usage) if audio else None
@@ -190,26 +287,34 @@ def answer(recipe: dict, *, text: Optional[str] = None, audio: Optional[bytes] =
     for h in (history or [])[-4:]:
         q = (h.get("heard_si") or h.get("asked_text") or "").strip()
         a = (h.get("answer_si") or "").strip()
-        if q and a:  # skip half-empty turns (an answer that came back as plain text has no heard_si)
+        if q and a:  # skip half-empty turns
             contents.append(types.Content(role="user", parts=[types.Part(text=q)]))
             contents.append(types.Content(role="model", parts=[types.Part(text=a)]))
     contents.append(types.Content(role="user", parts=[types.Part(text=question)]))
-    resp, model = generate("qa", contents, system=SYSTEM, usage=usage,
-                           config_extra={"tools": [make_scaler(recipe)]})
-    raw = (resp.text or "").strip()
-    m = re.search(r"\{.*\}", raw, re.S)
-    try:
-        out = json.loads(m.group(0)) if m else {}
-    except json.JSONDecodeError:
-        out = {}
-    if not out.get("answer_si"):
-        if not raw:
-            raise RuntimeError("empty answer from the model")
-        out = {"heard_si": "", "answer_si": raw, "speech_si": raw}
-    for k in ("answer_si", "speech_si"):  # the model sometimes adds English glosses, "(Hummus)", despite the prompt
-        if out.get(k):
-            out[k] = re.sub(r"\s*\(\s*[A-Za-z][A-Za-z\s'-]{2,}\)", "", out[k])
-    if heard:
-        out["heard_si"] = heard  # what was actually said, not the model's paraphrase
+    best = None
+    for attempt in range(2):  # one more try if the answer has English, JSON or other scripts in it
+        try:
+            out, model, scaled = _ask(recipe, contents, usage)
+        except Exception:
+            if attempt or best:
+                break
+            raise
+        out = {k: _tidy(v) for k, v in out.items()}
+        bad = problems(out)
+        if best is None or len(bad) < len(best[1]):
+            best = (out, bad, model, scaled)
+        if not bad:
+            break
+        log.warning("answer has %s, %s", describe(bad), "asking again" if not attempt else "keeping the cleaner one")
+    out, bad, model, scaled = best
+    if "empty answer" in bad:
+        raise RuntimeError("empty answer from the model")
+    spoken = speech_for(out)
+    if spoken != out.get("speech_si"):
+        log.warning("spoken answer had other numbers than the written one; reading the written one")
+    out["speech_si"] = spoken
+    out["heard_si"] = question  # what was said or typed, never the model's paraphrase of it
     out["model"] = model
+    if scaled:
+        out["scaled"] = scaled
     return out

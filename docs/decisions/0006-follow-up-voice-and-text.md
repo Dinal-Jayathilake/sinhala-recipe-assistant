@@ -33,3 +33,11 @@ Two more found while testing:
 * **The model invented questions.** Given a clip with no question in it, the answering model, primed with the recipe, "heard" a plausible cooking question and answered it. Changing the prompt didn't help. Now a deterministic speech gate rejects silence and steady noise (fan, hum, hiss) before any model call, and voice questions are transcribed in a separate call (`qa-hear`, low thinking, 2–3 s) with no recipe in context, then answered as text. `heard_si` is the transcript, so the chef sees exactly what was heard.
 
 This supersedes "one model call that hears the question directly": the extra call costs about 2–3 s and well under a cent, and buys answers to the question that was actually asked.
+
+## Update, 29 Nov 2026: raw JSON in an answer
+A live answer showed the model's JSON after the Sinhala text ("... Format strictly as json: {"heard_si": ...}"). The answer was asked for as free text holding JSON, because the SDK's automatic tool calling was used for `scale_recipe`, and a reply that didn't parse was shown as it came. Now:
+* Every answer is requested with a response schema (`answer_si`, `speech_si`). `scale_recipe` is run by our code: the model gets one tool round, then must answer. Letting the SDK loop with a schema made it call the tool 9 times for a question about butter.
+* A reply that still isn't clean JSON is salvaged (the object inside the prose, or the fields of a cut-off object), and never shown with its JSON or the words around it.
+* An answer with English words, JSON or letters of another script is asked again once, and the cleaner of the two is kept.
+* `heard_si` is what the cook typed or what the transcription heard. The model's paraphrase ("you are asking ...") is no longer shown.
+* The spoken answer must carry the written answer's numbers. In one test the text said 1 3/4 litres and the speech said "one and a quarter"; when they differ, the written answer is read instead.
