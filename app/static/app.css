@@ -516,13 +516,19 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 .square .i { width: 22px; height: 22px; }
 .square[aria-expanded="true"] { background-color: var(--text); color: var(--on-text); }
 .askbar[data-state="recording"] .square { background-color: var(--surface); }
-.ask-form { display: flex; gap: var(--sp-2); margin-bottom: var(--sp-2); padding: var(--sp-1); border-radius: var(--pill); background-color: var(--surface); box-shadow: var(--float), inset 0 0 0 1.5px var(--border-control); }
+.ask-form { display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-2); padding: 6px; border-radius: var(--pill); background-color: var(--surface); box-shadow: var(--float), inset 0 0 0 1.5px var(--border-control); }
 .ask-form input { flex: 1; min-width: 0; min-height: var(--ctl-lg); padding: 0 var(--sp-4); border: 0; border-radius: var(--pill); background: transparent; color: var(--text); font: 500 var(--fs-lg)/1.4 var(--f-si); }
 .ask-form input::placeholder { color: var(--text-2); }
 .ask-form input:focus-visible { outline: none; }
 .ask-form:focus-within { box-shadow: var(--float), inset 0 0 0 2px var(--text); }
-.ask-form .send { min-height: var(--ctl-lg); padding: 0 var(--sp-5); border-radius: var(--pill); background-color: var(--accent); color: var(--on-accent); font: 700 var(--fs-md)/1 var(--f-si); display: inline-flex; align-items: center; gap: var(--sp-2); }
+.ask-form .send { flex: none; min-height: var(--ctl-lg); padding: 0 var(--sp-4); border-radius: var(--pill); background-color: var(--accent); color: var(--on-accent); font: 700 var(--fs-md)/1 var(--f-si); display: inline-flex; align-items: center; gap: var(--sp-2); }
 .ask-form .send .i { width: 18px; height: 18px; }
+/* The send button sits 6px inside the field's 2px focus ring, so its round end never touches the edge. On a
+   narrow phone it is a round icon button, leaving the field room for the question. */
+@media (max-width: 420px) {
+  .ask-form .send { width: var(--ctl-lg); padding: 0; justify-content: center; }
+  .ask-form .send span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 
 /* the answer, docked above the ask bar */
 .sheet[data-sheet] { position: fixed; left: 0; right: 0; bottom: var(--askbar-h, var(--askbar)); z-index: 25; pointer-events: none; padding: 0 var(--gutter); background: none; border-radius: 0; overflow: visible; }
