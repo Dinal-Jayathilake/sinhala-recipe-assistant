@@ -292,3 +292,6 @@ def test_chef_page_keeps_earlier_answers(web):
     assert 'aria-labelledby="qa-h" hidden' not in page
     assert page.index("දෙවැනි උත්තරය") < page.index("පළමු උත්තරය")  # newest first
     assert "දෙවැනි ප්‍රශ්නය" in page and f'/r/{tok}/qa/{first}.mp3' in page
+    store.add_qa(tok, {"heard_si": "බටර්?", "answer_si": LEAKED})  # saved before the fix
+    page = TestClient(web.app).get(f"/r/{tok}").text
+    assert "Format strictly" not in page and "පළමු උත්තරය" in page

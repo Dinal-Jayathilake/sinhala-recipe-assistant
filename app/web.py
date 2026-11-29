@@ -152,7 +152,7 @@ def sender_view(req: Request, token: str):
         msg = f"{recipe['sinhala']['title_si']}\n🍳 රෙසිපිය අහන්න / කියවන්න:\n{chef_url}"
         share = "https://wa.me/?text=" + urllib.parse.quote(msg)
     return tpl.TemplateResponse(req, "sender.html", {"st": st, "r": recipe, "token": token, "chef_url": chef_url,
-                                                   "share": share, "qa": store.qa_log(token)})
+                                                   "share": share, "qa": good_answers(token)})
 
 
 @app.get("/api/status/{token}")
@@ -165,12 +165,18 @@ def status(token: str):
 
 # ---------- chef's side ----------
 
+def good_answers(token: str) -> list[dict]:
+    """Stored answers worth showing or giving the model as history. Before the 29 Nov fix an answer could be saved
+    with the model's JSON in it (and its voice read that JSON out), so those are left out rather than shown again."""
+    return [q for q in store.qa_log(token) if q.get("answer_si") and "{" not in q["answer_si"]]
+
+
 @app.get("/r/{token}", response_class=HTMLResponse)
 def chef(req: Request, token: str):
     r = store.get_recipe(token)
     if not r:
         raise HTTPException(404, "not found")
-    qa = [q for q in store.qa_log(token) if q.get("answer_si") and q.get("id") is not None][-CHEF_ANSWERS:][::-1]
+    qa = [q for q in good_answers(token) if q.get("id") is not None][-CHEF_ANSWERS:][::-1]
     return tpl.TemplateResponse(req, "chef.html", {"r": r, "si": r["sinhala"], "token": token, "qa": qa})
 
 
@@ -246,7 +252,7 @@ async def ask(token: str, text: str = Form(""), audio_file: UploadFile | None = 
     def work():
         # Blocking work (ffmpeg + a ~10 s Gemini call) runs in the thread pool. Run inline in this async handler,
         # it froze the whole server, status polling and audio included, for every question.
-        history = store.qa_log(token)
+        history = good_answers(token)
         ans = qa.answer(r, text=text.strip() or None, audio=data, history=history, usage=usage)
         item = {"asked_text": text.strip(), "by_voice": bool(data), **ans, "usage": usage.calls,
                 "cost_usd": usage.total_usd()}
