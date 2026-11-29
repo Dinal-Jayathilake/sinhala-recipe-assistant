@@ -1,0 +1,360 @@
+{
+ "is_recipe": true,
+ "title": "Ultra-Smooth Restaurant-Quality Hummus",
+ "dish_summary": "A rich, velvety smooth chickpea and tahini spread served swirled on a plate with olive oil and spices, typically eaten with flatbread.",
+ "servings": 4,
+ "servings_estimated": true,
+ "total_minutes": 570,
+ "ingredients": [
+  {
+   "id": "dried_chickpeas",
+   "name": "dried chickpeas",
+   "quantity": 250.0,
+   "quantity_text": "250 grams",
+   "unit": "g",
+   "source": "spoken",
+   "grams": 250.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "water_soaking",
+   "name": "water for soaking",
+   "quantity": 1.0,
+   "quantity_text": "plenty of water",
+   "unit": "l",
+   "source": "estimated",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "water_cooking",
+   "name": "fresh water for cooking",
+   "quantity": 1.0,
+   "quantity_text": "about a liter",
+   "unit": "l",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "baking_soda",
+   "name": "baking soda",
+   "quantity": 0.5,
+   "quantity_text": "half a teaspoon",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 2.5,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "oil",
+   "name": "neutral oil",
+   "quantity": 100.0,
+   "quantity_text": "100 milliliters",
+   "unit": "ml",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "tahini",
+   "name": "tahini",
+   "quantity": 225.0,
+   "quantity_text": "225 grams",
+   "unit": "g",
+   "source": "spoken",
+   "grams": 225.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "lemon_juice",
+   "name": "lemon juice",
+   "quantity": 100.0,
+   "quantity_text": "100 milliliters",
+   "unit": "ml",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "salt",
+   "name": "salt",
+   "quantity": 1.5,
+   "quantity_text": "1.5 teaspoons",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 9.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "ice",
+   "name": "ice cubes",
+   "quantity": 100.0,
+   "quantity_text": "100 grams",
+   "unit": "g",
+   "source": "spoken",
+   "grams": 100.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "olive_oil",
+   "name": "olive oil",
+   "quantity": 2.0,
+   "quantity_text": "to taste",
+   "unit": "tbsp",
+   "source": "estimated",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": "garnish"
+  },
+  {
+   "id": "sumac_or_paprika",
+   "name": "sumac or red spice flakes",
+   "quantity": 1.0,
+   "quantity_text": "to taste",
+   "unit": "pinch",
+   "source": "estimated",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "garnish"
+  }
+ ],
+ "equipment": [
+  "large bowl",
+  "strainer / colander",
+  "cooking pot with lid",
+  "fine mesh skimmer",
+  "wooden spoon",
+  "food processor or blender",
+  "silicone spatula",
+  "serving plate",
+  "spoon"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "text": "Place 250 g of dried chickpeas into a large bowl and cover with plenty of water. Let soak for at least 8 hours (or overnight) until doubled in size.",
+   "ingredient_ids": [
+    "dried_chickpeas",
+    "water_soaking"
+   ],
+   "duration_minutes": 480.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Chickpeas have doubled in size compared to dry ones."
+  },
+  {
+   "n": 2,
+   "text": "Drain the soaked chickpeas using a strainer and transfer them to a cooking pot.",
+   "ingredient_ids": [
+    "dried_chickpeas"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 3,
+   "text": "Add 1 liter of fresh water and 1/2 tsp of baking soda to the pot with the chickpeas before turning on the heat, and stir to dissolve.",
+   "ingredient_ids": [
+    "water_cooking",
+    "baking_soda"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 4,
+   "text": "Place the pot on the burner over high heat and bring the water to a boil. When bubbling, reduce the heat to medium-low and skim off all foam that surfaces.",
+   "ingredient_ids": [],
+   "duration_minutes": 5.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium-low",
+   "visual_cue": "Surface foam is completely removed."
+  },
+  {
+   "n": 5,
+   "text": "Cover the pot partially with a lid and simmer the chickpeas for about 60 minutes until they start shedding their skins and softening.",
+   "ingredient_ids": [],
+   "duration_minutes": 60.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium-low",
+   "visual_cue": "Chickpeas shed their skins and break down easily."
+  },
+  {
+   "n": 6,
+   "text": "Uncover and continue simmering for an additional 30 minutes, stirring occasionally, until the chickpeas completely fall apart into a thick mash and almost all liquid evaporates.",
+   "ingredient_ids": [],
+   "duration_minutes": 30.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium-low",
+   "visual_cue": "Mash is thick and chickpeas completely crush to paste when pinched."
+  },
+  {
+   "n": 7,
+   "text": "Remove the pot from the heat and allow the mashed chickpeas to cool completely to room temperature.",
+   "ingredient_ids": [],
+   "duration_minutes": 20.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Cooled completely to the touch."
+  },
+  {
+   "n": 8,
+   "text": "Transfer the cooled chickpea puree to a food processor or blender and process for 2–3 minutes, stopping to scrape down the sides with a spatula, until a smooth paste forms.",
+   "ingredient_ids": [],
+   "duration_minutes": 3.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Smooth chickpea paste."
+  },
+  {
+   "n": 9,
+   "text": "Add 100 ml of neutral oil to the blender and process until emulsified, smooth, and visibly lightened in color.",
+   "ingredient_ids": [
+    "oil"
+   ],
+   "duration_minutes": 2.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Color brightens and texture turns creamy."
+  },
+  {
+   "n": 10,
+   "text": "Pour in 225 g of tahini and blend until fully integrated and thick.",
+   "ingredient_ids": [
+    "tahini"
+   ],
+   "duration_minutes": 1.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Thick, uniform emulsion."
+  },
+  {
+   "n": 11,
+   "text": "Add 100 ml of lemon juice and 1.5 tsp of salt, then blend again to combine.",
+   "ingredient_ids": [
+    "lemon_juice",
+    "salt"
+   ],
+   "duration_minutes": 1.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 12,
+   "text": "Add 100 g of ice cubes directly into the blender and process until the ice is completely crushed and incorporated.",
+   "ingredient_ids": [
+    "ice"
+   ],
+   "duration_minutes": 2.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Hummus becomes extra light, fluffy, and silky smooth."
+  },
+  {
+   "n": 13,
+   "text": "Place the hummus into the refrigerator to chill and firm up slightly before serving.",
+   "ingredient_ids": [],
+   "duration_minutes": 30.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Chilled and firmer consistency."
+  },
+  {
+   "n": 14,
+   "text": "Stir the chilled hummus to release any trapped air bubbles, then spoon several generous dollops onto the center of a shallow plate.",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 15,
+   "text": "Using the back of the spoon, swirl the hummus outward while rotating the plate, tap lightly, and create a shallow well in the center.",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Circular rim with a shallow well in the center."
+  },
+  {
+   "n": 16,
+   "text": "Drizzle olive oil into the center well and dust with sumac or dried spice flakes to finish.",
+   "ingredient_ids": [
+    "olive_oil",
+    "sumac_or_paprika"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Garnished plate ready to serve."
+  }
+ ],
+ "tips": [
+  "Always add baking soda before the water boils to prevent it from foaming over or bursting steam violently.",
+  "Do not worry if the boiled chickpeas look brown/unappealing; the color lightens drastically after oil and tahini are blended in.",
+  "The cooked chickpea mash can be frozen after cooling and blended into fresh hummus later.",
+  "Ice cools down the friction heat from blending and whips air into the hummus, making it extra pale, light, and creamy."
+ ],
+ "left_out": [
+  "Introductory remarks criticizing overpriced restaurant or mediocre store-bought hummus",
+  "Comment prompts and channel subscription outro"
+ ],
+ "gaps": [
+  "The exact kind of neutral oil for blending wasn't specified; vegetable, sunflower, or light olive oil works.",
+  "The specific red spice garnish wasn't explicitly named; sumac or paprika was assumed."
+ ]
+}

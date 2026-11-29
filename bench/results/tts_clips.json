@@ -1,0 +1,198 @@
+[
+ {
+  "tag": "gemini-3.8-flash-lite-tts",
+  "mode": "clips",
+  "clips": [
+   {
+    "name": "garlic-intro",
+    "ok": true,
+    "seconds": 6.4,
+    "audio_s": 43.1,
+    "chars": 523
+   },
+   {
+    "name": "garlic-8-parmesan",
+    "ok": true,
+    "seconds": 2.8,
+    "audio_s": 10.8,
+    "chars": 96
+   },
+   {
+    "name": "chicken-12-temp",
+    "ok": true,
+    "seconds": 3.2,
+    "audio_s": 16.5,
+    "chars": 166
+   }
+  ],
+  "ok": true,
+  "usd": 0.03533,
+  "wall_s": 12.5,
+  "calls": [
+   {
+    "stage": "tts-garlic-intro",
+    "model": "gemini-3.8-flash-lite-tts",
+    "seconds": 6.2,
+    "input_tokens": 286,
+    "output_tokens": 1071
+   },
+   {
+    "stage": "tts-garlic-8-parmesan",
+    "model": "gemini-3.8-flash-lite-tts",
+    "seconds": 2.7,
+    "input_tokens": 81,
+    "output_tokens": 263
+   },
+   {
+    "stage": "tts-chicken-12-temp",
+    "model": "gemini-3.8-flash-lite-tts",
+    "seconds": 3.1,
+    "input_tokens": 121,
+    "output_tokens": 408
+   }
+  ],
+  "n429": 0,
+  "failures": [],
+  "app_usd": 0.0092
+ },
+ {
+  "tag": "gemini-3.1-flash-tts-preview",
+  "mode": "clips",
+  "clips": [
+   {
+    "name": "garlic-8-parmesan",
+    "ok": true,
+    "seconds": 6.2,
+    "audio_s": 9.3,
+    "chars": 96
+   },
+   {
+    "name": "chicken-12-temp",
+    "ok": true,
+    "seconds": 7.5,
+    "audio_s": 16.3,
+    "chars": 166
+   }
+  ],
+  "ok": true,
+  "usd": 0.01296,
+  "wall_s": 13.8,
+  "calls": [
+   {
+    "stage": "tts-garlic-8-parmesan",
+    "model": "gemini-3.1-flash-tts-preview",
+    "seconds": 6.1,
+    "input_tokens": 81,
+    "output_tokens": 232
+   },
+   {
+    "stage": "tts-chicken-12-temp",
+    "model": "gemini-3.1-flash-tts-preview",
+    "seconds": 7.4,
+    "input_tokens": 121,
+    "output_tokens": 406
+   }
+  ],
+  "n429": 0,
+  "failures": [],
+  "app_usd": 0.013
+ },
+ {
+  "tag": "gemini-2.5-flash-preview-tts",
+  "mode": "clips",
+  "clips": [
+   {
+    "name": "garlic-intro",
+    "ok": true,
+    "seconds": 18.5,
+    "audio_s": 46.0,
+    "chars": 523
+   },
+   {
+    "name": "garlic-8-parmesan",
+    "ok": true,
+    "seconds": 5.2,
+    "audio_s": 8.4,
+    "chars": 96
+   },
+   {
+    "name": "chicken-12-temp",
+    "ok": true,
+    "seconds": 6.9,
+    "audio_s": 15.0,
+    "chars": 166
+   }
+  ],
+  "ok": true,
+  "usd": 0.03509,
+  "wall_s": 30.8,
+  "calls": [
+   {
+    "stage": "tts-garlic-intro",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 18.3,
+    "input_tokens": 286,
+    "output_tokens": 1147
+   },
+   {
+    "stage": "tts-garlic-8-parmesan",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.1,
+    "input_tokens": 81,
+    "output_tokens": 209
+   },
+   {
+    "stage": "tts-chicken-12-temp",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 6.8,
+    "input_tokens": 121,
+    "output_tokens": 374
+   }
+  ],
+  "n429": 0,
+  "failures": [],
+  "app_usd": 0.0091
+ },
+ {
+  "tag": "gemini-2.5-pro-preview-tts",
+  "mode": "clips",
+  "clips": [
+   {
+    "name": "garlic-8-parmesan",
+    "ok": true,
+    "seconds": 7.7,
+    "audio_s": 8.5,
+    "chars": 96
+   },
+   {
+    "name": "chicken-12-temp",
+    "ok": true,
+    "seconds": 16.7,
+    "audio_s": 16.6,
+    "chars": 166
+   }
+  ],
+  "ok": true,
+  "usd": 0.01266,
+  "wall_s": 24.5,
+  "calls": [
+   {
+    "stage": "tts-garlic-8-parmesan",
+    "model": "gemini-2.5-pro-preview-tts",
+    "seconds": 7.6,
+    "input_tokens": 81,
+    "output_tokens": 211
+   },
+   {
+    "stage": "tts-chicken-12-temp",
+    "model": "gemini-2.5-pro-preview-tts",
+    "seconds": 16.6,
+    "input_tokens": 121,
+    "output_tokens": 412
+   }
+  ],
+  "n429": 0,
+  "failures": [],
+  "app_usd": 0.0033
+ }
+]

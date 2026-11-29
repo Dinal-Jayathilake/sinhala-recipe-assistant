@@ -1,0 +1,140 @@
+[
+ {
+  "model": "gemini-3.8-flash-lite-tts",
+  "vid": "Gynu6NydVJQ",
+  "steps": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "seconds": 6.8,
+  "silences": 13,
+  "total_s": 50.7,
+  "cut_at_s": [
+   13.73,
+   18.52,
+   27.25
+  ],
+  "shortest_chosen_pause_s": 0.92,
+  "longest_other_pause_s": 0.76,
+  "calls": [
+   {
+    "stage": "tts-group",
+    "model": "gemini-3.8-flash-lite-tts",
+    "seconds": 6.8,
+    "input_tokens": 373,
+    "output_tokens": 1263
+   }
+  ],
+  "segments": [
+   {
+    "n": 1,
+    "audio_s": 13.7,
+    "share_ratio": 1.02,
+    "cer_own": 0.007,
+    "cer_best_other": 0.788,
+    "transcript": "ලොකු බඳුනකට වියළි කඩල ග්‍රෑම් දෙසිය පනහක් දාලා ඒකට වතුර ලීටර් එකක් විතර එකතු කරන්න කඩල ඇට දෙගුණයක් වෙනකම් අඩුම තරමේ පැය අටක් හෝ රෑයක් එළිවෙනකම් හොඳට පෙඟෙන්න තියන්න"
+   },
+   {
+    "n": 2,
+    "audio_s": 4.8,
+    "share_ratio": 0.36,
+    "cer_own": 0.686,
+    "cer_best_other": 0.81,
+    "transcript": "පෙඟුණු කඩල ටික පෙරනයකින් පෙරාගෙන සාස්පානකට දාගන්න."
+   },
+   {
+    "n": 3,
+    "audio_s": 8.7,
+    "share_ratio": 0.61,
+    "cer_own": 0.745,
+    "cer_best_other": 0.336,
+    "transcript": "ලිප පත්තු කරන්න කලින් එකට අලුත් වතුර ලීටර් එකක් සහ බේකින් සෝඩා තේ හැඳි භාගයක් දාලා දිය වෙනකන් හැන්දෙන් කලවම් කරන්න"
+   },
+   {
+    "n": 4,
+    "audio_s": 23.4,
+    "share_ratio": 2.43,
+    "cer_own": 1.0,
+    "cer_best_other": 1.0,
+    "transcript": ""
+   }
+  ],
+  "aligned": false
+ },
+ {
+  "model": "gemini-3.8-flash-lite-tts",
+  "vid": "j1iq2hElcSc",
+  "steps": [
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "seconds": 4.4,
+  "silences": 7,
+  "total_s": 23.8,
+  "cut_at_s": [
+   3.3,
+   6.55,
+   12.51,
+   16.32
+  ],
+  "shortest_chosen_pause_s": 0.42,
+  "longest_other_pause_s": 0.38,
+  "calls": [
+   {
+    "stage": "tts-group",
+    "model": "gemini-3.8-flash-lite-tts",
+    "seconds": 4.4,
+    "input_tokens": 362,
+    "output_tokens": 591
+   }
+  ],
+  "segments": [
+   {
+    "n": 9,
+    "audio_s": 3.3,
+    "share_ratio": 0.94,
+    "cer_own": 0.577,
+    "cer_best_other": 0.826,
+    "transcript": "තම්බපු ස්පැගටි පෙරණේකට දාලා වතුර බේරලා"
+   },
+   {
+    "n": 10,
+    "audio_s": 3.2,
+    "share_ratio": 0.71,
+    "cer_own": 0.728,
+    "cer_best_other": 0.535,
+    "transcript": "කෙලින්ම සුදු ළූණු තෙල් තියෙන පෑන් එකට දාන්න."
+   },
+   {
+    "n": 11,
+    "audio_s": 6.0,
+    "share_ratio": 0.76,
+    "cer_own": 0.812,
+    "cer_best_other": 0.446,
+    "transcript": "අඬුවක් අරගෙන ස්පැගටි හැම නූලකම සුදු ළුූණු තෙල් හොඳට තැවරෙන විදියට"
+   },
+   {
+    "n": 12,
+    "audio_s": 3.8,
+    "share_ratio": 0.89,
+    "cer_own": 0.747,
+    "cer_best_other": 0.587,
+    "transcript": "විනාඩි එකක් විතර හොඳින් පෙරළමින් කලවම් කරන්න."
+   },
+   {
+    "n": 13,
+    "audio_s": 7.5,
+    "share_ratio": 2.12,
+    "cer_own": 0.0,
+    "cer_best_other": 0.711,
+    "transcript": "ස්පැගටි පිඟන් වලට බෙදලා උඩින් තව චුට්ටක් පාමසාන් චීස් සහ කෑලි මිරිස් ඉහලා කෑමට ගන්න"
+   }
+  ],
+  "aligned": false
+ }
+]

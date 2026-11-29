@@ -1,0 +1,221 @@
+{% extends "sender_base.html" %}
+{% block title %}{% if r %}{{ r.english.title }}{% elif st.state == 'error' %}Didn't work{% else %}Working…{% endif %} · Sinhala recipes{% endblock %}
+{% block head %}{% if not r and st.state != 'error' %}<noscript><meta http-equiv="refresh" content="5"></noscript>{% endif %}{% endblock %}
+{% block main %}
+{% set vid = r.video_id if r else video_id_for(token) %}
+{% if not r %}
+{# ---------------- in progress / failed ---------------- #}
+<div class="narrow progress-page">
+  <a href="/" class="back">{{ icon('arrow-left') }}<span>All recipes</span></a>
+  {% if st.state == 'error' %}
+  <section class="panel is-error" aria-labelledby="d-title">
+    <span class="badge badge-bad" aria-hidden="true">{{ icon('alert') }}</span>
+    <h1 class="display" id="d-title">Couldn't make this one</h1>
+    {% set tech = st.message and st.message.startswith('Something went wrong:') %}
+    <p class="lede">{% if tech %}Something went wrong while making it. Trying again usually works.{% else %}{{ st.message or 'Something went wrong while making it.' }}{% endif %}</p>
+    {% if tech %}
+    <details class="err-detail">
+      <summary>Technical details</summary>
+      <p>{{ st.message[22:]|trim }}</p>
+    </details>
+    {% endif %}
+    <div class="actions">
+      {% if vid %}
+      <form method="post" action="/new">
+        <input type="hidden" name="url" value="https://www.youtube.com/watch?v={{ vid }}">
+        <input type="hidden" name="redo" value="1">
+        <button class="btn btn-primary btn-lg" type="submit" data-busy="Starting…">{{ icon('refresh') }}<span>Try again</span></button>
+      </form>
+      {% endif %}
+      <a class="btn btn-lg" href="/">Paste a different link</a>
+    </div>
+    {% if vid %}
+    <a class="video-row" href="https://www.youtube.com/watch?v={{ vid }}" target="_blank" rel="noopener">
+      <span class="thumb" aria-hidden="true"><span class="thumb-img" style="background-image:url(https://i.ytimg.com/vi/{{ vid }}/mqdefault.jpg)"></span></span>
+      <span>Open the video on YouTube</span>{{ icon('external') }}
+    </a>
+    {% endif %}
+  </section>
+  {% else %}
+  {% set order = ['queued', 'watching', 'adapting', 'voicing', 'done'] %}
+  {% set cur = order.index(st.state) if st.state in order else 0 %}
+  <section class="panel" id="progress" data-token="{{ token }}" data-state="{{ st.state }}" data-started="{{ st.started or '' }}" aria-labelledby="d-title">
+    <span class="badge" aria-hidden="true">{{ icon('pot') }}</span>
+    <h1 class="display" id="d-title">Making the Sinhala recipe</h1>
+    <p class="lede">Usually two or three minutes. You can close this page; it keeps going and the recipe will be in your list.</p>
+    <p class="clock"><span class="vh">Time so far </span><span data-elapsed>{{ st.started|elapsed }}</span></p>
+    <p class="vh" role="status" data-stage-status></p>
+    <ol class="stages">
+      {% for key, name, note in [
+        ('queued', 'Getting started', 'Your link is in the queue'),
+        ('watching', 'Watching the video', 'Ingredients, amounts and every step'),
+        ('adapting', 'Writing the Sinhala recipe', 'Metric amounts, local swaps, then checked'),
+        ('voicing', 'Recording the audio', 'One clip for the ingredients, one per step'),
+        ('done', 'Ready to send', 'Share it with the chef on WhatsApp')] %}
+      {% set i = loop.index0 %}
+      <li class="stage {{ 'is-done' if i < cur else ('is-now' if i == cur else '') }}" data-s="{{ key }}" {% if i == cur %}aria-current="step"{% endif %}>
+        <span class="stage-mark">{% if i < cur %}{{ icon('check') }}<span class="vh">Done: </span>{% elif i == cur %}{{ icon('spinner', 'spin') }}{% endif %}</span>
+        <span class="stage-name">{{ name }}<span class="vh">. </span><span class="stage-note">{{ note }}</span></span>
+      </li>
+      {% endfor %}
+    </ol>
+    {% if vid %}
+    <a class="video-row" href="https://www.youtube.com/watch?v={{ vid }}" target="_blank" rel="noopener">
+      <span class="thumb" aria-hidden="true"><span class="thumb-img" style="background-image:url(https://i.ytimg.com/vi/{{ vid }}/mqdefault.jpg)"></span></span>
+      <span>The video on YouTube</span>{{ icon('external') }}
+    </a>
+    {% endif %}
+  </section>
+  {% endif %}
+</div>
+{% else %}
+{# ---------------- done: review and send ---------------- #}
+{% set si = r.sinhala %}{% set en = r.english %}
+<div class="review">
+  <a href="/" class="back">{{ icon('arrow-left') }}<span>All recipes</span></a>
+  <header class="r-head">
+    <span class="thumb" aria-hidden="true"><span class="thumb-img" style="background-image:url(https://i.ytimg.com/vi/{{ r.video_id }}/hqdefault.jpg)"></span></span>
+    <div class="r-head-text">
+      <p class="status-ok">{{ icon('circle-check') }}<span>Ready to send</span></p>
+      <h1 class="display">{{ en.title }}</h1>
+      <p class="r-si-title" lang="si">{{ si.title_si }}</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" href="{{ share }}" target="_blank" rel="noopener">{{ icon('whatsapp') }}<span>Send to the chef</span></a>
+        <button class="btn btn-lg" type="button" data-copy="{{ chef_url }}" data-js-only hidden>{{ icon('copy') }}<span>Copy link</span></button>
+        <a class="text-link" href="{{ chef_url }}" target="_blank" rel="noopener"><span>See the chef's page</span>{{ icon('external') }}</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="r-grid">
+    <div class="r-main">
+      <section class="block" aria-labelledby="ing-title">
+        <h2 class="h-2 ruled" id="ing-title">Ingredients <span class="count">{{ si.ingredients|length }}</span></h2>
+        <p class="block-note">Left: what the tool understood from the video{% if en.servings %}, for {{ en.servings }}{% if en.servings_estimated %} (estimated){% endif %}{% endif %}. Right: what the chef reads.</p>
+        <div class="sbs-head"><span>From the video</span><span>For the chef</span></div>
+        {% set en_by_id = {} %}{% for i in en.ingredients %}{% set _ = en_by_id.update({i.id: i}) %}{% endfor %}
+        {% for i in si.ingredients %}{% set e = en_by_id.get(i.id) %}
+        <div class="sbs-row">
+          <div>
+            <span class="lang">EN</span>
+            {% if e %}{{ e.quantity_text }} {{ e.name }}{% if e.prep %}, {{ e.prep }}{% endif %}
+            {% if e.source == 'estimated' %}<span class="tag tag--warn">estimated</span>{% elif e.source != 'spoken' %}<span class="tag">{{ e.source|replace('_', ' ') }}</span>{% endif %}
+            {% else %}<span class="muted">(added in Sinhala)</span>{% endif %}
+          </div>
+          <div lang="si">
+            <span class="lang">SI</span>
+            <strong>{{ i.name_si }}</strong> – {{ i.amount_si }}
+            {% if i.estimated %}<span class="tag tag--warn">ආසන්න</span>{% endif %}
+            {% if i.substitute_si %}<span class="sub" style="display:block">නැත්නම්: {{ i.substitute_si }}</span>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </section>
+
+      <section class="block" aria-labelledby="steps-title">
+        <h2 class="h-2 ruled" id="steps-title">Steps <span class="count">{{ si.steps|length }}</span></h2>
+        <p class="block-note">Play any step to hear exactly what the chef will hear.</p>
+        <div class="sbs-head steps"><span>From the video</span><span>For the chef</span></div>
+        {% for t in si.steps %}{% set s = en.steps[loop.index0] if loop.index0 < en.steps|length else none %}
+        <div class="sbs-row step-row">
+          <span class="n">{{ t.n }}</span>
+          <div class="cols">
+            <div>
+              <span class="lang">EN</span>{{ s.text if s else '' }}
+              {% if s and (s.duration_minutes or s.heat_level or s.temperature_c) %}
+              <div class="chips">
+                {% if s.duration_minutes %}<span class="tag">{{ s.duration_minutes|minutes_en }}</span>{% endif %}
+                {% if s.heat_level %}<span class="tag">{{ s.heat_level }} heat</span>{% endif %}
+                {% if s.temperature_c %}<span class="tag">{{ s.temperature_c|round|int }} °C</span>{% endif %}
+              </div>
+              {% endif %}
+            </div>
+            <div class="si-side" lang="si">
+              <div><span class="lang">SI</span>{{ t.text_si }}</div>
+              {% if r.audio and r.audio.steps and r.audio.steps[t.n|string] %}
+              <a class="mini-play" href="/r/{{ token }}/a/{{ r.audio.steps[t.n|string] }}" data-play aria-label="Play step {{ t.n }} in Sinhala">
+                <span class="disc">{{ icon('play', 'i-play') }}{{ icon('pause', 'i-pause') }}</span><span lang="en">Play</span>
+              </a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+        {% if si.kitchen_note_si %}
+        <div class="sbs-row">
+          <div><span class="muted">Note about the kitchen</span></div>
+          <div lang="si">{{ si.kitchen_note_si }}</div>
+        </div>
+        {% endif %}
+      </section>
+
+      {% if en.tips or si.tips_si %}
+      <section class="block" aria-labelledby="tips-title">
+        <h2 class="h-2 ruled" id="tips-title">Tips</h2>
+        <div class="sbs-head"><span>From the video</span><span>For the chef</span></div>
+        <div class="sbs-row">
+          <ul class="list-plain">{% for t in en.tips %}<li>{{ icon('bulb') }}<span>{{ t }}</span></li>{% endfor %}</ul>
+          <ul class="list-plain" lang="si">{% for t in si.tips_si %}<li>{{ icon('bulb') }}<span>{{ t }}</span></li>{% endfor %}</ul>
+        </div>
+      </section>
+      {% endif %}
+
+      {% if en.gaps or en.left_out %}
+      <section class="block" aria-labelledby="gaps-title">
+        <h2 class="h-2 ruled" id="gaps-title">What the video didn't say</h2>
+        <ul class="list-plain">
+          {% for g in en.gaps %}<li>{{ icon('question') }}<span><strong>Assumed:</strong> {{ g }}</span></li>{% endfor %}
+          {% for g in en.left_out %}<li>{{ icon('x') }}<span><strong>Left out:</strong> {{ g }}</span></li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      <section class="block" aria-labelledby="qa-title">
+        <h2 class="h-2 ruled" id="qa-title">Chef's questions{% if qa %} <span class="count">{{ qa|length }}</span>{% endif %}</h2>
+        {% if qa %}
+        <ul class="qa-list">
+          {% for q in qa|reverse %}
+          <li class="qa">
+            <p class="qa-q" lang="si">{{ icon('mic' if q.by_voice else 'keyboard') }}<span>{{ q.heard_si or q.asked_text }}</span></p>
+            <p lang="si">{{ q.answer_si }}</p>
+            <p class="qa-meta">{{ 'Asked by voice' if q.by_voice else 'Typed' }}, {{ q.at|ago }}{% if q.cost_usd %}, {{ q.cost_usd|usd }}{% endif %}</p>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="muted">No questions yet. When the chef asks one, it shows up here with the answer.</p>
+        {% endif %}
+      </section>
+    </div>
+
+    <aside class="r-aside" aria-labelledby="receipt-title">
+      <div class="details">
+        <h2 class="h-3" id="receipt-title">How it was made</h2>
+        <dl>
+          <div class="row"><dt>Checks</dt><dd>
+            {% if r.checks.passed %}<span class="ok">{{ icon('circle-check') }} All passed</span>
+            {% else %}<span class="bad">{{ icon('alert') }} {{ r.checks.remaining_problems|length }} open</span>{% endif %}
+          </dd></div>
+          <div class="row"><dt>Fix rounds</dt><dd>{{ r.checks.fix_rounds }}</dd></div>
+          <div class="row"><dt>Made in</dt><dd>{{ r.seconds|seconds_en }}</dd></div>
+          <div class="row"><dt>Cost</dt><dd>{{ r.cost_usd|usd }}</dd></div>
+          <div class="row"><dt>Watched by</dt><dd>{{ r.models.extract }}</dd></div>
+          <div class="row"><dt>Written by</dt><dd>{{ r.models.adapt }}</dd></div>
+          {% if r.created %}<div class="row"><dt>Made</dt><dd>{{ r.created|ago }}</dd></div>{% endif %}
+          <div class="row"><dt>Video</dt><dd><a href="{{ r.video_url }}" target="_blank" rel="noopener">YouTube {{ icon('external') }}</a></dd></div>
+        </dl>
+        {% if not r.checks.passed %}
+        <ul class="problems">{% for p in r.checks.remaining_problems %}<li>{{ p }}</li>{% endfor %}</ul>
+        {% endif %}
+        <form class="remake" method="post" action="/new" data-confirm="Confirm: make it again">
+          <input type="hidden" name="url" value="{{ r.video_url }}"><input type="hidden" name="redo" value="1">
+          <button class="btn btn-block" type="submit">{{ icon('refresh') }}<span>Make it again</span></button>
+        </form>
+      </div>
+    </aside>
+  </div>
+</div>
+<audio id="player" preload="none"></audio>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ asset('/static/sender.js') }}" defer></script>{% endblock %}

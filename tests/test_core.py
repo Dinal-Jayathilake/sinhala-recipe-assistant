@@ -1,0 +1,102 @@
+"""Fast, offline tests for the deterministic parts: conversion, Sinhala numbers, quality checks, scaling."""
+from types import SimpleNamespace as NS
+
+from app import checks
+from app.numbers_si import spell_out
+from app.qa import make_scaler
+from app.schemas import Extraction, Ingredient, IngredientSi, RecipeSi, Step, StepSi
+from app.units import best_metric, conversion_table, f_to_c, frac, nice
+
+
+# ---------- units ----------
+
+def ing(**kw):
+    base = dict(quantity=None, unit=None, grams=None, is_liquid=False)
+    base.update(kw)
+    return NS(**base)
+
+
+def test_f_to_c_rounds_like_an_oven_dial():
+    assert f_to_c(350) == 175
+    assert f_to_c(425) == 220
+
+
+def test_spoons_stay_spoons_but_lots_of_butter_is_weighed():
+    assert best_metric(ing(quantity=0.25, unit="tsp")) == (0.25, "tsp")
+    assert best_metric(ing(quantity=10, unit="Tbsp", grams=141)) == (141, "g")
+
+
+def test_cups_of_solids_go_to_grams_and_liquids_to_ml():
+    assert best_metric(ing(quantity=0.25, unit="cup", grams=22.5)) == (22, "g")
+    assert best_metric(ing(quantity=1, unit="cup", is_liquid=True)) == (240, "ml")
+
+
+def test_nice_rounding_and_fractions():
+    assert nice(141, "g") == (140, "g")
+    assert nice(1500, "ml") == (1.5, "l")
+    assert frac(0.5) == "1/2" and frac(1.5) == "1 1/2" and frac(2.0) == "2"
+
+
+# ---------- Sinhala numbers for speech ----------
+
+def test_spell_out_keeps_case_endings():
+    assert spell_out("විනාඩි 5ක්") == "විනාඩි පහක්"
+    assert spell_out("ග්‍රෑම් 140ක්") == "ග්‍රෑම් එකසිය හතළිහක්"
+    assert spell_out("තේ හැඳි 1/4ක්") == "තේ හැඳි කාලක්"
+    assert spell_out("මේස හැඳි 1 1/2ක්") == "මේස හැඳි එකහමාරක්"
+
+
+def test_spell_out_temperature_matches_written_number():
+    # The bug this prevents: text said 176°C, speech said "160".
+    assert "එකසිය හැත්තෑ හය" in spell_out("176°C ට")
+
+
+# ---------- quality checks ----------
+
+def recipe_si(title="ගාලික් බ්‍රෙඩ්", step_text="ඕවන් එක 175°C ට රත් කරන්න.", step_speech="ඕවන් එක අංශක 175ට රත් කරන්න.",
+              amount="ග්‍රෑම් 140 (මේස හැඳි 10ක් පමණ)", q=140):
+    return RecipeSi(
+        title_si=title, summary_si="රසවත් පාන්", intro_speech_si="අද අපි හදන්නේ ගාලික් බ්‍රෙඩ්",
+        ingredients=[IngredientSi(id="butter", name_si="බටර්", quantity_metric=q, unit_metric="g", amount_si=amount, estimated=False)],
+        equipment_si=["ඕවන් එක"], steps=[StepSi(n=1, text_si=step_text, speech_si=step_speech)])
+
+
+def extraction():
+    return Extraction(
+        is_recipe=True, title="Garlic bread", dish_summary="x", servings=6,
+        ingredients=[Ingredient(id="butter", name="butter", quantity=10, quantity_text="10 tbsp", unit="tbsp",
+                                source="on_screen", grams=141)],
+        equipment=["oven"], steps=[Step(n=1, text="Preheat to 350F", ingredient_ids=["butter"], temperature_f=350)])
+
+
+def test_clean_recipe_passes_all_checks():
+    e = extraction()
+    assert checks.run_all(e, recipe_si(), conversion_table(e)) == []
+
+
+def test_foreign_script_and_latin_words_are_caught():
+    probs = checks.check_script(recipe_si(title="హమ్మస් hummus"))
+    assert any("Telugu" in p for p in probs) and any("hummus" in p for p in probs)
+
+
+def test_doubled_vowel_sign_is_caught():
+    assert checks.check_script(recipe_si(title="ලුුණු"))
+
+
+def test_wrong_amount_and_mismatched_speech_are_caught():
+    e = extraction()
+    table = conversion_table(e)
+    assert checks.check_numbers(recipe_si(amount="ග්‍රෑම් 104", q=104), table)
+    assert checks.check_speech_numbers(recipe_si(step_speech="ඕවන් එක අංශක 160ට රත් කරන්න."))
+
+
+# ---------- scaling ----------
+
+def test_scale_recipe_is_arithmetic_not_guesswork():
+    r = {"english": {"servings": 6}, "sinhala": {"ingredients": [
+        {"name_si": "කඩල", "quantity_metric": 250, "unit_metric": "g", "amount_si": "ග්‍රෑම් 250"},
+        {"name_si": "වතුර", "quantity_metric": 1, "unit_metric": "l", "amount_si": "ලීටර් 1"},
+        {"name_si": "සෝඩා", "quantity_metric": 0.5, "unit_metric": "tsp", "amount_si": "තේ හැඳි 1/2"}]}}
+    out = make_scaler(r)(12)
+    amounts = [row["amount"] for row in out["ingredients"]]
+    assert amounts == ["ග්‍රෑම් 500", "ලීටර් 2", "තේ හැඳි 1"]

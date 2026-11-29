@@ -1,0 +1,357 @@
+{
+ "is_recipe": true,
+ "title": "Smooth and Creamy Homemade Hummus",
+ "dish_summary": "A smooth, creamy, and delicious homemade hummus made from scratch, served with pita or flatbread.",
+ "servings": 4,
+ "servings_estimated": true,
+ "total_minutes": 630,
+ "ingredients": [
+  {
+   "id": "dried_chickpeas",
+   "name": "dried chick peas",
+   "quantity": 250.0,
+   "quantity_text": "250 grams",
+   "unit": "g",
+   "source": "spoken",
+   "grams": 250.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "water_soak",
+   "name": "water",
+   "quantity": null,
+   "quantity_text": "plenty",
+   "unit": null,
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "water_cook",
+   "name": "fresh water",
+   "quantity": 1.0,
+   "quantity_text": "about a liter",
+   "unit": "l",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "baking_soda",
+   "name": "baking soda",
+   "quantity": 0.5,
+   "quantity_text": "half a teaspoon",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 3.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "oil",
+   "name": "oil",
+   "quantity": 100.0,
+   "quantity_text": "100 milliliters",
+   "unit": "ml",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "tahini",
+   "name": "tahini",
+   "quantity": 225.0,
+   "quantity_text": "225 grams",
+   "unit": "g",
+   "source": "spoken",
+   "grams": 225.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "lemon_juice",
+   "name": "lemon juice",
+   "quantity": 100.0,
+   "quantity_text": "100 milliliters",
+   "unit": "ml",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "salt",
+   "name": "salt",
+   "quantity": 1.5,
+   "quantity_text": "1.5 teaspoons",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 9.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "ice",
+   "name": "ice",
+   "quantity": 100.0,
+   "quantity_text": "100 grams",
+   "unit": "g",
+   "source": "spoken",
+   "grams": 100.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "olive_oil_topping",
+   "name": "olive oil",
+   "quantity": null,
+   "quantity_text": "favorite olive oil",
+   "unit": null,
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "toppings",
+   "name": "toppings",
+   "quantity": null,
+   "quantity_text": "favorite toppings",
+   "unit": null,
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  }
+ ],
+ "equipment": [
+  "bowl",
+  "strainer",
+  "pot",
+  "wooden spoon",
+  "food processor or blender",
+  "spatula",
+  "plate",
+  "spoon"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "text": "Measure out 250 grams of dried chick peas into a bowl and cover them with plenty of water.",
+   "ingredient_ids": [
+    "dried_chickpeas",
+    "water_soak"
+   ],
+   "duration_minutes": 480.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "chickpeas double in size after soaking"
+  },
+  {
+   "n": 2,
+   "text": "Drain the soaked chick peas and transfer them to a pot for cooking.",
+   "ingredient_ids": [
+    "dried_chickpeas"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 3,
+   "text": "Pour in about a liter of fresh water and add half a teaspoon of baking soda.",
+   "ingredient_ids": [
+    "water_cook",
+    "baking_soda"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 4,
+   "text": "Place the pot on the burner and bring the water to a boil on medium-high heat.",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium-high",
+   "visual_cue": "water is boiling and foaming"
+  },
+  {
+   "n": 5,
+   "text": "Reduce the heat, skim off any foam that rises to the top, cover the pot with a lid, and let the chickpeas cook for about 1 hour.",
+   "ingredient_ids": [],
+   "duration_minutes": 60.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium",
+   "visual_cue": "chickpeas start shedding skins and breaking down"
+  },
+  {
+   "n": 6,
+   "text": "Keep the chickpeas on the heat until they completely fall apart and all the water evaporates, which usually takes another 30 minutes.",
+   "ingredient_ids": [],
+   "duration_minutes": 30.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium-low",
+   "visual_cue": "chickpeas completely fall apart and water evaporates into a mash"
+  },
+  {
+   "n": 7,
+   "text": "Take the pot off the heat and let the chickpea mash cool.",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 8,
+   "text": "Transfer the cooled chickpea mixture to a food processor or blender and puree it.",
+   "ingredient_ids": [],
+   "duration_minutes": 2.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "mixture becomes a smooth paste"
+  },
+  {
+   "n": 9,
+   "text": "Add 100 milliliters of oil and blend until the color brightens and the texture becomes smooth and luscious.",
+   "ingredient_ids": [
+    "oil"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "color brightens and texture becomes smooth and luscious"
+  },
+  {
+   "n": 10,
+   "text": "Add 225 grams of tahini and blend.",
+   "ingredient_ids": [
+    "tahini"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 11,
+   "text": "Pour in 100 milliliters of lemon juice and add 1.5 teaspoons of salt.",
+   "ingredient_ids": [
+    "lemon_juice",
+    "salt"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 12,
+   "text": "Add 100 grams of ice and blend until the hummus is light, fluffy, and cooled down.",
+   "ingredient_ids": [
+    "ice"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "hummus becomes light and fluffy"
+  },
+  {
+   "n": 13,
+   "text": "Pop the hummus into the fridge to chill and firm up.",
+   "ingredient_ids": [],
+   "duration_minutes": 60.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "chilled and firm"
+  },
+  {
+   "n": 14,
+   "text": "Give the chilled hummus a stir to release trapped air bubbles.",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 15,
+   "text": "Spoon generous spoonfuls of hummus onto a plate, swirl it outward with the back of a spoon to form a well, and tap lightly.",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "mound with a well in the center formed"
+  },
+  {
+   "n": 16,
+   "text": "Drizzle in favorite olive oil and sprinkle on favorite toppings.",
+   "ingredient_ids": [
+    "olive_oil_topping",
+    "toppings"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  }
+ ],
+ "tips": [
+  "Add the baking soda before the water boils to prevent foaming over or bursting.",
+  "You can freeze the cooled chickpea mash to use later.",
+  "Adding ice cools down the warmed hummus from blending and makes it extra light and fluffy."
+ ],
+ "left_out": [
+  "Introductory hook and remarks about restaurant hummus vs store-bought",
+  "Call to action to subscribe"
+ ],
+ "gaps": [
+  "Exact chilling time in the fridge was not specified, assumed 1 hour."
+ ]
+}

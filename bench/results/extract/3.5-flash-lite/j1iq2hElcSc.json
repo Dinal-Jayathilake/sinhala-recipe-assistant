@@ -1,0 +1,265 @@
+{
+ "is_recipe": true,
+ "title": "Spaghetti Aglio e Olio",
+ "dish_summary": "Simple Italian pasta tossed with garlic, olive oil, red pepper flakes, and parmesan cheese.",
+ "servings": 4,
+ "servings_estimated": true,
+ "total_minutes": 20,
+ "ingredients": [
+  {
+   "id": "garlic",
+   "name": "large garlic cloves",
+   "quantity": 9.0,
+   "quantity_text": "8 to 10 large",
+   "unit": "clove",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "thinly sliced",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "olive_oil",
+   "name": "extra virgin olive oil",
+   "quantity": 0.5,
+   "quantity_text": "about a half a cup",
+   "unit": "cup",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "spaghetti",
+   "name": "thin spaghetti",
+   "quantity": 1.0,
+   "quantity_text": "1 pound",
+   "unit": "lb",
+   "source": "estimated",
+   "grams": 454.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "salt",
+   "name": "salt",
+   "quantity": null,
+   "quantity_text": "to taste",
+   "unit": null,
+   "source": "estimated",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "red_pepper_flakes",
+   "name": "red pepper flakes",
+   "quantity": 0.5,
+   "quantity_text": "about a half a teaspoon",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "parmesan",
+   "name": "parmesan cheese",
+   "quantity": null,
+   "quantity_text": "one block",
+   "unit": "block",
+   "source": "spoken",
+   "grams": 100.0,
+   "is_liquid": false,
+   "prep": "grated",
+   "optional": false,
+   "group": null
+  }
+ ],
+ "equipment": [
+  "cutting board",
+  "chef's knife",
+  "large pot",
+  "large skillet",
+  "wooden spoon",
+  "ladle",
+  "colander",
+  "tongs",
+  "cheese grater"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "text": "Thinly slice 8 to 10 large garlic cloves on a cutting board.",
+   "ingredient_ids": [
+    "garlic"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 2,
+   "text": "Bring a large pot of water to a boil, then add salt to taste.",
+   "ingredient_ids": [
+    "salt"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "high",
+   "visual_cue": "water is bubbling"
+  },
+  {
+   "n": 3,
+   "text": "Add 1 lb of thin spaghetti to the boiling water, give it a quick stir, and cook for about 9 minutes.",
+   "ingredient_ids": [
+    "spaghetti"
+   ],
+   "duration_minutes": 9.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "high",
+   "visual_cue": "pasta is about halfway cooked"
+  },
+  {
+   "n": 4,
+   "text": "Ladle out and reserve some starchy pasta cooking water before draining.",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 5,
+   "text": "Heat about 1/2 cup of extra virgin olive oil in a large skillet over medium heat.",
+   "ingredient_ids": [
+    "olive_oil"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium",
+   "visual_cue": "oil is warm"
+  },
+  {
+   "n": 6,
+   "text": "Add the sliced garlic to the warm olive oil in the skillet and cook, managing the heat so it turns very lightly golden brown without burning.",
+   "ingredient_ids": [
+    "garlic",
+    "olive_oil"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium",
+   "visual_cue": "garlic turns slightly golden brown"
+  },
+  {
+   "n": 7,
+   "text": "Add about 1/2 teaspoon of red pepper flakes to the skillet and toss for about 30 seconds, then turn the heat off.",
+   "ingredient_ids": [
+    "red_pepper_flakes"
+   ],
+   "duration_minutes": 0.5,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium",
+   "visual_cue": null
+  },
+  {
+   "n": 8,
+   "text": "Add a splash of the reserved pasta cooking water into the skillet sauce.",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 9,
+   "text": "Drain the cooked spaghetti in a colander.",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 10,
+   "text": "Add the drained spaghetti to the skillet with the oil and sauce mixture, and toss thoroughly so the pasta absorbs the sauce.",
+   "ingredient_ids": [
+    "spaghetti"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 11,
+   "text": "Grate a block of parmesan cheese directly over the pasta in stages, tossing with tongs and adding more pasta water if needed to help everything come together.",
+   "ingredient_ids": [
+    "parmesan"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 12,
+   "text": "Turn the heat off and let the pasta sit for a couple of minutes to soak up the sauce.",
+   "ingredient_ids": [],
+   "duration_minutes": 2.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 13,
+   "text": "Serve the pasta garnished with extra grated parmesan and red pepper flakes.",
+   "ingredient_ids": [
+    "parmesan",
+    "red_pepper_flakes"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  }
+ ],
+ "tips": [
+  "Always reserve starchy pasta water before draining to use in the sauce for a luxurious finish.",
+  "Do not just drizzle sauce on top; toss the entire pasta in the sauce to properly infuse the flavor.",
+  "Add parmesan in stages so you can adjust consistency with pasta water as needed."
+ ],
+ "left_out": [
+  "Channel subscription call-to-action",
+  "Jokes and storytelling about traveling in Italy",
+  "Plug for the website TheMediterraneanDish.com"
+ ],
+ "gaps": [
+  "Exact amount of pasta is not spoken in the video, so 1 lb was estimated based on standard pasta packaging for a 4-serving recipe.",
+  "Exact amount of salt for the water is not specified, so 'to taste' was assumed."
+ ]
+}

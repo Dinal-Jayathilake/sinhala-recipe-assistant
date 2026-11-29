@@ -1,0 +1,310 @@
+{
+ "is_recipe": true,
+ "title": "Juicy Roast Chicken with Vegetables",
+ "dish_summary": "A whole roasted chicken seasoned with butter, garlic, lemon, and rosemary, cooked over a bed of roasted potatoes, carrots, and onions.",
+ "servings": 6,
+ "servings_estimated": true,
+ "total_minutes": 120,
+ "ingredients": [
+  {
+   "id": "carrots",
+   "name": "carrots",
+   "quantity": 2.0,
+   "quantity_text": "2 large",
+   "unit": "large",
+   "source": "spoken",
+   "grams": 140.0,
+   "is_liquid": false,
+   "prep": "cut into 1-inch pieces",
+   "optional": false,
+   "group": "vegetables"
+  },
+  {
+   "id": "potatoes",
+   "name": "Yukon Gold potatoes",
+   "quantity": 6.0,
+   "quantity_text": "6",
+   "unit": "medium",
+   "source": "spoken",
+   "grams": 900.0,
+   "is_liquid": false,
+   "prep": "quartered or cut into 6 pieces",
+   "optional": false,
+   "group": "vegetables"
+  },
+  {
+   "id": "onion",
+   "name": "medium yellow onion",
+   "quantity": 1.0,
+   "quantity_text": "1 medium",
+   "unit": "medium",
+   "source": "spoken",
+   "grams": 110.0,
+   "is_liquid": false,
+   "prep": "cut into 1-inch pieces",
+   "optional": false,
+   "group": "vegetables"
+  },
+  {
+   "id": "garlic",
+   "name": "garlic",
+   "quantity": 1.0,
+   "quantity_text": "1 whole head",
+   "unit": "head",
+   "source": "spoken",
+   "grams": 50.0,
+   "is_liquid": false,
+   "prep": "halved crosswise horizontally",
+   "optional": false,
+   "group": "flavorings"
+  },
+  {
+   "id": "rosemary",
+   "name": "fresh rosemary sprigs",
+   "quantity": 4.0,
+   "quantity_text": "4 sprigs",
+   "unit": "sprig",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "flavorings"
+  },
+  {
+   "id": "olive_oil",
+   "name": "olive oil",
+   "quantity": 1.0,
+   "quantity_text": "1 tbsp",
+   "unit": "tbsp",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": "vegetables"
+  },
+  {
+   "id": "salt",
+   "name": "salt",
+   "quantity": 3.0,
+   "quantity_text": "3 tsp total (divided)",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 18.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "seasoning"
+  },
+  {
+   "id": "black_pepper",
+   "name": "black pepper",
+   "quantity": 1.0,
+   "quantity_text": "1 tsp total (divided)",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 2.3,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "seasoning"
+  },
+  {
+   "id": "whole_chicken",
+   "name": "whole chicken",
+   "quantity": 5.5,
+   "quantity_text": "5 1/2 lbs",
+   "unit": "lb",
+   "source": "spoken",
+   "grams": 2500.0,
+   "is_liquid": false,
+   "prep": "thawed, giblets removed",
+   "optional": false,
+   "group": "chicken"
+  },
+  {
+   "id": "lemon",
+   "name": "lemon",
+   "quantity": 1.0,
+   "quantity_text": "1",
+   "unit": "whole",
+   "source": "spoken",
+   "grams": 100.0,
+   "is_liquid": false,
+   "prep": "cut in half",
+   "optional": false,
+   "group": "chicken"
+  },
+  {
+   "id": "butter",
+   "name": "unsalted butter",
+   "quantity": 2.0,
+   "quantity_text": "2 tbsp",
+   "unit": "tbsp",
+   "source": "spoken",
+   "grams": 28.0,
+   "is_liquid": true,
+   "prep": "melted",
+   "optional": false,
+   "group": "chicken"
+  }
+ ],
+ "equipment": [
+  "Chef's knife",
+  "Cutting board",
+  "Large mixing bowl",
+  "Roasting pan",
+  "Paper towels",
+  "Pastry brush",
+  "Kitchen string",
+  "Oven-safe meat thermometer",
+  "Aluminum foil",
+  "Serving platter"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "text": "Chop 2 large carrots into 1-inch pieces, quarter 6 medium Yukon Gold potatoes, coarsely chop 1 medium yellow onion into 1-inch pieces, and slice 1 head of garlic horizontally in half across the cloves.",
+   "ingredient_ids": [
+    "carrots",
+    "potatoes",
+    "onion",
+    "garlic"
+   ],
+   "duration_minutes": 5.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 2,
+   "text": "In a large mixing bowl, combine the chopped carrots, potatoes, onions, half of the garlic head, and 2 sprigs of fresh rosemary. Drizzle with 1 tbsp olive oil and season with 1/2 tsp salt and 1/4 tsp black pepper. Toss to coat evenly and set aside.",
+   "ingredient_ids": [
+    "carrots",
+    "potatoes",
+    "onion",
+    "garlic",
+    "rosemary",
+    "olive_oil",
+    "salt",
+    "black_pepper"
+   ],
+   "duration_minutes": 3.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Vegetables are evenly coated with oil and seasoning."
+  },
+  {
+   "n": 3,
+   "text": "Remove the giblets from the cavity of the 5.5 lb whole chicken. Thoroughly pat the inside and outside of the chicken dry with paper towels.",
+   "ingredient_ids": [
+    "whole_chicken"
+   ],
+   "duration_minutes": 3.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Chicken skin and cavity are dry."
+  },
+  {
+   "n": 4,
+   "text": "Place the chicken breast-side up in a roasting pan. Season the inside of the cavity with 1/2 tsp salt and 1/4 tsp black pepper. Stuff the cavity with 1 halved lemon, the remaining half head of garlic, and 2 sprigs of fresh rosemary.",
+   "ingredient_ids": [
+    "whole_chicken",
+    "salt",
+    "black_pepper",
+    "lemon",
+    "garlic",
+    "rosemary"
+   ],
+   "duration_minutes": 2.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 5,
+   "text": "Brush 2 tbsp melted butter over the top and sides of the chicken. Season the entire exterior (breast side and back side) with 2 tsp salt and 1/2 tsp black pepper.",
+   "ingredient_ids": [
+    "whole_chicken",
+    "butter",
+    "salt",
+    "black_pepper"
+   ],
+   "duration_minutes": 2.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Chicken is completely coated in butter and evenly peppered/salted."
+  },
+  {
+   "n": 6,
+   "text": "Spread the prepared vegetable mixture evenly around the chicken in the roasting pan. Tuck the chicken wing tips behind the chicken back. Optionally, tie the chicken legs together tightly with kitchen string.",
+   "ingredient_ids": [
+    "whole_chicken",
+    "carrots",
+    "potatoes",
+    "onion"
+   ],
+   "duration_minutes": 3.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Wings are secured underneath and vegetables encircle the chicken."
+  },
+  {
+   "n": 7,
+   "text": "Insert an oven-safe thermometer probe into the thickest part of the chicken thigh without touching the bone. Place the roasting pan on an oven rack in the lower third of the oven. Roast at 425°F (218°C) for 80 to 90 minutes.",
+   "ingredient_ids": [
+    "whole_chicken"
+   ],
+   "duration_minutes": 85.0,
+   "temperature_f": 425.0,
+   "temperature_c": 218.0,
+   "heat_level": null,
+   "visual_cue": "Chicken skin turns golden brown."
+  },
+  {
+   "n": 8,
+   "text": "If the chicken breast browns too quickly during roasting, place a triangular piece of aluminum foil over the breast area as a shield. Continue roasting until internal temperature reaches 165°F (74°C) at the thickest part of the thigh and juices run clear.",
+   "ingredient_ids": [
+    "whole_chicken"
+   ],
+   "duration_minutes": null,
+   "temperature_f": 425.0,
+   "temperature_c": 218.0,
+   "heat_level": null,
+   "visual_cue": "Thermometer registers 165°F (74°C) and thigh juices run clear."
+  },
+  {
+   "n": 9,
+   "text": "Remove roasting pan from oven. Transfer chicken to a serving platter and surround with the roasted vegetables. Let rest for 15 minutes before carving (tent loosely with foil if desired, though keeping uncovered preserves crispy skin).",
+   "ingredient_ids": [
+    "whole_chicken",
+    "carrots",
+    "potatoes",
+    "onion"
+   ],
+   "duration_minutes": 15.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Chicken juices redistribute during resting."
+  }
+ ],
+ "tips": [
+  "Patting the chicken completely dry inside and out with paper towels is essential for getting crisp skin.",
+  "Place the oven rack in the lower third so the chicken roasts directly in the center of the oven.",
+  "Shaping a piece of foil into a triangle shield over the breast keeps the breast meat juicy while the thighs finish cooking.",
+  "If you want maximum skin crispness, skip tenting the resting chicken with foil, as foil traps steam."
+ ],
+ "left_out": [
+  "Channel subscription reminder",
+  "Taste test and review with husband at the end"
+ ],
+ "gaps": []
+}

@@ -1,0 +1,376 @@
+{
+ "is_recipe": true,
+ "title": "Classic North African Shakshuka",
+ "dish_summary": "Poached eggs nestled in a spiced, simmered tomato and roasted pepper sauce, finished with feta, herbs, and honey, served warm with crusty bread or toasted pita.",
+ "servings": 4,
+ "servings_estimated": true,
+ "total_minutes": 35,
+ "ingredients": [
+  {
+   "id": "olive_oil",
+   "name": "olive oil",
+   "quantity": 2.0,
+   "quantity_text": "a couple tablespoons",
+   "unit": "tbsp",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": "sauce"
+  },
+  {
+   "id": "onion",
+   "name": "yellow onion",
+   "quantity": 0.25,
+   "quantity_text": "a quarter of a diced onion",
+   "unit": null,
+   "source": "spoken",
+   "grams": 50.0,
+   "is_liquid": false,
+   "prep": "finely diced",
+   "optional": false,
+   "group": "sauce"
+  },
+  {
+   "id": "garlic",
+   "name": "garlic",
+   "quantity": 3.0,
+   "quantity_text": "2 or 3 cloves",
+   "unit": "clove",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "crushed or minced",
+   "optional": false,
+   "group": "sauce"
+  },
+  {
+   "id": "ras_el_hanout",
+   "name": "ras el hanout",
+   "quantity": 1.0,
+   "quantity_text": "1 tsp",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 3.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "sauce"
+  },
+  {
+   "id": "aleppo_pepper",
+   "name": "Aleppo pepper",
+   "quantity": 0.5,
+   "quantity_text": "1/2 tsp",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 1.5,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "sauce"
+  },
+  {
+   "id": "cumin_seeds",
+   "name": "whole cumin seeds",
+   "quantity": 0.5,
+   "quantity_text": "1/2 tsp",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 1.5,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "sauce"
+  },
+  {
+   "id": "canned_tomatoes",
+   "name": "fire-roasted crushed tomatoes",
+   "quantity": 28.0,
+   "quantity_text": "28 oz can",
+   "unit": "oz",
+   "source": "spoken",
+   "grams": 794.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "sauce"
+  },
+  {
+   "id": "cayenne",
+   "name": "cayenne pepper",
+   "quantity": 0.25,
+   "quantity_text": "1/4 tsp",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 0.5,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "sauce"
+  },
+  {
+   "id": "smoked_paprika",
+   "name": "smoked paprika",
+   "quantity": 1.0,
+   "quantity_text": "a generous tablespoon",
+   "unit": "tbsp",
+   "source": "spoken",
+   "grams": 7.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "sauce"
+  },
+  {
+   "id": "harissa",
+   "name": "harissa paste",
+   "quantity": 1.5,
+   "quantity_text": "1 1/2 tsp",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 8.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "sauce"
+  },
+  {
+   "id": "roasted_red_peppers",
+   "name": "roasted red peppers",
+   "quantity": 0.5,
+   "quantity_text": "1/2 cup",
+   "unit": "cup",
+   "source": "spoken",
+   "grams": 80.0,
+   "is_liquid": false,
+   "prep": "chopped",
+   "optional": false,
+   "group": "sauce"
+  },
+  {
+   "id": "eggs",
+   "name": "eggs",
+   "quantity": 5.0,
+   "quantity_text": "5",
+   "unit": null,
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "feta",
+   "name": "feta cheese",
+   "quantity": 0.25,
+   "quantity_text": "to taste",
+   "unit": "cup",
+   "source": "estimated",
+   "grams": 40.0,
+   "is_liquid": false,
+   "prep": "crumbled",
+   "optional": false,
+   "group": "topping"
+  },
+  {
+   "id": "parsley_or_cilantro",
+   "name": "fresh parsley or cilantro",
+   "quantity": 1.0,
+   "quantity_text": "a little",
+   "unit": "tbsp",
+   "source": "estimated",
+   "grams": 4.0,
+   "is_liquid": false,
+   "prep": "finely chopped",
+   "optional": false,
+   "group": "topping"
+  },
+  {
+   "id": "honey",
+   "name": "honey",
+   "quantity": 1.0,
+   "quantity_text": "a drizzle",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": "topping"
+  },
+  {
+   "id": "bread",
+   "name": "pita or crusty bread",
+   "quantity": 4.0,
+   "quantity_text": "for serving",
+   "unit": "piece",
+   "source": "estimated",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "toasted",
+   "optional": false,
+   "group": null
+  }
+ ],
+ "equipment": [
+  "Chef's knife",
+  "Cutting board",
+  "Garlic press",
+  "10 to 12-inch stainless steel skillet with tight-fitting lid",
+  "Wooden spoon",
+  "Spoon"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "text": "Preheat 2 tbsp olive oil in a stainless steel skillet over medium heat until shimmering.",
+   "ingredient_ids": [
+    "olive_oil"
+   ],
+   "duration_minutes": 2.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium",
+   "visual_cue": "oil is shimmering"
+  },
+  {
+   "n": 2,
+   "text": "Add 1/4 of a diced yellow onion to the skillet and sweat for about 3 minutes until softened and translucent around the edges.",
+   "ingredient_ids": [
+    "onion"
+   ],
+   "duration_minutes": 3.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium",
+   "visual_cue": "softened and translucent around the edges"
+  },
+  {
+   "n": 3,
+   "text": "Add 3 cloves of pressed or minced garlic and sauté for 30 seconds until fragrant.",
+   "ingredient_ids": [
+    "garlic"
+   ],
+   "duration_minutes": 0.5,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium",
+   "visual_cue": "fragrant garlic aroma"
+  },
+  {
+   "n": 4,
+   "text": "Add 1 tsp ras el hanout, 1/2 tsp Aleppo pepper, and 1/2 tsp whole cumin seeds. Toast for 30 seconds, taking the skillet off the heat briefly if it gets too hot, until very fragrant.",
+   "ingredient_ids": [
+    "ras_el_hanout",
+    "aleppo_pepper",
+    "cumin_seeds"
+   ],
+   "duration_minutes": 0.5,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium",
+   "visual_cue": "spices are toasted and deeply fragrant"
+  },
+  {
+   "n": 5,
+   "text": "Pour in one 28 oz can of fire-roasted crushed tomatoes. Stir in 1/4 tsp cayenne pepper, 1 tbsp smoked paprika, 1 1/2 tsp harissa paste, and 1/2 cup chopped roasted red peppers.",
+   "ingredient_ids": [
+    "canned_tomatoes",
+    "cayenne",
+    "smoked_paprika",
+    "harissa",
+    "roasted_red_peppers"
+   ],
+   "duration_minutes": 1.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium",
+   "visual_cue": null
+  },
+  {
+   "n": 6,
+   "text": "Bring the sauce to a simmer, then lower the heat to medium-low and simmer gently for about 20 minutes until thick enough to hold wells for eggs.",
+   "ingredient_ids": [],
+   "duration_minutes": 20.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium-low",
+   "visual_cue": "bubbling away and thick enough to make divots"
+  },
+  {
+   "n": 7,
+   "text": "Using a wooden spoon, make 5 indentations into the thickened sauce and crack 1 egg into each well.",
+   "ingredient_ids": [
+    "eggs"
+   ],
+   "duration_minutes": 1.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "low",
+   "visual_cue": "eggs settled into distinct pockets"
+  },
+  {
+   "n": 8,
+   "text": "Gently spoon some hot sauce up and around the egg whites to help them cook evenly. Cover the pan with a lid and simmer gently on low heat for 5 minutes.",
+   "ingredient_ids": [],
+   "duration_minutes": 5.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "low",
+   "visual_cue": "steam trapped under lid"
+  },
+  {
+   "n": 9,
+   "text": "Check the eggs by gently poking them; the whites should be just set and the yolks fully runny. Immediately remove the skillet from the heat.",
+   "ingredient_ids": [],
+   "duration_minutes": 1.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "egg whites set, yolks completely runny"
+  },
+  {
+   "n": 10,
+   "text": "Garnish immediately with crumbled feta cheese, chopped fresh parsley or cilantro, and a light drizzle of honey.",
+   "ingredient_ids": [
+    "feta",
+    "parsley_or_cilantro",
+    "honey"
+   ],
+   "duration_minutes": 1.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "cheese melting slightly over hot sauce"
+  },
+  {
+   "n": 11,
+   "text": "Plate portions with warm sauce and eggs, poke the yolk, and serve immediately with toasted pita or crusty bread.",
+   "ingredient_ids": [
+    "bread"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "runny egg yolk mingling with sauce"
+  }
+ ],
+ "tips": [
+  "Use a stainless steel skillet rather than cast iron; simmering acidic tomatoes in cast iron for 20-30 minutes can leach metallic flavors into the sauce.",
+  "Egg whites will continue cooking from residual heat even after taking the pan off the burner, so pull them off the stove just shy of your preferred doneness.",
+  "A small drizzle of honey cuts through the acidity of quick-simmered canned tomatoes."
+ ],
+ "left_out": [
+  "Sponsor segment for Bounty paper towels",
+  "Italian Shakshuka variation (using Italian sausage, basil, and fresh mozzarella)",
+  "Mexican/Spanish Shakshuka variation (using chorizo/merguez, jalapeños, and cotija/manchego)"
+ ],
+ "gaps": [
+  "The video suggests cracking as many eggs as fit (he uses 5); assumed standard serving size yields 4 portions with bread.",
+  "The amount of feta and herbs was not explicitly measured; estimated sensible garnish amounts."
+ ]
+}

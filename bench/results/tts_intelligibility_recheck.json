@@ -1,0 +1,72 @@
+[
+ {
+  "model": "gemini-3.8-flash-lite-tts",
+  "clip": "garlic-8-parmesan",
+  "stt": "gemini-3.5-flash",
+  "cer": 0.829,
+  "transcript": "00:00 - 00:08තෙල් ටිකක් රත් වෙන්න හැරලා ඒකට අබ ඇට, සුදු ලූණු, ගම්මිරිස් සහ කරපිංචා එක් කරන්න."
+ },
+ {
+  "model": "gemini-3.8-flash-lite-tts",
+  "clip": "garlic-8-parmesan",
+  "stt": "gemini-3.8-flash",
+  "cer": 1.0,
+  "transcript": "Read this Sinhala cooking instruction aloud in a warm, calm Sri Lankan voice at an unhurried pace, pausing briefly between sentences."
+ },
+ {
+  "model": "gemini-3.1-flash-tts-preview",
+  "clip": "garlic-8-parmesan",
+  "stt": "gemini-3.5-flash",
+  "cer": 0.098,
+  "transcript": "දැන් ග්‍රේට් කරගත්ත පාරමසාන් චීස් ග්‍රෑම් 20ක් පාන් පෙති දෙක උඩින් හැම තැනටම වැටෙන විදිහට ඉහගන්න."
+ },
+ {
+  "model": "gemini-3.1-flash-tts-preview",
+  "clip": "garlic-8-parmesan",
+  "stt": "gemini-3.8-flash",
+  "cer": 1.0,
+  "transcript": ""
+ },
+ {
+  "model": "gemini-3.8-flash-tts",
+  "clip": "aglio-7-seconds",
+  "stt": "gemini-3.5-flash",
+  "cer": 2.036,
+  "transcript": "be confident that the text is: තෙල් සහ සුදුලූනු මිශ්‍රණයට කෑලි මිරිස් තේ හැඳි භාගයක් දාලා තත්පර 30 ක් විතර කලවම් කරලා වහාම ලිප නිවන්න. Convert \"30\" to word: තිහක් Final text to output: තෙල් සහ සුදුලූනු මිශ්‍රණයට කෑලි මිරිස් තේ හැඳි භාගයක් දාලා තත්පර තිහක් විතර කලවම් කරලා වහාම ලිප නිවන්න.තෙල් සහ සුදුලූනු මිශ්‍රණයට කෑලි මිරිස් තේ හැඳි භාගයක් දාලා තත්පර තිහක් විතර කලවම් කරලා වහාම ලිප නිවන්න."
+ },
+ {
+  "model": "gemini-3.8-flash-tts",
+  "clip": "aglio-7-seconds",
+  "stt": "gemini-3.8-flash",
+  "cer": 1.0,
+  "transcript": ""
+ },
+ {
+  "model": "gemini-3.8-flash-tts",
+  "clip": "chicken-12-temp",
+  "stt": "gemini-3.5-flash",
+  "cer": 0.507,
+  "transcript": "مغربي සෙල්සියස් අංශක 220 උෂ්ණත්වයේ මිනිත්තු 80 සිට 90 දක්වා බේක් කරගන්න පොඩ්ඩක් පපුව අරගන්න. සෙල්සියස් අංශක 220 උෂ්ණත්වයේ මිනිත්තු 80 සිට 90 දක්වා බේක් කරගන්න. කුකුලාගේ පපුව පැත්ත වැඩිය කරවෙන්න එනවා නම් ෆොයිල් කොළයක් ත්‍රිකෝණ හැඩයට නමලා පපුව උඩින් තියන්න."
+ },
+ {
+  "model": "gemini-3.8-flash-tts",
+  "clip": "chicken-12-temp",
+  "stt": "gemini-3.8-flash",
+  "cer": 0.561,
+  "transcript": "සෙල්සියස් අංශක දෙසිය විස්ස උෂ්ණත්වයේ විනාඩි අසූව සිට අනූවක් දක්වා බේක් කරගන්න පොඩ්ඩක් පපුවා ගන්න සෙල්සියස් අංශක දෙසිය විස්ස උෂ්ණත්වයේ විනාඩි අසූව සිට අනූවක් දක්වා බේක් කරගන්න කුකුළාගේ පපුව පැත්ත වැඩිය කරවෙන්න එනවා වගේ නම් ෆොයිල් කොලයක් ත්‍රිකෝණ හැඩේට නමලා පපුව උඩින් තියන්න"
+ },
+ {
+  "model": "gemini-3.8-flash-tts",
+  "clip": "hummus-9-short",
+  "stt": "gemini-3.5-flash",
+  "cer": 0.137,
+  "transcript": "දැන් තහීනි ග්‍රෑම් 75 ක් එකතු කරලා තව විනාඩි එකක් ඔක්කොම හොඳට කලවම් වෙනකන් අඹරා ගන්න"
+ },
+ {
+  "model": "gemini-3.8-flash-tts",
+  "clip": "hummus-9-short",
+  "stt": "gemini-3.8-flash",
+  "cer": 0.096,
+  "transcript": "දැන් සීනි ග්‍රෑම් දෙසියතිහක් එකතු කරලා තව විනාඩි එකක් ඔක්කොම හොඳට කලවම් වෙනකන් අඹරගන්න. දැන්"
+ }
+]

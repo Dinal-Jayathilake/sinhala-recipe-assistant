@@ -1,0 +1,12 @@
+{% extends "sender_base.html" %}
+{% block title %}Not found · Sinhala recipes{% endblock %}
+{% block mainclass %}narrow lost{% endblock %}
+{% block main %}
+<section class="cover" aria-labelledby="lost-title">
+  <span class="badge" aria-hidden="true">{{ icon('question') }}</span>
+  <h1 class="display" id="lost-title">No recipe here</h1>
+  <p class="lede">This link doesn't match a recipe. It may have been copied only in part, or the recipe was removed.</p>
+  <span class="dash" aria-hidden="true"></span>
+  <a class="btn btn-primary btn-lg" href="/">All recipes</a>
+</section>
+{% endblock %}

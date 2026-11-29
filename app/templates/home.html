@@ -1,0 +1,56 @@
+{% extends "sender_base.html" %}
+{% block title %}Sinhala recipes{% endblock %}
+{% block topbar %}{% endblock %}
+{% block mainclass %}narrow home{% endblock %}
+{% block main %}
+<section class="cover" aria-labelledby="intake-title">
+  <span class="badge" aria-hidden="true">{{ icon('pot') }}</span>
+  <h1 class="display" id="intake-title">Sinhala recipes</h1>
+  <p class="lede">Paste an English cooking video. Your chef gets the recipe in Sinhala, written and read aloud, on WhatsApp.</p>
+  <span class="dash" aria-hidden="true"></span>
+</section>
+
+<form method="post" action="/new" class="intake" id="newform">
+  <label class="label" for="url">YouTube link</label>
+  <input class="input" id="url" name="url" type="text" inputmode="url" enterkeyhint="go" autocomplete="off" spellcheck="false"
+         placeholder="youtube.com/watch?v=…" value="{{ url or '' }}" required
+         {% if error %}aria-invalid="true" aria-describedby="url-error"{% endif %}>
+  {% if error %}<p class="field-error" id="url-error" role="alert">{{ icon('alert') }}<span>{{ error }} Copy the link from YouTube's Share button and paste it here.</span></p>{% endif %}
+  <button class="btn btn-primary btn-lg btn-block" type="submit" data-busy="Starting…">Make the Sinhala recipe</button>
+  <p class="hint">Ready in two or three minutes. You can close this page while it works.</p>
+</form>
+
+<section class="recipes" aria-labelledby="rail-title">
+  <h2 class="h-2 ruled" id="rail-title">Your recipes</h2>
+  {% if recipes %}
+  <ul class="index">
+    {% for x in recipes %}
+    {% set kind = 'done' if x.state == 'done' else ('error' if x.state == 'error' else 'work') %}
+    <li>
+      <a class="index-row" href="/h/{{ x.token }}">
+        <span class="thumb" aria-hidden="true"><span class="thumb-img" style="background-image:url(https://i.ytimg.com/vi/{{ x.video_id }}/mqdefault.jpg)"></span></span>
+        <span class="index-text">
+          {% if x.state == 'done' %}
+          <span class="index-title">{{ x.title }}</span>
+          {% if x.title_si %}<span class="index-si" lang="si">{{ x.title_si }}</span>{% endif %}
+          {% else %}
+          <span class="index-title">YouTube video</span>
+          <span class="index-si">{{ x.video_id }}</span>
+          {% endif %}
+        </span>
+        <span class="index-meta">
+          <span class="state state--{{ kind }}">{% if kind == 'work' %}<span class="dot" aria-hidden="true"></span>{% endif %}{{ state_label(x.state) }}</span>
+          <span class="when">{{ x.updated|ago }}</span>
+        </span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <div class="empty">
+    <p><strong>No recipes yet.</strong> Paste a YouTube cooking link above and your first recipe will show up here.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('/static/sender.js') }}" defer></script>{% endblock %}

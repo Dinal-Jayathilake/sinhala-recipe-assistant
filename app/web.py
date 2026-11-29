@@ -1,0 +1,283 @@
+"""Web app: the sender's side (password) and the chef's side (unguessable link). ADR-0007, ADR-0008."""
+from __future__ import annotations
+
+import hashlib
+import hmac
+import logging
+import os
+import threading
+import time
+import urllib.parse
+from collections import defaultdict
+from pathlib import Path
+
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from starlette.concurrency import run_in_threadpool
+
+from . import pipeline, qa, store, ui, voice
+from .gemini import Usage
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
+log = logging.getLogger("web")
+
+ROOT = Path(__file__).resolve().parent
+PASSWORD = os.environ.get("APP_PASSWORD", "")
+SECRET = os.environ.get("APP_SECRET", "") or hashlib.sha256((PASSWORD + "salt-si-recipes").encode()).hexdigest()
+QUESTIONS_PER_RECIPE_PER_DAY = int(os.environ.get("QA_LIMIT", "80"))
+
+app = FastAPI(title="Sinhala recipe assistant", docs_url=None, redoc_url=None)
+app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
+tpl = Jinja2Templates(directory=ROOT / "templates")
+ui.install(app, tpl)
+
+# ---------- auth (the sender's side only) ----------
+
+COOKIE = "sra_auth"
+
+
+def _sig() -> str:
+    return hmac.new(SECRET.encode(), b"ok", hashlib.sha256).hexdigest()
+
+
+def authed(req: Request) -> bool:
+    return not PASSWORD or hmac.compare_digest(req.cookies.get(COOKIE, ""), _sig())
+
+
+def need_auth(req: Request):
+    if not authed(req):
+        raise HTTPException(status_code=303, headers={"Location": "/login?next=" + urllib.parse.quote(req.url.path)})
+
+
+@app.get("/login", response_class=HTMLResponse)
+def login_page(req: Request, next: str = "/", bad: int = 0):
+    return tpl.TemplateResponse(req, "login.html", {"next": next, "bad": bad})
+
+
+@app.post("/login")
+def login(password: str = Form(...), next: str = Form("/")):
+    if PASSWORD and not hmac.compare_digest(password.strip(), PASSWORD):
+        time.sleep(1)
+        return RedirectResponse(f"/login?bad=1&next={urllib.parse.quote(next)}", status_code=303)
+    resp = RedirectResponse(next if next.startswith("/") else "/", status_code=303)
+    resp.set_cookie(COOKIE, _sig(), max_age=60 * 60 * 24 * 60, httponly=True, samesite="lax",
+                    secure=os.environ.get("SECURE_COOKIES", "1") == "1")
+    return resp
+
+
+# ---------- jobs ----------
+
+_running: set[str] = set()
+_jobs_lock = threading.Lock()
+
+
+def _job(token: str, url: str):
+    usage = Usage()
+    t0 = time.time()
+    try:
+        store.set_status(token, "watching", "Watching the video", started=t0)
+        ex, ex_model = pipeline.extract(url, usage)
+        if not ex.is_recipe:
+            store.set_status(token, "error", "This video doesn't look like a cooking recipe.")
+            return
+        store.set_status(token, "adapting", "Writing the Sinhala recipe")
+        si, si_model, remaining, rounds = pipeline.adapt(ex, usage)
+        store.set_status(token, "voicing", "Recording the Sinhala audio")
+        recipe = {
+            "token": token, "video_id": pipeline.video_id(url), "video_url": pipeline.canonical_url(url),
+            "english": ex.model_dump(mode="json"), "sinhala": si.model_dump(mode="json"),
+            "checks": {"passed": not remaining, "remaining_problems": remaining, "fix_rounds": rounds},
+            "models": {"extract": ex_model, "adapt": si_model},
+        }
+        recipe["audio"] = voice.voice_recipe(recipe["sinhala"], store.rdir(token) / "audio", usage)
+        recipe.update({"usage": usage.calls, "cost_usd": usage.total_usd(), "seconds": round(time.time() - t0, 1),
+                       "created": time.time()})
+        store.save_recipe(token, recipe)
+        store.set_status(token, "done", "Ready")
+    except Exception as e:
+        log.exception("job failed")
+        store.set_status(token, "error", f"Something went wrong: {str(e)[:300]}")
+    finally:
+        with _jobs_lock:
+            _running.discard(token)
+
+
+def start_job(token: str, url: str):
+    with _jobs_lock:
+        if token in _running:
+            return
+        _running.add(token)
+    store.set_status(token, "queued", "Starting", started=time.time())
+    threading.Thread(target=_job, args=(token, url), daemon=True).start()
+
+
+# ---------- the sender's side ----------
+
+@app.get("/", response_class=HTMLResponse)
+def home(req: Request):
+    need_auth(req)
+    return tpl.TemplateResponse(req, "home.html", {"recipes": store.list_recipes()})
+
+
+@app.post("/new")
+def new(req: Request, url: str = Form(...), redo: int = Form(0)):
+    need_auth(req)
+    try:
+        vid = pipeline.video_id(url.strip())
+    except ValueError as e:
+        return tpl.TemplateResponse(req, "home.html", {"recipes": store.list_recipes(), "error": str(e), "url": url},
+                                    status_code=400)
+    token = store.token_for_video(vid)
+    st = store.get_status(token) or {}
+    if redo or st.get("state") in (None, "error") or (st.get("state") not in ("done",) and token not in _running):
+        start_job(token, url.strip())
+    return RedirectResponse(f"/h/{token}", status_code=303)
+
+
+@app.get("/h/{token}", response_class=HTMLResponse)
+def sender_view(req: Request, token: str):
+    need_auth(req)
+    st = store.get_status(token)
+    if not st:
+        raise HTTPException(404)
+    recipe = store.get_recipe(token) if st["state"] == "done" else None
+    chef_url = str(req.base_url).rstrip("/") + f"/r/{token}"
+    if req.headers.get("x-forwarded-proto") == "https":
+        chef_url = chef_url.replace("http://", "https://")
+    share = None
+    if recipe:
+        msg = f"{recipe['sinhala']['title_si']}\n🍳 රෙසිපිය අහන්න / කියවන්න:\n{chef_url}"
+        share = "https://wa.me/?text=" + urllib.parse.quote(msg)
+    return tpl.TemplateResponse(req, "sender.html", {"st": st, "r": recipe, "token": token, "chef_url": chef_url,
+                                                   "share": share, "qa": store.qa_log(token)})
+
+
+@app.get("/api/status/{token}")
+def status(token: str):
+    st = store.get_status(token)
+    if not st:
+        raise HTTPException(404)
+    return {k: st.get(k) for k in ("state", "message", "started", "updated")}
+
+
+# ---------- chef's side ----------
+
+@app.get("/r/{token}", response_class=HTMLResponse)
+def chef(req: Request, token: str):
+    r = store.get_recipe(token)
+    if not r:
+        raise HTTPException(404, "not found")
+    return tpl.TemplateResponse(req, "chef.html", {"r": r, "si": r["sinhala"], "token": token})
+
+
+@app.get("/r/{token}/a/{name}")
+def audio(token: str, name: str):
+    if "/" in name or not name.endswith(".mp3"):
+        raise HTTPException(404)
+    p = store.rdir(token) / "audio" / name
+    if not p.exists():
+        raise HTTPException(404)
+    return FileResponse(p, media_type="audio/mpeg", headers={"Cache-Control": "public, max-age=31536000, immutable"})
+
+
+_qa_counts: dict[tuple[str, str], int] = defaultdict(int)
+_qa_audio: dict[tuple[str, int], threading.Event] = {}
+_qa_audio_lock = threading.Lock()
+SAY = {
+    "limit": "අද ප්‍රශ්න ගොඩක් අහලා. හෙට ආයෙත් උත්සාහ කරන්න.",
+    "too_short": "ප්‍රශ්නය ඇහුණේ නෑ. බොත්තම ඔබලා ටිකක් වෙලා කතා කරන්න.",
+    "unclear": "සමාවෙන්න, ප්‍රශ්නය හරියට ඇහුණේ නෑ. ආයෙත් ටිකක් ළඟින් කියන්න.",
+    "server": "සමාවෙන්න, දැන් උත්තර දෙන්න බැරි වුණා. ආයෙත් අහන්න.",
+}
+
+
+def _qa_mp3(token: str, qid: int) -> Path:
+    return store.rdir(token) / "audio" / f"qa-{qid}.mp3"
+
+
+def ensure_qa_audio(token: str, qid: int, text: str) -> threading.Event:
+    """Start the spoken answer at most once per question; the returned event is set when the attempt finishes.
+
+    It used to be made lazily on the first GET of the mp3, so a browser retry started a second TTS run that
+    overwrote the file while the first response was still streaming it.
+    """
+    key = (token, qid)
+    with _qa_audio_lock:
+        ev = _qa_audio.get(key)
+        if ev is not None:
+            return ev
+        ev = _qa_audio[key] = threading.Event()
+        if _qa_mp3(token, qid).exists():
+            ev.set()
+            return ev
+
+    def run():
+        try:
+            voice.speak(text, _qa_mp3(token, qid), stage="tts-qa")
+        except Exception:
+            log.exception("qa audio failed for %s/%s", token, qid)
+            with _qa_audio_lock:
+                _qa_audio.pop(key, None)  # allow one more try on the next request
+        finally:
+            ev.set()
+
+    threading.Thread(target=run, daemon=True).start()
+    return ev
+
+
+@app.post("/r/{token}/ask")
+async def ask(token: str, text: str = Form(""), audio_file: UploadFile | None = File(None)):
+    r = await run_in_threadpool(store.get_recipe, token)
+    if not r:
+        raise HTTPException(404)
+    day = time.strftime("%Y-%m-%d")
+    if _qa_counts[(token, day)] >= QUESTIONS_PER_RECIPE_PER_DAY:
+        return JSONResponse({"error": SAY["limit"], "reason": "limit"}, status_code=429)
+    data = await audio_file.read() if audio_file else None
+    if not text.strip() and not data:
+        raise HTTPException(400, "empty question")
+    _qa_counts[(token, day)] += 1
+    usage = Usage()
+
+    def work():
+        # Blocking work (ffmpeg + a ~10 s Gemini call) runs in the thread pool. Run inline in this async handler,
+        # it froze the whole server, status polling and audio included, for every question.
+        history = store.qa_log(token)
+        ans = qa.answer(r, text=text.strip() or None, audio=data, history=history, usage=usage)
+        item = {"asked_text": text.strip(), "by_voice": bool(data), **ans, "usage": usage.calls,
+                "cost_usd": usage.total_usd()}
+        qid = store.add_qa(token, item)
+        ensure_qa_audio(token, qid, ans.get("speech_si") or ans["answer_si"])
+        return qid, ans
+
+    try:
+        qid, ans = await run_in_threadpool(work)
+    except (qa.TooShort, qa.Unclear) as e:
+        reason = "too_short" if isinstance(e, qa.TooShort) else "unclear"
+        log.info("question not heard (%s): %r", reason, str(e)[:80])
+        return JSONResponse({"error": SAY[reason], "reason": reason}, status_code=422)
+    except Exception:
+        log.exception("qa failed")
+        return JSONResponse({"error": SAY["server"], "reason": "server"}, status_code=502)
+    return {"id": qid, "heard_si": ans.get("heard_si", ""), "answer_si": ans["answer_si"],
+            "audio": f"/r/{token}/qa/{qid}.mp3"}
+
+
+@app.get("/r/{token}/qa/{qid}.mp3")
+def qa_audio(token: str, qid: int):
+    p = _qa_mp3(token, qid)
+    if not p.exists():
+        item = next((q for q in store.qa_log(token) if q["id"] == qid), None)
+        if not item:
+            raise HTTPException(404)
+        ensure_qa_audio(token, qid, item.get("speech_si") or item["answer_si"]).wait(timeout=90)
+        if not p.exists():
+            raise HTTPException(503, "audio not ready", headers={"Retry-After": "3"})
+    return FileResponse(p, media_type="audio/mpeg", headers={"Cache-Control": "private, max-age=86400"})
+
+
+@app.get("/health")
+def health():
+    return {"ok": True}

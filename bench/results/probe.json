@@ -1,0 +1,292 @@
+[
+ {
+  "model": "gemini-3.8-flash",
+  "thinking": null,
+  "ok": true,
+  "seconds": 7.1,
+  "thoughts": 574,
+  "out": 22,
+  "text": "සෙල්සියස් 176ට විනාඩි 20ක් බේක් කරන්න."
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "thinking": "minimal",
+  "ok": false,
+  "code": 400,
+  "error": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Thinking level MINIMAL is not supported for this model. Please retry with other thinking level.', 'status': 'INVALID_ARGUMENT'}}",
+  "seconds": 0.74
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "thinking": "low",
+  "ok": true,
+  "seconds": 1.74,
+  "thoughts": 0,
+  "out": 24,
+  "text": "සෙල්සියස් 176ට විනාඩි 20ක් බේක් කරගන්න."
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "thinking": null,
+  "ok": true,
+  "seconds": 7.76,
+  "thoughts": 608,
+  "out": 25,
+  "text": "සෙල්සියස් අංශක 176 ට විනාඩි 20ක් බේක් කරන්න."
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "thinking": "minimal",
+  "ok": false,
+  "code": 400,
+  "error": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Thinking level MINIMAL is not supported for this model. Please retry with other thinking level.', 'status': 'INVALID_ARGUMENT'}}",
+  "seconds": 0.77
+ },
+ {
+  "model": "gemini-3.7-flash",
+  "thinking": "low",
+  "ok": true,
+  "seconds": 1.89,
+  "thoughts": 0,
+  "out": 24,
+  "text": "සෙල්සියස් 176ට විනාඩි 20ක් බේක් කරගන්න."
+ },
+ {
+  "model": "gemini-3.6-flash",
+  "thinking": null,
+  "ok": true,
+  "seconds": 3.99,
+  "thoughts": 662,
+  "out": 25,
+  "text": "සෙල්සියස් අංශක 176ට විනාඩි 20ක් බේක් කරන්න."
+ },
+ {
+  "model": "gemini-3.6-flash",
+  "thinking": "minimal",
+  "ok": true,
+  "seconds": 1.16,
+  "thoughts": 0,
+  "out": 27,
+  "text": "සෙල්සියස් අංශක 176ට මිනිත්තු 20ක් බේක් කරගන්න."
+ },
+ {
+  "model": "gemini-3.6-flash",
+  "thinking": "low",
+  "ok": true,
+  "seconds": 2.29,
+  "thoughts": 418,
+  "out": 25,
+  "text": "සෙල්සියස් අංශක 176ට මිනිත්තු 20ක් බේක් කරන්න."
+ },
+ {
+  "model": "gemini-3.5-flash",
+  "thinking": null,
+  "ok": true,
+  "seconds": 3.56,
+  "thoughts": 797,
+  "out": 25,
+  "text": "සෙල්සියස් අංශක 176 ට විනාඩි 20ක් බේක් කරන්න."
+ },
+ {
+  "model": "gemini-3.5-flash",
+  "thinking": "minimal",
+  "ok": true,
+  "seconds": 0.56,
+  "thoughts": 0,
+  "out": 25,
+  "text": "සෙල්සියස් අංශක 176ට විනාඩි 20ක් බේක් කරන්න."
+ },
+ {
+  "model": "gemini-3.5-flash",
+  "thinking": "low",
+  "ok": true,
+  "seconds": 2.7,
+  "thoughts": 557,
+  "out": 25,
+  "text": "සෙල්සියස් අංශක 176ට විනාඩි 20ක් බේක් කරන්න."
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "thinking": null,
+  "ok": true,
+  "seconds": 0.81,
+  "thoughts": 0,
+  "out": 32,
+  "text": "සෙල්සියස් අංශක 176 ක උෂ්ණත්වයක විනාඩි 20 ක් බේක් කරගන්න."
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "thinking": "minimal",
+  "ok": true,
+  "seconds": 0.57,
+  "thoughts": 0,
+  "out": 32,
+  "text": "සෙල්සියස් අංශක 176 ක උෂ්ණත්වයක විනාඩි 20 ක් බේක් කරගන්න."
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "thinking": "low",
+  "ok": true,
+  "seconds": 1.48,
+  "thoughts": 397,
+  "out": 24,
+  "text": "සෙල්සියස් 176 ට විනාඩි 20ක් බේක් කරගන්න."
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "thinking": null,
+  "ok": true,
+  "seconds": 0.73,
+  "thoughts": 0,
+  "out": 33,
+  "text": "සෙල්සියස් අංශක 176ක උෂ්ණත්වයකින් විනාඩි 20ක් බේක් කරගන්න."
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "thinking": "minimal",
+  "ok": true,
+  "seconds": 0.75,
+  "thoughts": 0,
+  "out": 28,
+  "text": "අංශක 176ක උෂ්ණත්වයකින් විනාඩි 20ක් බේක් කරගන්න."
+ },
+ {
+  "model": "gemini-3.1-flash-lite",
+  "thinking": "low",
+  "ok": true,
+  "seconds": 1.08,
+  "thoughts": 138,
+  "out": 32,
+  "text": "සෙල්සියස් අංශක 176 ක උෂ්ණත්වයක විනාඩි 20ක් බේක් කරගන්න."
+ },
+ {
+  "model": "gemini-4-hydrogen",
+  "thinking": null,
+  "ok": true,
+  "seconds": 7.54,
+  "thoughts": 1380,
+  "out": 34,
+  "text": "සෙල්සියස් අංශක 176ට විනාඩි 20ක් බේක් කරන්න."
+ },
+ {
+  "model": "gemini-4-hydrogen",
+  "thinking": "minimal",
+  "ok": false,
+  "code": 400,
+  "error": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Thinking level MINIMAL is not supported for this model. Please retry with other thinking level.', 'status': 'INVALID_ARGUMENT'}}",
+  "seconds": 0.1
+ },
+ {
+  "model": "gemini-4-hydrogen",
+  "thinking": "low",
+  "ok": true,
+  "seconds": 3.5,
+  "thoughts": 560,
+  "out": 30,
+  "text": "සෙල්සියස් 176ට විනාඩි 20ක් බේක් කරන්න."
+ },
+ {
+  "model": "gemini-4-neon",
+  "thinking": null,
+  "ok": true,
+  "seconds": 21.41,
+  "thoughts": 2335,
+  "out": 37,
+  "text": "සෙල්සියස් අංශක එකසිය හැත්තෑ හයට විනාඩි විස්සක් බේක් කරගන්න."
+ },
+ {
+  "model": "gemini-4-neon",
+  "thinking": "minimal",
+  "ok": false,
+  "code": 400,
+  "error": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Thinking level MINIMAL is not supported for this model. Please retry with other thinking level.', 'status': 'INVALID_ARGUMENT'}}",
+  "seconds": 0.13
+ },
+ {
+  "model": "gemini-4-neon",
+  "thinking": "low",
+  "ok": true,
+  "seconds": 6.98,
+  "thoughts": 583,
+  "out": 33,
+  "text": "සෙල්සියස් අංශක 176 ට විනාඩි 20 ක් බේක් කරන්න."
+ },
+ {
+  "model": "gemini-4-carbon",
+  "thinking": null,
+  "ok": true,
+  "seconds": 20.58,
+  "thoughts": 1436,
+  "out": 34,
+  "text": "සෙල්සියස් අංශක 176ට විනාඩි 20ක් බේක් කරන්න."
+ },
+ {
+  "model": "gemini-4-carbon",
+  "thinking": "minimal",
+  "ok": false,
+  "code": 400,
+  "error": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Thinking level MINIMAL is not supported for this model. Please retry with other thinking level.', 'status': 'INVALID_ARGUMENT'}}",
+  "seconds": 0.11
+ },
+ {
+  "model": "gemini-4-carbon",
+  "thinking": "low",
+  "ok": true,
+  "seconds": 3.64,
+  "thoughts": 0,
+  "out": 42,
+  "text": "සෙල්සියස් අංශක 176ක උෂ්ණත්වයේ විනාඩි 20ක් බේක් කරගන්න."
+ },
+ {
+  "model": "gemini-4-argon",
+  "thinking": null,
+  "ok": true,
+  "seconds": 6.27,
+  "thoughts": 0,
+  "out": 33,
+  "text": "සෙල්සියස් 176 ට විනාඩි 20 ක් බේක් කරගන්න."
+ },
+ {
+  "model": "gemini-4-argon",
+  "thinking": "minimal",
+  "ok": false,
+  "code": 400,
+  "error": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Thinking level MINIMAL is not supported for this model. Please retry with other thinking level.', 'status': 'INVALID_ARGUMENT'}}",
+  "seconds": 0.13
+ },
+ {
+  "model": "gemini-4-argon",
+  "thinking": "low",
+  "ok": true,
+  "seconds": 5.41,
+  "thoughts": 0,
+  "out": 35,
+  "text": "සෙල්සියස් අංශක 176ට විනාඩි 20ක් බේක් කරගන්න."
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "thinking": null,
+  "ok": true,
+  "seconds": 9.35,
+  "thoughts": 1261,
+  "out": 25,
+  "text": "සෙල්සියස් අංශක 176 ට විනාඩි 20 ක් බේක් කරන්න."
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "thinking": "minimal",
+  "ok": false,
+  "code": 400,
+  "error": "400 INVALID_ARGUMENT. {'error': {'code': 400, 'message': 'Thinking level MINIMAL is not supported for this model. Please retry with other thinking level.', 'status': 'INVALID_ARGUMENT'}}",
+  "seconds": 0.1
+ },
+ {
+  "model": "gemini-3.1-pro-preview",
+  "thinking": "low",
+  "ok": true,
+  "seconds": 5.78,
+  "thoughts": 491,
+  "out": 23,
+  "text": "විනාඩි 20ක් සෙල්සියස් 176ට බේක් කරන්න."
+ }
+]

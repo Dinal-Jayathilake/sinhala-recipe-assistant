@@ -1,0 +1,265 @@
+{
+ "is_recipe": true,
+ "title": "Garlic Bread",
+ "dish_summary": "Crispy, cheesy, buttery garlic bread loaded with fresh parsley and parmesan, eaten as an appetizer or side dish.",
+ "servings": 6,
+ "servings_estimated": true,
+ "total_minutes": 15,
+ "ingredients": [
+  {
+   "id": "french_bread",
+   "name": "French Bread",
+   "quantity": 1.0,
+   "quantity_text": "One 16 oz. loaf French Bread",
+   "unit": "loaf",
+   "source": "on_screen",
+   "grams": 460.0,
+   "is_liquid": false,
+   "prep": "sliced in half down the middle",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "salted_butter",
+   "name": "Salted Butter",
+   "quantity": 10.0,
+   "quantity_text": "10 Tbsp.",
+   "unit": "tbsp",
+   "source": "on_screen",
+   "grams": 141.0,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "garlic",
+   "name": "Garlic",
+   "quantity": 4.0,
+   "quantity_text": "4",
+   "unit": "clove",
+   "source": "on_screen",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "minced",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "salt",
+   "name": "Salt",
+   "quantity": 0.25,
+   "quantity_text": "1/4",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 1.5,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "flat_leaf_italian_parsley",
+   "name": "Flat-Leaf Italian Parsley",
+   "quantity": 4.0,
+   "quantity_text": "4",
+   "unit": "tbsp",
+   "source": "on_screen",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "chopped",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "parmesan",
+   "name": "Parmesan",
+   "quantity": 0.25,
+   "quantity_text": "1/4",
+   "unit": "cup",
+   "source": "on_screen",
+   "grams": 22.5,
+   "is_liquid": false,
+   "prep": "graded",
+   "optional": false,
+   "group": null
+  }
+ ],
+ "equipment": [
+  "Oven",
+  "Cutting board",
+  "Serrated knife",
+  "Baking sheet",
+  "Small skillet",
+  "Wooden spoon",
+  "Chef's knife",
+  "Grater",
+  "Brush"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "text": "Preheat your oven to 350F (176C).",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": 350.0,
+   "temperature_c": 176.0,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 2,
+   "text": "Slice one 16 oz. loaf French Bread right down the middle and place it onto a baking sheet.",
+   "ingredient_ids": [
+    "french_bread"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 3,
+   "text": "Melt 10 Tbsp. Salted Butter in a small skillet over low or medium-low heat.",
+   "ingredient_ids": [
+    "salted_butter"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "low",
+   "visual_cue": "butter is fully melted"
+  },
+  {
+   "n": 4,
+   "text": "Mince 4 cloves Garlic.",
+   "ingredient_ids": [
+    "garlic"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 5,
+   "text": "Chop 4 tbsp. Flat-Leaf Italian Parsley.",
+   "ingredient_ids": [
+    "flat_leaf_italian_parsley"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 6,
+   "text": "Add 4 cloves Garlic, minced to the melted butter and cook for 2 minutes, stirring constantly.",
+   "ingredient_ids": [
+    "garlic",
+    "salted_butter"
+   ],
+   "duration_minutes": 2.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "low",
+   "visual_cue": null
+  },
+  {
+   "n": 7,
+   "text": "Add 1/4 tsp. salt to the butter and garlic mixture and stir.",
+   "ingredient_ids": [
+    "salt",
+    "garlic",
+    "salted_butter"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "low",
+   "visual_cue": null
+  },
+  {
+   "n": 8,
+   "text": "Take the skillet off the heat and stir in 4 tbsp. Flat-Leaf Italian Parsley, chopped.",
+   "ingredient_ids": [
+    "flat_leaf_italian_parsley",
+    "garlic",
+    "salted_butter"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 9,
+   "text": "Spoon and brush the butter mixture over the bread halves on the baking sheet until completely covered, pouring on any extra butter.",
+   "ingredient_ids": [
+    "french_bread",
+    "flat_leaf_italian_parsley",
+    "garlic",
+    "salted_butter"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "bread is completely coated in butter mixture"
+  },
+  {
+   "n": 10,
+   "text": "Grate 1/4 cup Parmesan and sprinkle it all over the top of the buttered bread.",
+   "ingredient_ids": [
+    "parmesan",
+    "french_bread"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 11,
+   "text": "Bake the bread in the oven at 350F for 5 minutes, then set the oven to broil and bake for 5 more minutes until golden and amazing.",
+   "ingredient_ids": [
+    "french_bread",
+    "parmesan"
+   ],
+   "duration_minutes": 10.0,
+   "temperature_f": 350.0,
+   "temperature_c": 176.0,
+   "heat_level": null,
+   "visual_cue": "golden edges and parmesan is nicely golden"
+  },
+  {
+   "n": 12,
+   "text": "Remove from the oven, slice into desired sizes, and enjoy.",
+   "ingredient_ids": [
+    "french_bread"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  }
+ ],
+ "tips": [
+  "Using a serrated knife makes slicing the bread much easier.",
+  "Cooking the minced garlic in melted butter for a couple of minutes takes off some of the raw bite.",
+  "Do not let the garlic burn, as it will become bitter."
+ ],
+ "left_out": [
+  "Channel subscription and playlist promotions",
+  "Personal commentary and background stories about the host's dad and parsley preferences"
+ ],
+ "gaps": [
+  "Cooling time before slicing was not specified; assumed immediate slicing as shown in the video."
+ ]
+}

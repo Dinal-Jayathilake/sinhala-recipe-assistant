@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block body %}
+<a class="skip" href="#main">Skip to content</a>
+{% block topbar %}
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/"><span class="badge badge-sm" aria-hidden="true">{{ icon('pot') }}</span><span>Sinhala recipes</span></a>
+    {% block topnav %}{% endblock %}
+  </div>
+</header>
+{% endblock %}
+<main id="main" class="wrap {% block mainclass %}{% endblock %}">
+{% block main %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+{% endblock %}

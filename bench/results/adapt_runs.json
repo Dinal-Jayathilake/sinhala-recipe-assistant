@@ -1,0 +1,1180 @@
+[
+ {
+  "vid": "wBFrmiDDIek",
+  "tag": "3.8-flash",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "fix_rounds": 0,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.0159,
+  "wall_s": 34.4,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.8-flash",
+    "seconds": 34.4,
+    "input_tokens": 2921,
+    "output_tokens": 3657
+   }
+  ],
+  "app_usd": 0.0159,
+  "first_pass": true,
+  "first_problems": [],
+  "first_kinds": {},
+  "problems_per_round": [
+   0
+  ],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "j1iq2hElcSc",
+  "tag": "3.8-flash",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "fix_rounds": 1,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.049,
+  "wall_s": 61.9,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.8-flash",
+    "seconds": 24.6,
+    "input_tokens": 3376,
+    "output_tokens": 5208
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.8-flash",
+    "seconds": 37.3,
+    "input_tokens": 7756,
+    "output_tokens": 5631
+   }
+  ],
+  "app_usd": 0.049,
+  "first_pass": false,
+  "first_problems": [
+   "equipment_si: non-Sinhala text 'tongs' (Latin word) in: අඬුවක් (tongs)",
+   "step 2: speech_si must say the same numbers as text_si, as digits (in speech but not text: []; in text but not speech: [3.0, 4.0])",
+   "step 6: speech_si must say the same numbers as text_si, as digits (in speech but not text: [2.0]; in text but not speech: [])",
+   "step 8: speech_si must say the same numbers as text_si, as digits (in speech but not text: []; in text but not speech: [0.5])"
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 1,
+   "speech_numbers": 3,
+   "amounts": 0
+  },
+  "problems_per_round": [
+   4,
+   0
+  ],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "EhrK8zwg-88",
+  "tag": "3.8-flash",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "fix_rounds": 0,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.02491,
+  "wall_s": 53.0,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.8-flash",
+    "seconds": 53.0,
+    "input_tokens": 4152,
+    "output_tokens": 5811
+   }
+  ],
+  "app_usd": 0.0249,
+  "first_pass": true,
+  "first_problems": [],
+  "first_kinds": {},
+  "problems_per_round": [
+   0
+  ],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "Gynu6NydVJQ",
+  "tag": "3.8-flash",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "fix_rounds": 0,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.02363,
+  "wall_s": 54.2,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.8-flash",
+    "seconds": 54.2,
+    "input_tokens": 3867,
+    "output_tokens": 5527
+   }
+  ],
+  "app_usd": 0.0236,
+  "first_pass": true,
+  "first_problems": [],
+  "first_kinds": {},
+  "problems_per_round": [
+   0
+  ],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "SjCkW-oAFQ8",
+  "tag": "3.8-flash",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "fix_rounds": 1,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.06374,
+  "wall_s": 99.6,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.8-flash",
+    "seconds": 47.1,
+    "input_tokens": 4314,
+    "output_tokens": 6348
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.8-flash",
+    "seconds": 52.4,
+    "input_tokens": 9831,
+    "output_tokens": 7821
+   }
+  ],
+  "app_usd": 0.0637,
+  "first_pass": false,
+  "first_problems": [
+   "step 3.text_si: non-Sinhala text 'ል' (Ethiopic), 'አ' (Ethiopic) in: කපාගත් බී ළූණු ගෙඩි 1/2 තැටියට දමා, දුඹුරු වීමට නොදී මෘදු වන තෙක් አልප ගින්දරේ වි",
+   "step 8: speech_si must say the same numbers as text_si, as digits (in speech but not text: [1.0]; in text but not speech: [])"
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 1,
+   "speech_numbers": 1,
+   "amounts": 0
+  },
+  "problems_per_round": [
+   2,
+   0
+  ],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "wBFrmiDDIek",
+  "tag": "3.8-flash-low",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "fix_rounds": 1,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.03059,
+  "wall_s": 52.3,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.8-flash",
+    "seconds": 25.9,
+    "input_tokens": 2921,
+    "output_tokens": 3170,
+    "thinking": "low"
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.8-flash",
+    "seconds": 26.3,
+    "input_tokens": 6177,
+    "output_tokens": 3167,
+    "thinking": "low"
+   }
+  ],
+  "app_usd": 0.0306,
+  "first_pass": false,
+  "first_problems": [
+   "step 10.text_si: non-Sinhala text 'Broil' (Latin word) in: ඉන්පසු අවන් එක බ්‍රොයිල් (Broil - උඩ හීටරය පමණක් ක්‍රියාත්මක වන පරිදි) මට්ටමට සක"
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 1,
+   "speech_numbers": 0,
+   "amounts": 0
+  },
+  "problems_per_round": [
+   1,
+   0
+  ],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": "low",
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "j1iq2hElcSc",
+  "tag": "3.8-flash-low",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "fix_rounds": 1,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.03985,
+  "wall_s": 63.5,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.8-flash",
+    "seconds": 37.7,
+    "input_tokens": 3376,
+    "output_tokens": 4202,
+    "thinking": "low"
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.8-flash",
+    "seconds": 25.8,
+    "input_tokens": 7855,
+    "output_tokens": 4179,
+    "thinking": "low"
+   }
+  ],
+  "app_usd": 0.0399,
+  "first_pass": false,
+  "first_problems": [
+   "step 7.speech_si: non-Sinhala text 'உ' (Tamil), 'ட' (Tamil), 'ன' (Tamil), 'ே' (Tamil) in: සුදුලූනු තෙල් එකට කෑලි මිරිස් තේ හැඳි 1/2ක් දාලා තත්පර 30ක් කලවම් කරලා உடனேම ලිප",
+   "step 6: speech_si must say the same numbers as text_si, as digits (in speech but not text: []; in text but not speech: [8.0, 10.0])",
+   "step 8: speech_si must say the same numbers as text_si, as digits (in speech but not text: []; in text but not speech: [120.0])",
+   "step 10: speech_si must say the same numbers as text_si, as digits (in speech but not text: [1.0]; in text but not speech: [])",
+   "step 12: speech_si must say the same numbers as text_si, as digits (in speech but not text: []; in text but not speech: [1.0])"
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 1,
+   "speech_numbers": 4,
+   "amounts": 0
+  },
+  "problems_per_round": [
+   5,
+   0
+  ],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": "low",
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "EhrK8zwg-88",
+  "tag": "3.8-flash-low",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "fix_rounds": 1,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.04661,
+  "wall_s": 81.9,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.8-flash",
+    "seconds": 49.4,
+    "input_tokens": 4152,
+    "output_tokens": 4866,
+    "thinking": "low"
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.8-flash",
+    "seconds": 32.5,
+    "input_tokens": 9125,
+    "output_tokens": 4909,
+    "thinking": "low"
+   }
+  ],
+  "app_usd": 0.0466,
+  "first_pass": false,
+  "first_problems": [
+   "step 13.text_si: non-Sinhala text 'rest' (Latin word) in: ට්‍රේ එක ඕවන් එකෙන් එළියට ගන්න. රෝස්ට් වූ කුකුළා සහ එළවළු කෑම බෙදන පිඟානකට මාරු ",
+   "step 11: text_si should state 220°C"
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 1,
+   "speech_numbers": 0,
+   "amounts": 1
+  },
+  "problems_per_round": [
+   2,
+   0
+  ],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": "low",
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "Gynu6NydVJQ",
+  "tag": "3.8-flash-low",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "fix_rounds": 0,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.02026,
+  "wall_s": 37.3,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.8-flash",
+    "seconds": 37.2,
+    "input_tokens": 3867,
+    "output_tokens": 4629,
+    "thinking": "low"
+   }
+  ],
+  "app_usd": 0.0203,
+  "first_pass": true,
+  "first_problems": [],
+  "first_kinds": {},
+  "problems_per_round": [
+   0
+  ],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": "low",
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "SjCkW-oAFQ8",
+  "tag": "3.8-flash-low",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "fix_rounds": 1,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.04889,
+  "wall_s": 75.7,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.8-flash",
+    "seconds": 42.9,
+    "input_tokens": 4314,
+    "output_tokens": 5138,
+    "thinking": "low"
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.8-flash",
+    "seconds": 32.7,
+    "input_tokens": 9583,
+    "output_tokens": 5119,
+    "thinking": "low"
+   }
+  ],
+  "app_usd": 0.0489,
+  "first_pass": false,
+  "first_problems": [
+   "kitchen_note_si: non-Sinhala text 'non' (Latin word), 'stick' (Latin word) in: මෙම වෑංජනය තක්කාලි අම්ල සහිත නිසා පැය බාගයකට වඩා කාස්ට් අයන් තැටි වල පිසීමෙන් වළ",
+   "step 9: speech_si must say the same numbers as text_si, as digits (in speech but not text: [10.0]; in text but not speech: [])"
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 1,
+   "speech_numbers": 1,
+   "amounts": 0
+  },
+  "problems_per_round": [
+   2,
+   0
+  ],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": "low",
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "wBFrmiDDIek",
+  "tag": "3.5-flash",
+  "ok": true,
+  "model": "gemini-3.5-flash",
+  "fix_rounds": 1,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.02908,
+  "wall_s": 27.1,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.5-flash",
+    "seconds": 14.8,
+    "input_tokens": 2921,
+    "output_tokens": 3931
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.5-flash",
+    "seconds": 12.3,
+    "input_tokens": 6295,
+    "output_tokens": 4226
+   }
+  ],
+  "app_usd": 0.0291,
+  "first_pass": false,
+  "first_problems": [
+   "step 1.text_si: non-Sinhala text 'Preheat' (Latin word) in: ඕවන් එක 176°C උෂ්ණත්වයට රත් වෙන්න තබන්න (Preheat කරන්න).",
+   "step 10.text_si: non-Sinhala text 'Broil' (Latin word) in: ඕවන් එකේ උඩ ගින්දර (Broil) ක්‍රියාත්මක කර තවත් විනාඩි 5ක් බේක් කරගන්න."
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 2,
+   "speech_numbers": 0,
+   "amounts": 0
+  },
+  "problems_per_round": [
+   2,
+   0
+  ],
+  "config": {
+   "model": "gemini-3.5-flash",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "j1iq2hElcSc",
+  "tag": "3.5-flash",
+  "ok": true,
+  "model": "gemini-3.5-flash",
+  "fix_rounds": 1,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.04345,
+  "wall_s": 38.7,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.5-flash",
+    "seconds": 22.2,
+    "input_tokens": 3376,
+    "output_tokens": 6927
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.5-flash",
+    "seconds": 16.6,
+    "input_tokens": 6937,
+    "output_tokens": 5836
+   }
+  ],
+  "app_usd": 0.0434,
+  "first_pass": false,
+  "first_problems": [
+   "step 6: speech_si must say the same numbers as text_si, as digits (in speech but not text: [2.0]; in text but not speech: [])"
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 0,
+   "speech_numbers": 1,
+   "amounts": 0
+  },
+  "problems_per_round": [
+   1,
+   0
+  ],
+  "config": {
+   "model": "gemini-3.5-flash",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "EhrK8zwg-88",
+  "tag": "3.5-flash",
+  "ok": true,
+  "model": "gemini-3.5-flash",
+  "fix_rounds": 1,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.04072,
+  "wall_s": 36.5,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.5-flash",
+    "seconds": 21.4,
+    "input_tokens": 4152,
+    "output_tokens": 5969
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.5-flash",
+    "seconds": 15.1,
+    "input_tokens": 9201,
+    "output_tokens": 5378
+   }
+  ],
+  "app_usd": 0.0407,
+  "first_pass": false,
+  "first_problems": [
+   "equipment_si: non-Sinhala text 'Roasting' (Latin word), 'pan' (Latin word) in: ඕවන් තැටිය (Roasting pan)",
+   "equipment_si: non-Sinhala text 'Tongs' (Latin word) in: අඬුව (Tongs)",
+   "equipment_si: non-Sinhala text 'Paper' (Latin word), 'towels' (Latin word) in: කඩදාසි සර්වියට් (Paper towels)",
+   "equipment_si: non-Sinhala text 'Pastry' (Latin word), 'brush' (Latin word) in: බුරුසුව (Pastry brush)",
+   "equipment_si: non-Sinhala text 'Kitchen' (Latin word), 'twine' (Latin word) in: කෑම පිසීමට ගන්නා නූල් (Kitchen twine)",
+   "equipment_si: non-Sinhala text 'Meat' (Latin word), 'thermometer' (Latin word) in: මස් උෂ්ණත්වමානය (Meat thermometer)",
+   "equipment_si: non-Sinhala text 'Foil' (Latin word), 'paper' (Latin word) in: ඇලුමිනියම් කොළ (Foil paper)",
+   "step 11: text_si should state 220°C"
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 7,
+   "speech_numbers": 0,
+   "amounts": 1
+  },
+  "problems_per_round": [
+   8,
+   0
+  ],
+  "config": {
+   "model": "gemini-3.5-flash",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "Gynu6NydVJQ",
+  "tag": "3.5-flash",
+  "ok": true,
+  "model": "gemini-3.5-flash",
+  "fix_rounds": 0,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.02891,
+  "wall_s": 28.5,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.5-flash",
+    "seconds": 28.4,
+    "input_tokens": 3867,
+    "output_tokens": 8993
+   }
+  ],
+  "app_usd": 0.0289,
+  "first_pass": true,
+  "first_problems": [],
+  "first_kinds": {},
+  "problems_per_round": [
+   0
+  ],
+  "config": {
+   "model": "gemini-3.5-flash",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "SjCkW-oAFQ8",
+  "tag": "3.5-flash",
+  "ok": true,
+  "model": "gemini-3.5-flash",
+  "fix_rounds": 1,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.04677,
+  "wall_s": 41.6,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.5-flash",
+    "seconds": 21.3,
+    "input_tokens": 4314,
+    "output_tokens": 5978
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.5-flash",
+    "seconds": 20.4,
+    "input_tokens": 9329,
+    "output_tokens": 7339
+   }
+  ],
+  "app_usd": 0.0468,
+  "first_pass": false,
+  "first_problems": [
+   "step 8: speech_si must say the same numbers as text_si, as digits (in speech but not text: []; in text but not speech: [1.0])",
+   "step 9: speech_si must say the same numbers as text_si, as digits (in speech but not text: []; in text but not speech: [10.0])"
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 0,
+   "speech_numbers": 2,
+   "amounts": 0
+  },
+  "problems_per_round": [
+   2,
+   0
+  ],
+  "config": {
+   "model": "gemini-3.5-flash",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "wBFrmiDDIek",
+  "tag": "3.5-flash-lite",
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "fix_rounds": 2,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.0284,
+  "wall_s": 20.2,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 8.2,
+    "input_tokens": 2921,
+    "output_tokens": 3038
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 6.1,
+    "input_tokens": 6465,
+    "output_tokens": 3026
+   },
+   {
+    "stage": "adapt-fix2",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 5.9,
+    "input_tokens": 9547,
+    "output_tokens": 3023
+   }
+  ],
+  "app_usd": 0.0284,
+  "first_pass": false,
+  "first_problems": [
+   "intro_speech_si: non-Sinhala text 'ಂ' (Kannada), 'ೆ' (Kannada) in: ගෙදරදීම රසට ගාර්ලික් බ්‍රෙඩ් හදාගනිමු. බටර්, සුදුලූනු සහ චීස් රස එකතු කරපු, පිටත",
+   "ingredient french_bread.name_si: non-Sinhala text 'ಂ' (Kannada), 'ೆ' (Kannada) in: ප්‍රೆಂච් බ්‍රෙඩ්",
+   "ingredient garlic.note_si: non-Sinhala text 'ვ' (Georgian), 'წ' (Georgian) in: წვඩට කපාගන්න",
+   "ingredient parsley.note_si: non-Sinhala text 'ვ' (Georgian), 'წ' (Georgian) in: წვඩට කපාගන්න",
+   "equipment_si: non-Sinhala text 'ን' (Ethiopic), 'እ' (Ethiopic) in: እንඩ හැන්දක්",
+   "step 2.text_si: non-Sinhala text 'ಂ' (Kannada), 'ೆ' (Kannada) in: රැලි සහිත පිහියක් පාවිච්චි කරලා, ප්‍රೆಂච් බ්‍රෙඩ් ගෙඩි 1 දිග අතට හරස් අතට දෙකට ක",
+   "step 2.speech_si: non-Sinhala text 'ಂ' (Kannada), 'ೆ' (Kannada) in: රැලි සහිත පිහියක් පාවිච්චි කරලා, ප්‍රೆಂච් බ්‍රෙඩ් ගෙඩි 1 දිග අතට හරස් අතට දෙකට ක",
+   "step 5.text_si: non-Sinhala text 'س' (Arabic) in: දිය කරගත් බටර් වලට සිහින්ව කපාගත් සුදුලූනු බික් 4 එකතු කර, නොපිළسී මෘදු වන තුරු ",
+   "step 5.speech_si: non-Sinhala text 'س' (Arabic) in: දිය කරගත් බටර් වලට සිහින්ව කපාගත් සුදුලූනු බික් 4 එකතු කර, නොපිළسී මෘදු වන තුරු "
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 9,
+   "speech_numbers": 0,
+   "amounts": 0
+  },
+  "problems_per_round": [
+   9,
+   1,
+   0
+  ],
+  "config": {
+   "model": "gemini-3.5-flash-lite",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "j1iq2hElcSc",
+  "tag": "3.5-flash-lite",
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "fix_rounds": 2,
+  "passed": false,
+  "remaining": [
+   "ingredient salt.name_si: non-Sinhala text 'ল' (Bengali) in: লුණු",
+   "ingredient parmesan.note_si: non-Sinhala text 'က' (Myanmar), '်' (Myanmar), 'ვ' (Georgian), 'წ' (Georgian) in: წვက် ගා ගත්"
+  ],
+  "usd": 0.03701,
+  "wall_s": 26.2,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 11.3,
+    "input_tokens": 3376,
+    "output_tokens": 4023
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 7.8,
+    "input_tokens": 7764,
+    "output_tokens": 4007
+   },
+   {
+    "stage": "adapt-fix2",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 7.1,
+    "input_tokens": 11918,
+    "output_tokens": 4007
+   }
+  ],
+  "app_usd": 0.037,
+  "first_pass": false,
+  "first_problems": [
+   "intro_speech_si: non-Sinhala text 'ვ' (Georgian) in: ආයුබෝවන්! අද අපි හදන්නේ ස්පැගටි අග්ලියෝ එ ඔලියෝ කියන හරිම රසවත් ඉතාලි පාස්තා කෑම",
+   "ingredient water.amount_si: non-Sinhala text 'ვ' (Georgian) in: හැළියක් පුරვන්න",
+   "ingredient salt.name_si: non-Sinhala text 'ল' (Bengali) in: লුණු",
+   "ingredient parmesan.note_si: non-Sinhala text 'က' (Myanmar), '်' (Myanmar), 'ვ' (Georgian), 'წ' (Georgian) in: წვက် ගා ගත්",
+   "step 3.text_si: non-Sinhala text 'al' (Latin word), 'dente' (Latin word) in: ස්පැගටි ග්‍රෑම් 450 නටන ලුණු වතුරට කඩන්නේ නැතුව දාන්න. පාස්තා එක මෙලෙක් වෙද්දී හ",
+   "step 10.cue_si: non-Sinhala text '어' (Hangul), '져' (Hangul) in: සියලුම පාස්තා නූල් වල තෙල් හොඳින් ගැ어져 දිලිසීම.",
+   "step 13.cue_si: non-Sinhala text 'த' (Tamil), 'ூ' (Tamil) in: උඩින් චීස් සහ මිරිස් தூබා පිළිගැන්වීමට සූදානම් වීම."
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 7,
+   "speech_numbers": 0,
+   "amounts": 0
+  },
+  "problems_per_round": [
+   7,
+   3,
+   2
+  ],
+  "config": {
+   "model": "gemini-3.5-flash-lite",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "EhrK8zwg-88",
+  "tag": "3.5-flash-lite",
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "fix_rounds": 1,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.02079,
+  "wall_s": 15.1,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 8.8,
+    "input_tokens": 4152,
+    "output_tokens": 3366
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 6.3,
+    "input_tokens": 7787,
+    "output_tokens": 3517
+   }
+  ],
+  "app_usd": 0.0208,
+  "first_pass": false,
+  "first_problems": [
+   "intro_speech_si: non-Sinhala text 'ل' (Arabic), 'م' (Arabic), 'و' (Arabic) in: කැරට් සහ අර්තාපල් සමඟ පිළිස්සූ කුකුල් මස්. මෙය පවුලේ සැමට එකවර රස විඳිය හැකි රසව",
+   "ingredient salt.name_si: non-Sinhala text 'ল' (Bengali) in: লුණු",
+   "equipment_si: non-Sinhala text 'ل' (Arabic), 'م' (Arabic), 'و' (Arabic) in:  ඇلومිනියම් ෆොයිල්",
+   "ingredient olive_oil: quantity_metric must be 1 (1 tbsp), got None",
+   "ingredient salt: quantity_metric must be 3 (3 tsp), got None",
+   "ingredient black_pepper: quantity_metric must be 1 (1 tsp), got None",
+   "ingredient whole_chicken: quantity_metric must be 2.5 (2 1/2 kg), got None",
+   "ingredient butter: quantity_metric must be 2 (2 tbsp), got None",
+   "step 11: text_si should state 220°C"
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 3,
+   "speech_numbers": 0,
+   "amounts": 6
+  },
+  "problems_per_round": [
+   9,
+   0
+  ],
+  "config": {
+   "model": "gemini-3.5-flash-lite",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "Gynu6NydVJQ",
+  "tag": "3.5-flash-lite",
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "fix_rounds": 2,
+  "passed": false,
+  "remaining": [
+   "ingredient salt.name_si: non-Sinhala text 'ল' (Bengali) in: লුණු"
+  ],
+  "usd": 0.03993,
+  "wall_s": 25.9,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 11.0,
+    "input_tokens": 3867,
+    "output_tokens": 4290
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 7.5,
+    "input_tokens": 8781,
+    "output_tokens": 4294
+   },
+   {
+    "stage": "adapt-fix2",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 7.4,
+    "input_tokens": 13123,
+    "output_tokens": 4294
+   }
+  ],
+  "app_usd": 0.0399,
+  "first_pass": false,
+  "first_problems": [
+   "ingredient soaking_water.amount_si: non-Sinhala text 'soaked' (Latin word) in: ලීටර් 1 (soaked වතුර)",
+   "ingredient salt.name_si: non-Sinhala text 'ল' (Bengali) in: লුණු",
+   "step 1.text_si: non-Sinhala text 'ה' (Hebrew), 'ח' (Hebrew) in: ග්‍රෑම් 250 කඩල ලොකු භාජනයකට දාලා, එය වැහෙන්න වතුර ලීටර් 1 ක් දාන්න. පැය 8 ක් හෝ",
+   "step 1.speech_si: non-Sinhala text 'ה' (Hebrew), 'ח' (Hebrew) in: ග්‍රෑම් 250ක් කඩල ලොකු භාජනයකට දාලා, එය වැහෙන්න වතුර ලීටර් 1ක් දාන්න. පැය 8ක් හෝ",
+   "step 2.text_si: non-Sinhala text 'ה' (Hebrew), 'ח' (Hebrew) in: ඔחהපු කඩල ටික කොලන්ඩර් එකකට දාලා වතුර බේරලා, හැළියකට දාන්න. ඒකට අලුත් වතුර ලීටර්",
+   "step 2.speech_si: non-Sinhala text 'ה' (Hebrew), 'ח' (Hebrew) in: ඔחהපු කඩල ටික කොලන්ඩර් එකකට දාලා වතුර බේරලා, හැළියකට දාන්න. ඒකට අලුත් වතුර ලීටර්",
+   "step 6.text_si: non-Sinhala text 'م' (Arabic), 'ی' (Arabic) in: හැළිය ලිපෙන් බාලා, කඩල මිශ්‍රණය කාමර උෂ්ණත්වයට එනකම් නිمیවන්න තියන්න.",
+   "step 6.speech_si: non-Sinhala text 'م' (Arabic), 'ی' (Arabic) in: හැළිය ලිපෙන් බාලා, කඩල මිශ්‍රණය කාමර උෂ්ණත්වයට එනකම් නිمیවන්න තියන්න.",
+   "step 6.cue_si: non-Sinhala text 'م' (Arabic), 'ی' (Arabic) in: මිශ්‍රණය සම්පූර්ණයෙන්ම නිمیවීම",
+   "step 13.text_si: non-Sinhala text 'ਪ' (Gurmukhi) in: හම්මස් පිඟානකට දාලා, හැන්දක පිටුਪැත්තෙන් වටේට රවුමට ගාගන්න. මැදට පොඩි වලක් වගේ හ"
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 10,
+   "speech_numbers": 0,
+   "amounts": 0
+  },
+  "problems_per_round": [
+   10,
+   1,
+   1
+  ],
+  "config": {
+   "model": "gemini-3.5-flash-lite",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "SjCkW-oAFQ8",
+  "tag": "3.5-flash-lite",
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "fix_rounds": 2,
+  "passed": false,
+  "remaining": [
+   "step 11.text_si: non-Sinhala text 'އ' (Thaana), 'ަ' (Thaana), 'ި' (Thaana) in: උඩින් කුඩාවට කඩައިගත් ෆෙටා චීස්, සිහින්ව කපාගත් කොත්තමල්ලි කොළ හෝ පාස්ලි සහ මී ප",
+   "step 11.speech_si: non-Sinhala text 'އ' (Thaana), 'ަ' (Thaana), 'ި' (Thaana) in: උඩින් කුඩාවට කඩައިගත් ෆෙටා චීස්, සිහින්ව කපාගත් කොත්තමල්ලි කොළ හෝ පාස්ලි සහ මී ප"
+  ],
+  "usd": 0.04298,
+  "wall_s": 26.4,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 10.5,
+    "input_tokens": 4314,
+    "output_tokens": 4642
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 7.9,
+    "input_tokens": 9184,
+    "output_tokens": 4631
+   },
+   {
+    "stage": "adapt-fix2",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 7.9,
+    "input_tokens": 13997,
+    "output_tokens": 4619
+   }
+  ],
+  "app_usd": 0.043,
+  "first_pass": false,
+  "first_problems": [
+   "step 5.cue_si: non-Sinhala text '어' (Hangul), '져' (Hangul) in: කුළුබඩු හොඳින් බැ어져 සුවඳ නිකුත් වේ.",
+   "step 11.text_si: non-Sinhala text 'އ' (Thaana), 'ަ' (Thaana), 'ި' (Thaana) in: උඩින් කුඩාවට කඩައިගත් ෆෙටා චීස්, සිහින්ව කපාගත් කොත්තමල්ලි කොළ හෝ පාස්ලි සහ මී ප",
+   "step 11.speech_si: non-Sinhala text 'އ' (Thaana), 'ަ' (Thaana), 'ި' (Thaana) in: උඩින් කුඩාවට කඩައިගත් ෆෙටා චීස්, සිහින්ව කපාගත් කොත්තමල්ලි කොළ හෝ පාස්ලි සහ මී ප"
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 3,
+   "speech_numbers": 0,
+   "amounts": 0
+  },
+  "problems_per_round": [
+   3,
+   2,
+   2
+  ],
+  "config": {
+   "model": "gemini-3.5-flash-lite",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "Gynu6NydVJQ",
+  "tag": "4-argon",
+  "ok": true,
+  "model": "gemini-4-argon",
+  "fix_rounds": 1,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.34172,
+  "wall_s": 127.7,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-4-argon",
+    "seconds": 65.0,
+    "input_tokens": 4985,
+    "output_tokens": 6857
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-4-argon",
+    "seconds": 62.7,
+    "input_tokens": 12065,
+    "output_tokens": 6819
+   }
+  ],
+  "app_usd": 0.3417,
+  "first_pass": false,
+  "first_problems": [
+   "step 3: speech_si must say the same numbers as text_si, as digits (in speech but not text: [5.0]; in text but not speech: [])",
+   "step 4: speech_si must say the same numbers as text_si, as digits (in speech but not text: []; in text but not speech: [1.0])",
+   "step 7: speech_si must say the same numbers as text_si, as digits (in speech but not text: []; in text but not speech: [1.0])",
+   "step 13: speech_si must say the same numbers as text_si, as digits (in speech but not text: [2.0]; in text but not speech: [])",
+   "ingredient soaking_water: quantity_metric must be 1 (1 l), got 1000.0",
+   "ingredient cooking_water: quantity_metric must be 1 (1 l), got 1000.0"
+  ],
+  "first_kinds": {
+   "structure": 0,
+   "script": 0,
+   "speech_numbers": 4,
+   "amounts": 2
+  },
+  "problems_per_round": [
+   6,
+   0
+  ],
+  "config": {
+   "model": "gemini-4-argon",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "wBFrmiDDIek",
+  "tag": "4-argon",
+  "ok": true,
+  "model": "gemini-4-argon",
+  "fix_rounds": 0,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.10556,
+  "wall_s": 46.6,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-4-argon",
+    "seconds": 46.6,
+    "input_tokens": 4046,
+    "output_tokens": 4469
+   }
+  ],
+  "app_usd": 0.1056,
+  "first_pass": true,
+  "first_problems": [],
+  "first_kinds": {},
+  "problems_per_round": [
+   0
+  ],
+  "config": {
+   "model": "gemini-4-argon",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "SjCkW-oAFQ8",
+  "tag": "4-argon",
+  "ok": true,
+  "model": "gemini-4-argon",
+  "fix_rounds": 0,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.15615,
+  "wall_s": 49.1,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-4-argon",
+    "seconds": 49.1,
+    "input_tokens": 5452,
+    "output_tokens": 6717
+   }
+  ],
+  "app_usd": 0.1561,
+  "first_pass": true,
+  "first_problems": [],
+  "first_kinds": {},
+  "problems_per_round": [
+   0
+  ],
+  "config": {
+   "model": "gemini-4-argon",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "Gynu6NydVJQ",
+  "tag": "4-hydrogen",
+  "ok": true,
+  "model": "gemini-4-hydrogen",
+  "fix_rounds": 0,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.11923,
+  "wall_s": 61.5,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-4-hydrogen",
+    "seconds": 61.5,
+    "input_tokens": 4985,
+    "output_tokens": 14900
+   }
+  ],
+  "app_usd": 0.1192,
+  "first_pass": true,
+  "first_problems": [],
+  "first_kinds": {},
+  "problems_per_round": [
+   0
+  ],
+  "config": {
+   "model": "gemini-4-hydrogen",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "wBFrmiDDIek",
+  "tag": "4-hydrogen",
+  "ok": true,
+  "model": "gemini-4-hydrogen",
+  "fix_rounds": 0,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.08305,
+  "wall_s": 41.5,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-4-hydrogen",
+    "seconds": 41.5,
+    "input_tokens": 4046,
+    "output_tokens": 10264
+   }
+  ],
+  "app_usd": 0.083,
+  "first_pass": true,
+  "first_problems": [],
+  "first_kinds": {},
+  "problems_per_round": [
+   0
+  ],
+  "config": {
+   "model": "gemini-4-hydrogen",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ },
+ {
+  "vid": "SjCkW-oAFQ8",
+  "tag": "4-hydrogen",
+  "ok": true,
+  "model": "gemini-4-hydrogen",
+  "fix_rounds": 0,
+  "passed": true,
+  "remaining": [],
+  "usd": 0.09403,
+  "wall_s": 45.4,
+  "calls": [
+   {
+    "stage": "adapt",
+    "model": "gemini-4-hydrogen",
+    "seconds": 45.4,
+    "input_tokens": 5452,
+    "output_tokens": 11447
+   }
+  ],
+  "app_usd": 0.094,
+  "first_pass": true,
+  "first_problems": [],
+  "first_kinds": {},
+  "problems_per_round": [
+   0
+  ],
+  "config": {
+   "model": "gemini-4-hydrogen",
+   "thinking": null,
+   "fix_thinking": null
+  }
+ }
+]

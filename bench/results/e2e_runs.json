@@ -1,0 +1,408 @@
+[
+ {
+  "ok": true,
+  "vid": "wBFrmiDDIek",
+  "seconds": 121.3,
+  "cost_usd_app": 0.1472,
+  "models": {
+   "extract": "gemini-3.8-flash",
+   "adapt": "gemini-4-hydrogen"
+  },
+  "checks": {
+   "passed": true,
+   "remaining_problems": [],
+   "fix_rounds": 0
+  },
+  "usage": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.8-flash",
+    "seconds": 29.2,
+    "input_tokens": 30496,
+    "output_tokens": 2963
+   },
+   {
+    "stage": "adapt",
+    "model": "gemini-4-hydrogen",
+    "seconds": 40.0,
+    "input_tokens": 4017,
+    "output_tokens": 11371
+   },
+   {
+    "stage": "tts-1",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 3.5,
+    "input_tokens": 58,
+    "output_tokens": 145
+   },
+   {
+    "stage": "tts-2",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 7.3,
+    "input_tokens": 106,
+    "output_tokens": 317
+   },
+   {
+    "stage": "tts-3",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.7,
+    "input_tokens": 88,
+    "output_tokens": 249
+   },
+   {
+    "stage": "tts-4",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.7,
+    "input_tokens": 79,
+    "output_tokens": 261
+   },
+   {
+    "stage": "tts-6",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 4.6,
+    "input_tokens": 76,
+    "output_tokens": 201
+   },
+   {
+    "stage": "tts-5",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 9.5,
+    "input_tokens": 151,
+    "output_tokens": 579
+   },
+   {
+    "stage": "tts-intro",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 19.8,
+    "input_tokens": 315,
+    "output_tokens": 1198
+   },
+   {
+    "stage": "tts-7",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 7.5,
+    "input_tokens": 107,
+    "output_tokens": 362
+   },
+   {
+    "stage": "tts-9",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 8.6,
+    "input_tokens": 112,
+    "output_tokens": 428
+   },
+   {
+    "stage": "tts-8",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 4.0,
+    "input_tokens": 73,
+    "output_tokens": 177
+   },
+   {
+    "stage": "tts-10",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.4,
+    "input_tokens": 77,
+    "output_tokens": 223
+   }
+  ],
+  "n_steps": 10,
+  "wall_s": 121.3,
+  "n429": 0,
+  "failures": [],
+  "tag": "recommended",
+  "tts_models": "gemini-2.5-flash-preview-tts"
+ },
+ {
+  "ok": true,
+  "vid": "Gynu6NydVJQ",
+  "seconds": 181.2,
+  "cost_usd_app": 0.2206,
+  "models": {
+   "extract": "gemini-3.8-flash",
+   "adapt": "gemini-4-hydrogen"
+  },
+  "checks": {
+   "passed": true,
+   "remaining_problems": [],
+   "fix_rounds": 1
+  },
+  "usage": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.8-flash",
+    "seconds": 38.2,
+    "input_tokens": 22496,
+    "output_tokens": 4319
+   },
+   {
+    "stage": "adapt",
+    "model": "gemini-4-hydrogen",
+    "seconds": 38.2,
+    "input_tokens": 5030,
+    "output_tokens": 9968
+   },
+   {
+    "stage": "adapt-fix1",
+    "model": "gemini-4-hydrogen",
+    "seconds": 25.7,
+    "input_tokens": 11859,
+    "output_tokens": 6872,
+    "thinking": "low"
+   },
+   {
+    "stage": "tts-2",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 4.3,
+    "input_tokens": 67,
+    "output_tokens": 193
+   },
+   {
+    "stage": "tts-1",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 8.4,
+    "input_tokens": 124,
+    "output_tokens": 432
+   },
+   {
+    "stage": "tts-3",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.7,
+    "input_tokens": 102,
+    "output_tokens": 300
+   },
+   {
+    "stage": "tts-5",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 4.6,
+    "input_tokens": 75,
+    "output_tokens": 229
+   },
+   {
+    "stage": "tts-4",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 7.7,
+    "input_tokens": 108,
+    "output_tokens": 435
+   },
+   {
+    "stage": "tts-7",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 4.3,
+    "input_tokens": 66,
+    "output_tokens": 173
+   },
+   {
+    "stage": "tts-6",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 9.4,
+    "input_tokens": 115,
+    "output_tokens": 455
+   },
+   {
+    "stage": "tts-intro",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 24.7,
+    "input_tokens": 415,
+    "output_tokens": 2060
+   },
+   {
+    "stage": "tts-8",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 8.0,
+    "input_tokens": 129,
+    "output_tokens": 465
+   },
+   {
+    "stage": "tts-10",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.4,
+    "input_tokens": 80,
+    "output_tokens": 246
+   },
+   {
+    "stage": "tts-9",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 6.7,
+    "input_tokens": 90,
+    "output_tokens": 296
+   },
+   {
+    "stage": "tts-11",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 6.1,
+    "input_tokens": 102,
+    "output_tokens": 330
+   },
+   {
+    "stage": "tts-13",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 7.0,
+    "input_tokens": 123,
+    "output_tokens": 362
+   },
+   {
+    "stage": "tts-14",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 9.6,
+    "input_tokens": 144,
+    "output_tokens": 554
+   },
+   {
+    "stage": "tts-12",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 6.6,
+    "input_tokens": 97,
+    "output_tokens": 289
+   }
+  ],
+  "n_steps": 14,
+  "wall_s": 181.2,
+  "n429": 0,
+  "failures": [],
+  "tag": "recommended",
+  "tts_models": "gemini-2.5-flash-preview-tts"
+ },
+ {
+  "ok": true,
+  "vid": "j1iq2hElcSc",
+  "seconds": 121.6,
+  "cost_usd_app": 0.1331,
+  "models": {
+   "extract": "gemini-3.8-flash",
+   "adapt": "gemini-4-hydrogen"
+  },
+  "checks": {
+   "passed": true,
+   "remaining_problems": [],
+   "fix_rounds": 0
+  },
+  "usage": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.8-flash",
+    "seconds": 31.5,
+    "input_tokens": 34247,
+    "output_tokens": 3400
+   },
+   {
+    "stage": "adapt",
+    "model": "gemini-4-hydrogen",
+    "seconds": 30.9,
+    "input_tokens": 4557,
+    "output_tokens": 7782
+   },
+   {
+    "stage": "tts-1",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.8,
+    "input_tokens": 91,
+    "output_tokens": 293
+   },
+   {
+    "stage": "tts-2",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 6.9,
+    "input_tokens": 94,
+    "output_tokens": 310
+   },
+   {
+    "stage": "tts-3",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.8,
+    "input_tokens": 84,
+    "output_tokens": 315
+   },
+   {
+    "stage": "tts-4",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.1,
+    "input_tokens": 81,
+    "output_tokens": 258
+   },
+   {
+    "stage": "tts-5",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.4,
+    "input_tokens": 86,
+    "output_tokens": 257
+   },
+   {
+    "stage": "tts-6",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.6,
+    "input_tokens": 105,
+    "output_tokens": 290
+   },
+   {
+    "stage": "tts-intro",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 21.9,
+    "input_tokens": 375,
+    "output_tokens": 1583
+   },
+   {
+    "stage": "tts-7",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 7.3,
+    "input_tokens": 108,
+    "output_tokens": 407
+   },
+   {
+    "stage": "tts-10",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.4,
+    "input_tokens": 81,
+    "output_tokens": 212
+   },
+   {
+    "stage": "tts-9",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 7.8,
+    "input_tokens": 100,
+    "output_tokens": 389
+   },
+   {
+    "stage": "tts-11",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.3,
+    "input_tokens": 84,
+    "output_tokens": 250
+   },
+   {
+    "stage": "tts-8",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 4.2,
+    "input_tokens": 69,
+    "output_tokens": 176
+   },
+   {
+    "stage": "tts-13",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 4.4,
+    "input_tokens": 69,
+    "output_tokens": 204
+   },
+   {
+    "stage": "tts-14",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 5.8,
+    "input_tokens": 86,
+    "output_tokens": 233
+   },
+   {
+    "stage": "tts-12",
+    "model": "gemini-2.5-flash-preview-tts",
+    "seconds": 8.6,
+    "input_tokens": 107,
+    "output_tokens": 382
+   }
+  ],
+  "n_steps": 14,
+  "wall_s": 121.6,
+  "n429": 0,
+  "failures": [],
+  "tag": "recommended",
+  "tts_models": "gemini-2.5-flash-preview-tts"
+ }
+]

@@ -1,0 +1,674 @@
+[
+ {
+  "vid": "Gynu6NydVJQ",
+  "tag": "3.5-flash-lite",
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "final_problems": [],
+  "n_ingredients": 11,
+  "n_steps": 16,
+  "is_recipe": true,
+  "usd": 0.01271,
+  "wall_s": 10.5,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 10.5,
+    "input_tokens": 22496,
+    "output_tokens": 2385
+   }
+  ],
+  "app_usd": 0.0127,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.5-flash-lite",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "wBFrmiDDIek",
+  "tag": "3.8-flash",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "final_problems": [],
+  "n_ingredients": 6,
+  "n_steps": 11,
+  "is_recipe": true,
+  "usd": 0.03417,
+  "wall_s": 30.9,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.8-flash",
+    "seconds": 30.9,
+    "input_tokens": 30496,
+    "output_tokens": 3013
+   }
+  ],
+  "app_usd": 0.0342,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "j1iq2hElcSc",
+  "tag": "3.8-flash",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "final_problems": [],
+  "n_ingredients": 7,
+  "n_steps": 13,
+  "is_recipe": true,
+  "usd": 0.03776,
+  "wall_s": 39.1,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.8-flash",
+    "seconds": 39.0,
+    "input_tokens": 34247,
+    "output_tokens": 3219
+   }
+  ],
+  "app_usd": 0.0378,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "EhrK8zwg-88",
+  "tag": "3.8-flash",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "final_problems": [],
+  "n_ingredients": 16,
+  "n_steps": 12,
+  "is_recipe": true,
+  "usd": 0.06069,
+  "wall_s": 47.7,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.8-flash",
+    "seconds": 47.7,
+    "input_tokens": 55616,
+    "output_tokens": 5062
+   }
+  ],
+  "app_usd": 0.0607,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "Gynu6NydVJQ",
+  "tag": "3.8-flash",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "final_problems": [],
+  "n_ingredients": 11,
+  "n_steps": 13,
+  "is_recipe": true,
+  "usd": 0.03107,
+  "wall_s": 32.5,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.8-flash",
+    "seconds": 32.5,
+    "input_tokens": 22496,
+    "output_tokens": 3786
+   }
+  ],
+  "app_usd": 0.0311,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "SjCkW-oAFQ8",
+  "tag": "3.8-flash",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "final_problems": [],
+  "n_ingredients": 16,
+  "n_steps": 11,
+  "is_recipe": true,
+  "usd": 0.04315,
+  "wall_s": 34.4,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.8-flash",
+    "seconds": 34.4,
+    "input_tokens": 37684,
+    "output_tokens": 3970
+   }
+  ],
+  "app_usd": 0.0432,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "wBFrmiDDIek",
+  "tag": "3.8-flash-low",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "final_problems": [],
+  "n_ingredients": 6,
+  "n_steps": 11,
+  "is_recipe": true,
+  "usd": 0.03099,
+  "wall_s": 20.4,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.8-flash",
+    "seconds": 20.4,
+    "input_tokens": 30496,
+    "output_tokens": 2165,
+    "thinking": "low"
+   }
+  ],
+  "app_usd": 0.031,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": "low",
+   "media": "low"
+  }
+ },
+ {
+  "vid": "j1iq2hElcSc",
+  "tag": "3.8-flash-low",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "final_problems": [],
+  "n_ingredients": 7,
+  "n_steps": 12,
+  "is_recipe": true,
+  "usd": 0.03481,
+  "wall_s": 29.8,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.8-flash",
+    "seconds": 29.8,
+    "input_tokens": 34247,
+    "output_tokens": 2433,
+    "thinking": "low"
+   }
+  ],
+  "app_usd": 0.0348,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": "low",
+   "media": "low"
+  }
+ },
+ {
+  "vid": "EhrK8zwg-88",
+  "tag": "3.8-flash-low",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "final_problems": [],
+  "n_ingredients": 15,
+  "n_steps": 10,
+  "is_recipe": true,
+  "usd": 0.05456,
+  "wall_s": 33.2,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.8-flash",
+    "seconds": 33.2,
+    "input_tokens": 55616,
+    "output_tokens": 3427,
+    "thinking": "low"
+   }
+  ],
+  "app_usd": 0.0546,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": "low",
+   "media": "low"
+  }
+ },
+ {
+  "vid": "Gynu6NydVJQ",
+  "tag": "3.8-flash-low",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "final_problems": [],
+  "n_ingredients": 11,
+  "n_steps": 16,
+  "is_recipe": true,
+  "usd": 0.02929,
+  "wall_s": 29.7,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.8-flash",
+    "seconds": 29.7,
+    "input_tokens": 22496,
+    "output_tokens": 3312,
+    "thinking": "low"
+   }
+  ],
+  "app_usd": 0.0293,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": "low",
+   "media": "low"
+  }
+ },
+ {
+  "vid": "SjCkW-oAFQ8",
+  "tag": "3.8-flash-low",
+  "ok": true,
+  "model": "gemini-3.8-flash",
+  "final_problems": [],
+  "n_ingredients": 16,
+  "n_steps": 12,
+  "is_recipe": true,
+  "usd": 0.04106,
+  "wall_s": 31.9,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.8-flash",
+    "seconds": 31.9,
+    "input_tokens": 37684,
+    "output_tokens": 3412,
+    "thinking": "low"
+   }
+  ],
+  "app_usd": 0.0411,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.8-flash",
+   "thinking": "low",
+   "media": "low"
+  }
+ },
+ {
+  "vid": "wBFrmiDDIek",
+  "tag": "3.5-flash",
+  "ok": true,
+  "model": "gemini-3.5-flash",
+  "final_problems": [],
+  "n_ingredients": 6,
+  "n_steps": 9,
+  "is_recipe": true,
+  "usd": 0.02389,
+  "wall_s": 14.6,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.5-flash",
+    "seconds": 14.6,
+    "input_tokens": 30496,
+    "output_tokens": 2880
+   }
+  ],
+  "app_usd": 0.0239,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.5-flash",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "j1iq2hElcSc",
+  "tag": "3.5-flash",
+  "ok": true,
+  "model": "gemini-3.5-flash",
+  "final_problems": [],
+  "n_ingredients": 7,
+  "n_steps": 12,
+  "is_recipe": true,
+  "usd": 0.02755,
+  "wall_s": 18.4,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.5-flash",
+    "seconds": 18.4,
+    "input_tokens": 34247,
+    "output_tokens": 3475
+   }
+  ],
+  "app_usd": 0.0275,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.5-flash",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "EhrK8zwg-88",
+  "tag": "3.5-flash",
+  "ok": true,
+  "model": "gemini-3.5-flash",
+  "final_problems": [],
+  "n_ingredients": 11,
+  "n_steps": 9,
+  "is_recipe": true,
+  "usd": 0.03994,
+  "wall_s": 17.8,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.5-flash",
+    "seconds": 17.8,
+    "input_tokens": 55616,
+    "output_tokens": 4045
+   }
+  ],
+  "app_usd": 0.0399,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.5-flash",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "Gynu6NydVJQ",
+  "tag": "3.5-flash",
+  "ok": true,
+  "model": "gemini-3.5-flash",
+  "final_problems": [],
+  "n_ingredients": 11,
+  "n_steps": 13,
+  "is_recipe": true,
+  "usd": 0.01946,
+  "wall_s": 14.3,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.5-flash",
+    "seconds": 14.3,
+    "input_tokens": 22496,
+    "output_tokens": 2739
+   }
+  ],
+  "app_usd": 0.0195,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.5-flash",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "SjCkW-oAFQ8",
+  "tag": "3.5-flash",
+  "ok": true,
+  "model": "gemini-3.5-flash",
+  "final_problems": [],
+  "n_ingredients": 16,
+  "n_steps": 11,
+  "is_recipe": true,
+  "usd": 0.03021,
+  "wall_s": 17.6,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.5-flash",
+    "seconds": 17.6,
+    "input_tokens": 37684,
+    "output_tokens": 3790
+   }
+  ],
+  "app_usd": 0.0302,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.5-flash",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "wBFrmiDDIek",
+  "tag": "3.5-flash-lite",
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "final_problems": [],
+  "n_ingredients": 6,
+  "n_steps": 12,
+  "is_recipe": true,
+  "usd": 0.01481,
+  "wall_s": 7.2,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 7.2,
+    "input_tokens": 30496,
+    "output_tokens": 2266
+   }
+  ],
+  "app_usd": 0.0148,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.5-flash-lite",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "j1iq2hElcSc",
+  "tag": "3.5-flash-lite",
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "final_problems": [],
+  "n_ingredients": 6,
+  "n_steps": 13,
+  "is_recipe": true,
+  "usd": 0.01481,
+  "wall_s": 9.4,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 9.4,
+    "input_tokens": 34247,
+    "output_tokens": 1816
+   }
+  ],
+  "app_usd": 0.0148,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.5-flash-lite",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "EhrK8zwg-88",
+  "tag": "3.5-flash-lite",
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "final_problems": [],
+  "n_ingredients": 15,
+  "n_steps": 20,
+  "is_recipe": true,
+  "usd": 0.02433,
+  "wall_s": 10.9,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 10.9,
+    "input_tokens": 55616,
+    "output_tokens": 3059
+   }
+  ],
+  "app_usd": 0.0243,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.5-flash-lite",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "SjCkW-oAFQ8",
+  "tag": "3.5-flash-lite",
+  "ok": true,
+  "model": "gemini-3.5-flash-lite",
+  "final_problems": [],
+  "n_ingredients": 16,
+  "n_steps": 13,
+  "is_recipe": true,
+  "usd": 0.01982,
+  "wall_s": 10.0,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-3.5-flash-lite",
+    "seconds": 10.0,
+    "input_tokens": 37684,
+    "output_tokens": 3406
+   }
+  ],
+  "app_usd": 0.0198,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-3.5-flash-lite",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "Gynu6NydVJQ",
+  "tag": "4-argon",
+  "ok": true,
+  "model": "gemini-4-argon",
+  "final_problems": [],
+  "n_ingredients": 10,
+  "n_steps": 14,
+  "is_recipe": true,
+  "usd": 0.17134,
+  "wall_s": 31.0,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-4-argon",
+    "seconds": 31.0,
+    "input_tokens": 27349,
+    "output_tokens": 3097
+   }
+  ],
+  "app_usd": 0.1713,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-4-argon",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "wBFrmiDDIek",
+  "tag": "4-argon",
+  "ok": true,
+  "model": "gemini-4-argon",
+  "final_problems": [],
+  "n_ingredients": 6,
+  "n_steps": 10,
+  "is_recipe": true,
+  "usd": 0.19262,
+  "wall_s": 34.0,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-4-argon",
+    "seconds": 34.0,
+    "input_tokens": 36574,
+    "output_tokens": 2316
+   }
+  ],
+  "app_usd": 0.1926,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-4-argon",
+   "thinking": null,
+   "media": "low"
+  }
+ },
+ {
+  "vid": "j1iq2hElcSc",
+  "tag": "4-argon",
+  "ok": true,
+  "model": "gemini-4-argon",
+  "final_problems": [],
+  "n_ingredients": 6,
+  "n_steps": 11,
+  "is_recipe": true,
+  "usd": 0.21247,
+  "wall_s": 36.8,
+  "calls": [
+   {
+    "stage": "extract",
+    "model": "gemini-4-argon",
+    "seconds": 36.8,
+    "input_tokens": 40907,
+    "output_tokens": 2442
+   }
+  ],
+  "app_usd": 0.2125,
+  "first_pass": true,
+  "first_problems": [],
+  "config": {
+   "model": "gemini-4-argon",
+   "thinking": null,
+   "media": "low"
+  }
+ }
+]

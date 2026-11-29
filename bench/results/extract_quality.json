@@ -1,0 +1,535 @@
+[
+ {
+  "tag": "3.5-flash-lite",
+  "vid": "Gynu6NydVJQ",
+  "n_ref": 11,
+  "n_cand": 11,
+  "recall": 0.818,
+  "recall_required": 0.9,
+  "precision": 0.818,
+  "qty_agreement": 1.0,
+  "missing": [
+   "water (for soaking)",
+   "sumac or chili flakes"
+  ],
+  "extra": [
+   "water",
+   "toppings"
+  ],
+  "qty_disagree": [],
+  "steps_ref": 13,
+  "steps_cand": 16,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": true
+ },
+ {
+  "tag": "3.8-flash",
+  "vid": "wBFrmiDDIek",
+  "n_ref": 6,
+  "n_cand": 6,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 1.0,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [],
+  "steps_ref": 11,
+  "steps_cand": 11,
+  "temps_match": true,
+  "temps_ref": [
+   175
+  ],
+  "temps_cand": [
+   175
+  ],
+  "servings_match": true
+ },
+ {
+  "tag": "3.8-flash",
+  "vid": "j1iq2hElcSc",
+  "n_ref": 7,
+  "n_cand": 7,
+  "recall": 0.857,
+  "recall_required": 0.857,
+  "precision": 0.857,
+  "qty_agreement": 1.0,
+  "missing": [
+   "water"
+  ],
+  "extra": [
+   "starchy pasta cooking water"
+  ],
+  "qty_disagree": [],
+  "steps_ref": 13,
+  "steps_cand": 13,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": true
+ },
+ {
+  "tag": "3.8-flash",
+  "vid": "EhrK8zwg-88",
+  "n_ref": 11,
+  "n_cand": 16,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 0.688,
+  "qty_agreement": 0.727,
+  "missing": [],
+  "extra": [
+   "fresh rosemary",
+   "salt",
+   "black pepper",
+   "salt",
+   "black pepper"
+  ],
+  "qty_disagree": [
+   "black pepper: ref 1 tsp total (divided: 1/4 tsp, 1/4 tsp, 1/2 tsp) / cand 1/2 tsp",
+   "salt: ref 3 tsp total (divided: 1/2 tsp, 1/2 tsp, 2 tsp) / cand 2 tsp",
+   "fresh rosemary: ref 4 sprigs / cand 2 sprigs"
+  ],
+  "steps_ref": 13,
+  "steps_cand": 12,
+  "temps_match": true,
+  "temps_ref": [
+   220
+  ],
+  "temps_cand": [
+   220
+  ],
+  "servings_match": true
+ },
+ {
+  "tag": "3.8-flash",
+  "vid": "Gynu6NydVJQ",
+  "n_ref": 11,
+  "n_cand": 11,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 1.0,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [],
+  "steps_ref": 13,
+  "steps_cand": 13,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": false
+ },
+ {
+  "tag": "3.8-flash",
+  "vid": "SjCkW-oAFQ8",
+  "n_ref": 16,
+  "n_cand": 16,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 0.923,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [
+   "yellow onion: ref a quarter of our diced onion / cand a quarter of a diced onion"
+  ],
+  "steps_ref": 12,
+  "steps_cand": 11,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": false
+ },
+ {
+  "tag": "3.8-flash-low",
+  "vid": "wBFrmiDDIek",
+  "n_ref": 6,
+  "n_cand": 6,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 1.0,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [],
+  "steps_ref": 11,
+  "steps_cand": 11,
+  "temps_match": true,
+  "temps_ref": [
+   175
+  ],
+  "temps_cand": [
+   175
+  ],
+  "servings_match": true
+ },
+ {
+  "tag": "3.8-flash-low",
+  "vid": "j1iq2hElcSc",
+  "n_ref": 7,
+  "n_cand": 7,
+  "recall": 0.857,
+  "recall_required": 0.857,
+  "precision": 0.857,
+  "qty_agreement": 1.0,
+  "missing": [
+   "water"
+  ],
+  "extra": [
+   "starchy pasta cooking water"
+  ],
+  "qty_disagree": [],
+  "steps_ref": 13,
+  "steps_cand": 12,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": true
+ },
+ {
+  "tag": "3.8-flash-low",
+  "vid": "EhrK8zwg-88",
+  "n_ref": 11,
+  "n_cand": 15,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 0.733,
+  "qty_agreement": 0.818,
+  "missing": [],
+  "extra": [
+   "salt",
+   "black pepper",
+   "salt",
+   "black pepper"
+  ],
+  "qty_disagree": [
+   "black pepper: ref 1 tsp total (divided: 1/4 tsp, 1/4 tsp, 1/2 tsp) / cand 1/2 tsp",
+   "salt: ref 3 tsp total (divided: 1/2 tsp, 1/2 tsp, 2 tsp) / cand 2 tsp"
+  ],
+  "steps_ref": 13,
+  "steps_cand": 10,
+  "temps_match": true,
+  "temps_ref": [
+   220
+  ],
+  "temps_cand": [
+   220
+  ],
+  "servings_match": true
+ },
+ {
+  "tag": "3.8-flash-low",
+  "vid": "Gynu6NydVJQ",
+  "n_ref": 11,
+  "n_cand": 11,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 1.0,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [],
+  "steps_ref": 13,
+  "steps_cand": 16,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": true
+ },
+ {
+  "tag": "3.8-flash-low",
+  "vid": "SjCkW-oAFQ8",
+  "n_ref": 16,
+  "n_cand": 16,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 0.923,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [
+   "yellow onion: ref a quarter of our diced onion / cand maybe a quarter"
+  ],
+  "steps_ref": 12,
+  "steps_cand": 12,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": true
+ },
+ {
+  "tag": "3.5-flash",
+  "vid": "wBFrmiDDIek",
+  "n_ref": 6,
+  "n_cand": 6,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 1.0,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [],
+  "steps_ref": 11,
+  "steps_cand": 9,
+  "temps_match": true,
+  "temps_ref": [
+   175
+  ],
+  "temps_cand": [
+   175
+  ],
+  "servings_match": false
+ },
+ {
+  "tag": "3.5-flash",
+  "vid": "j1iq2hElcSc",
+  "n_ref": 7,
+  "n_cand": 7,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 0.75,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [
+   "salt: ref generous amount / cand generous amount for pasta water"
+  ],
+  "steps_ref": 13,
+  "steps_cand": 12,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": true
+ },
+ {
+  "tag": "3.5-flash",
+  "vid": "EhrK8zwg-88",
+  "n_ref": 11,
+  "n_cand": 11,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 1.0,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [],
+  "steps_ref": 13,
+  "steps_cand": 9,
+  "temps_match": true,
+  "temps_ref": [
+   220
+  ],
+  "temps_cand": [
+   220
+  ],
+  "servings_match": true
+ },
+ {
+  "tag": "3.5-flash",
+  "vid": "Gynu6NydVJQ",
+  "n_ref": 11,
+  "n_cand": 11,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 1.0,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [],
+  "steps_ref": 13,
+  "steps_cand": 13,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": false
+ },
+ {
+  "tag": "3.5-flash",
+  "vid": "SjCkW-oAFQ8",
+  "n_ref": 16,
+  "n_cand": 16,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 0.923,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [
+   "yellow onion: ref a quarter of our diced onion / cand 1 onion"
+  ],
+  "steps_ref": 12,
+  "steps_cand": 11,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": false
+ },
+ {
+  "tag": "3.5-flash-lite",
+  "vid": "wBFrmiDDIek",
+  "n_ref": 6,
+  "n_cand": 6,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 1.0,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [],
+  "steps_ref": 11,
+  "steps_cand": 12,
+  "temps_match": true,
+  "temps_ref": [
+   175
+  ],
+  "temps_cand": [
+   175
+  ],
+  "servings_match": false
+ },
+ {
+  "tag": "3.5-flash-lite",
+  "vid": "j1iq2hElcSc",
+  "n_ref": 7,
+  "n_cand": 6,
+  "recall": 0.857,
+  "recall_required": 0.857,
+  "precision": 1.0,
+  "qty_agreement": 0.75,
+  "missing": [
+   "water"
+  ],
+  "extra": [],
+  "qty_disagree": [
+   "salt: ref generous amount / cand to taste"
+  ],
+  "steps_ref": 13,
+  "steps_cand": 13,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": true
+ },
+ {
+  "tag": "3.5-flash-lite",
+  "vid": "EhrK8zwg-88",
+  "n_ref": 11,
+  "n_cand": 15,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 0.733,
+  "qty_agreement": 0.818,
+  "missing": [],
+  "extra": [
+   "salt",
+   "black pepper",
+   "salt",
+   "black pepper"
+  ],
+  "qty_disagree": [
+   "black pepper: ref 1 tsp total (divided: 1/4 tsp, 1/4 tsp, 1/2 tsp) / cand 1/2",
+   "salt: ref 3 tsp total (divided: 1/2 tsp, 1/2 tsp, 2 tsp) / cand 2"
+  ],
+  "steps_ref": 13,
+  "steps_cand": 20,
+  "temps_match": true,
+  "temps_ref": [
+   220
+  ],
+  "temps_cand": [
+   220
+  ],
+  "servings_match": false
+ },
+ {
+  "tag": "3.5-flash-lite",
+  "vid": "SjCkW-oAFQ8",
+  "n_ref": 16,
+  "n_cand": 16,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 0.923,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [
+   "yellow onion: ref a quarter of our diced onion / cand 1"
+  ],
+  "steps_ref": 12,
+  "steps_cand": 13,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": false
+ },
+ {
+  "tag": "4-argon",
+  "vid": "Gynu6NydVJQ",
+  "n_ref": 11,
+  "n_cand": 10,
+  "recall": 0.909,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 1.0,
+  "missing": [
+   "sumac or chili flakes"
+  ],
+  "extra": [],
+  "qty_disagree": [],
+  "steps_ref": 13,
+  "steps_cand": 14,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": false
+ },
+ {
+  "tag": "4-argon",
+  "vid": "wBFrmiDDIek",
+  "n_ref": 6,
+  "n_cand": 6,
+  "recall": 1.0,
+  "recall_required": 1.0,
+  "precision": 1.0,
+  "qty_agreement": 1.0,
+  "missing": [],
+  "extra": [],
+  "qty_disagree": [],
+  "steps_ref": 11,
+  "steps_cand": 10,
+  "temps_match": true,
+  "temps_ref": [
+   175
+  ],
+  "temps_cand": [
+   175
+  ],
+  "servings_match": true
+ },
+ {
+  "tag": "4-argon",
+  "vid": "j1iq2hElcSc",
+  "n_ref": 7,
+  "n_cand": 6,
+  "recall": 0.857,
+  "recall_required": 0.857,
+  "precision": 1.0,
+  "qty_agreement": 0.75,
+  "missing": [
+   "water"
+  ],
+  "extra": [],
+  "qty_disagree": [
+   "salt: ref generous amount / cand not stated"
+  ],
+  "steps_ref": 13,
+  "steps_cand": 11,
+  "temps_match": true,
+  "temps_ref": [],
+  "temps_cand": [],
+  "servings_match": true
+ }
+]

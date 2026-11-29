@@ -1,0 +1,230 @@
+[
+ {
+  "id": "hummus-substitute",
+  "labels": {
+   "A": "3.8-flash",
+   "B": "3.8-flash-low"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "correct": 5,
+    "helpful": 5,
+    "sinhala": 5,
+    "overall": 10,
+    "issues": [],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "B",
+    "correct": 4,
+    "helpful": 4,
+    "sinhala": 5,
+    "overall": 7,
+    "issues": [
+     "Suggests peanut butter, which is not mentioned in the recipe and would noticeably change the flavor profile of the dish."
+    ],
+    "tag": "3.8-flash-low"
+   }
+  ],
+  "calls": [
+   {
+    "stage": "judge-qa",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 13.5,
+    "input_tokens": 3130,
+    "output_tokens": 1670
+   }
+  ]
+ },
+ {
+  "id": "hummus-10-people",
+  "labels": {
+   "A": "3.8-flash",
+   "B": "3.8-flash-low"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "correct": 5,
+    "helpful": 4,
+    "sinhala": 2,
+    "overall": 6,
+    "issues": [
+     "Uses English letters ('g' and 'ml'), violating the 'Sinhala script only' instruction.",
+     "Provides extra blended ingredients instead of the immediately needed soaking and boiling ingredients."
+    ],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "B",
+    "correct": 5,
+    "helpful": 5,
+    "sinhala": 5,
+    "overall": 9,
+    "issues": [],
+    "tag": "3.8-flash-low"
+   }
+  ],
+  "calls": [
+   {
+    "stage": "judge-qa",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 12.3,
+    "input_tokens": 3044,
+    "output_tokens": 1488
+   }
+  ]
+ },
+ {
+  "id": "hummus-pressure-cooker",
+  "labels": {
+   "A": "3.8-flash",
+   "B": "3.8-flash-low"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "correct": 5,
+    "helpful": 5,
+    "sinhala": 5,
+    "overall": 10,
+    "issues": [],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "B",
+    "correct": 5,
+    "helpful": 4,
+    "sinhala": 5,
+    "overall": 9,
+    "issues": [
+     "Did not explicitly mention the baking soda, which speeds up the cooking process and is included in the recipe."
+    ],
+    "tag": "3.8-flash-low"
+   }
+  ],
+  "calls": [
+   {
+    "stage": "judge-qa",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 13.8,
+    "input_tokens": 3194,
+    "output_tokens": 1476
+   }
+  ]
+ },
+ {
+  "id": "garlic-bread-no-oven",
+  "labels": {
+   "A": "3.8-flash",
+   "B": "3.8-flash-low"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "correct": 5,
+    "helpful": 5,
+    "sinhala": 5,
+    "overall": 10,
+    "issues": [],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "B",
+    "correct": 5,
+    "helpful": 5,
+    "sinhala": 5,
+    "overall": 10,
+    "issues": [],
+    "tag": "3.8-flash-low"
+   }
+  ],
+  "calls": [
+   {
+    "stage": "judge-qa",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 7.7,
+    "input_tokens": 2214,
+    "output_tokens": 840
+   }
+  ]
+ },
+ {
+  "id": "garlic-bread-2-people",
+  "labels": {
+   "A": "3.8-flash",
+   "B": "3.8-flash-low"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "correct": 5,
+    "helpful": 4,
+    "sinhala": 5,
+    "overall": 9,
+    "issues": [
+     "While completely correct, it does not anticipate that the cook might also need to scale down the other ingredients like garlic and parsley."
+    ],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "B",
+    "correct": 5,
+    "helpful": 5,
+    "sinhala": 5,
+    "overall": 10,
+    "issues": [],
+    "tag": "3.8-flash-low"
+   }
+  ],
+  "calls": [
+   {
+    "stage": "judge-qa",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 7.6,
+    "input_tokens": 2119,
+    "output_tokens": 781
+   }
+  ]
+ },
+ {
+  "id": "chicken-doneness",
+  "labels": {
+   "A": "3.8-flash",
+   "B": "3.8-flash-low"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "correct": 5,
+    "helpful": 5,
+    "sinhala": 5,
+    "overall": 10,
+    "issues": [],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "B",
+    "correct": 5,
+    "helpful": 5,
+    "sinhala": 4,
+    "overall": 9,
+    "issues": [
+     "Uses the transliterated word 'මීට්' (meat) instead of the natural Sinhala word 'මස්' used in the recipe.",
+     "Uses 'තැම්බිලා' (boiled) to describe the roasted meat being cooked through, which is slightly imprecise although commonly used colloquially."
+    ],
+    "tag": "3.8-flash-low"
+   }
+  ],
+  "calls": [
+   {
+    "stage": "judge-qa",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 11.2,
+    "input_tokens": 3231,
+    "output_tokens": 1343
+   }
+  ]
+ }
+]

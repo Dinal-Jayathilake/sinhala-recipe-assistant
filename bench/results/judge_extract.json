@@ -1,0 +1,1274 @@
+[
+ {
+  "vid": "wBFrmiDDIek",
+  "ok": true,
+  "labels": {
+   "A": "3.8-flash",
+   "B": "3.5-flash",
+   "C": "production-3.8-flash",
+   "D": "3.8-flash-low",
+   "E": "4-argon",
+   "F": "3.5-flash-lite"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 9,
+    "issues": [],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "B",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 9,
+    "issues": [],
+    "tag": "3.5-flash"
+   },
+   {
+    "label": "C",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 9,
+    "issues": [],
+    "tag": "production-3.8-flash"
+   },
+   {
+    "label": "D",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 4,
+    "clarity": 5,
+    "overall": 8,
+    "issues": [
+     "Inaccurately states that the garlic will 'caramelize' in 2 minutes over medium-low heat, which is culinarily implausible and contradicts the visual cue of not turning it brown."
+    ],
+    "tag": "3.8-flash-low"
+   },
+   {
+    "label": "E",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 9,
+    "issues": [],
+    "tag": "4-argon"
+   },
+   {
+    "label": "F",
+    "completeness": 3,
+    "consistency": 3,
+    "plausibility": 3,
+    "clarity": 4,
+    "overall": 4,
+    "issues": [
+     "Missing units of measurement for garlic, salt, parsley, and Parmesan in the ingredients list.",
+     "Instructs the cook to add 1/4 tsp salt to 10 Tbsp of already salted butter in step 7, which contradicts the other versions and would make the bread overly salty.",
+     "Contains a typo in the Parmesan preparation ('graded' instead of 'grated')."
+    ],
+    "tag": "3.5-flash-lite"
+   }
+  ],
+  "disputes": [
+   {
+    "item": "Condition for adding salt",
+    "values": [
+     {
+      "label": "A",
+      "value": "Optional; only if using unsalted butter"
+     },
+     {
+      "label": "B",
+      "value": "Optional; only if using unsalted butter"
+     },
+     {
+      "label": "C",
+      "value": "Optional; only if using unsalted butter"
+     },
+     {
+      "label": "D",
+      "value": "Only if using unsalted butter"
+     },
+     {
+      "label": "E",
+      "value": "Optional; only if using unsalted butter"
+     },
+     {
+      "label": "F",
+      "value": "Add unconditionally to already salted butter"
+     }
+    ]
+   },
+   {
+    "item": "Servings",
+    "values": [
+     {
+      "label": "A",
+      "value": "8"
+     },
+     {
+      "label": "B",
+      "value": "6"
+     },
+     {
+      "label": "C",
+      "value": "8"
+     },
+     {
+      "label": "D",
+      "value": "8"
+     },
+     {
+      "label": "E",
+      "value": "8"
+     },
+     {
+      "label": "F",
+      "value": "6"
+     }
+    ]
+   },
+   {
+    "item": "Garlic cooking goal (in steps)",
+    "values": [
+     {
+      "label": "A",
+      "value": "Soften the bite without browning or burning"
+     },
+     {
+      "label": "B",
+      "value": "Soften the garlic without burning it"
+     },
+     {
+      "label": "C",
+      "value": "Softens without burning"
+     },
+     {
+      "label": "D",
+      "value": "Caramelizes without burning"
+     },
+     {
+      "label": "E",
+      "value": "Cook without browning or burning (implied by cue)"
+     },
+     {
+      "label": "F",
+      "value": "Cook for 2 minutes (no specific goal stated in step)"
+     }
+    ]
+   },
+   {
+    "item": "Unit for Parmesan in ingredients list",
+    "values": [
+     {
+      "label": "A",
+      "value": "Cup"
+     },
+     {
+      "label": "B",
+      "value": "Cup"
+     },
+     {
+      "label": "C",
+      "value": "Cup"
+     },
+     {
+      "label": "D",
+      "value": "Cup"
+     },
+     {
+      "label": "E",
+      "value": "Cup"
+     },
+     {
+      "label": "F",
+      "value": "Missing (says '1/4')"
+     }
+    ]
+   },
+   {
+    "item": "Unit for Parsley in ingredients list",
+    "values": [
+     {
+      "label": "A",
+      "value": "Tbsp."
+     },
+     {
+      "label": "B",
+      "value": "Tbsp."
+     },
+     {
+      "label": "C",
+      "value": "Tbsp."
+     },
+     {
+      "label": "D",
+      "value": "Tbsp."
+     },
+     {
+      "label": "E",
+      "value": "Tbsp."
+     },
+     {
+      "label": "F",
+      "value": "Missing (says '4')"
+     }
+    ]
+   },
+   {
+    "item": "Unit for Salt in ingredients list",
+    "values": [
+     {
+      "label": "A",
+      "value": "tsp"
+     },
+     {
+      "label": "B",
+      "value": "tsp"
+     },
+     {
+      "label": "C",
+      "value": "teaspoon"
+     },
+     {
+      "label": "D",
+      "value": "teaspoon"
+     },
+     {
+      "label": "E",
+      "value": "tsp"
+     },
+     {
+      "label": "F",
+      "value": "Missing (says '1/4')"
+     }
+    ]
+   },
+   {
+    "item": "Garlic preparation details in steps",
+    "values": [
+     {
+      "label": "A",
+      "value": "Minced"
+     },
+     {
+      "label": "B",
+      "value": "Minced"
+     },
+     {
+      "label": "C",
+      "value": "Peel and finely mince"
+     },
+     {
+      "label": "D",
+      "value": "Minced"
+     },
+     {
+      "label": "E",
+      "value": "Smash, peel, and finely mince"
+     },
+     {
+      "label": "F",
+      "value": "Minced"
+     }
+    ]
+   }
+  ],
+  "usd": 0.0978,
+  "calls": [
+   {
+    "stage": "judge-extract",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 40.8,
+    "input_tokens": 4627,
+    "output_tokens": 7376
+   }
+  ]
+ },
+ {
+  "vid": "j1iq2hElcSc",
+  "ok": true,
+  "labels": {
+   "A": "4-argon",
+   "B": "production-3.8-flash",
+   "C": "3.5-flash-lite",
+   "D": "3.8-flash",
+   "E": "3.8-flash-low",
+   "F": "3.5-flash"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "completeness": 3,
+    "consistency": 3,
+    "plausibility": 5,
+    "clarity": 4,
+    "overall": 5,
+    "issues": [
+     "Missing times for several key steps, including boiling the water, slicing the garlic, and reserving the pasta water.",
+     "Ingredient list lacks amounts for salt, spaghetti, and Parmesan, but these amounts are abruptly introduced as estimates in the steps.",
+     "Fails to establish a clear total time due to the missing step durations."
+    ],
+    "tag": "4-argon"
+   },
+   {
+    "label": "B",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 9,
+    "issues": [
+     "Lists 'water' as a formal ingredient, which is unnecessary and usually omitted.",
+     "The ingredient list specifies a 'generous amount' for salt, but the step introduces '1.5 tbsp', slightly breaking strict consistency."
+    ],
+    "tag": "production-3.8-flash"
+   },
+   {
+    "label": "C",
+    "completeness": 2,
+    "consistency": 3,
+    "plausibility": 3,
+    "clarity": 3,
+    "overall": 4,
+    "issues": [
+     "Missing almost all step durations and several heat levels.",
+     "Instructs the cook to grate an entire 'block' of Parmesan cheese for 1 lb of pasta, which is disproportionate and likely a misinterpretation.",
+     "Fails to restate amounts for most ingredients in the steps, making it harder to follow without constantly looking back."
+    ],
+    "tag": "3.5-flash-lite"
+   },
+   {
+    "label": "D",
+    "completeness": 5,
+    "consistency": 4,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 8,
+    "issues": [
+     "Lists 'starchy pasta cooking water' as a base ingredient upfront rather than generating it as a byproduct within the recipe steps.",
+     "The step for draining the pasta is broken out into a very short 0.5-minute step independently, which slightly disrupts the flow."
+    ],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "E",
+    "completeness": 3,
+    "consistency": 4,
+    "plausibility": 5,
+    "clarity": 4,
+    "overall": 5,
+    "issues": [
+     "Missing times for prep, boiling the water, heating the oil, and cooking the garlic.",
+     "Fails to restate the amounts in the steps for the pasta water and Parmesan cheese.",
+     "Lists pasta water as an ingredient in the main list rather than treating it as a byproduct."
+    ],
+    "tag": "3.8-flash-low"
+   },
+   {
+    "label": "F",
+    "completeness": 4,
+    "consistency": 4,
+    "plausibility": 3,
+    "clarity": 3,
+    "overall": 5,
+    "issues": [
+     "Steps are listed strictly sequentially without overlapping (e.g., lacks 'while the pasta cooks'), meaning the pasta would sit and overcook or get cold while the cook starts making the sauce.",
+     "Instructs adding a 'generous pinch' of salt for a whole pot of boiling pasta water, which is not enough to properly season 1 lb of pasta.",
+     "Ladles pasta water directly into the skillet in step 7 without a distinct step to reserve it before draining, causing timing issues."
+    ],
+    "tag": "3.5-flash"
+   }
+  ],
+  "disputes": [
+   {
+    "item": "Amount of dry spaghetti",
+    "values": [
+     {
+      "label": "A",
+      "value": "not stated (estimated 1 lb)"
+     },
+     {
+      "label": "B",
+      "value": "1 bundle (about 1 lb)"
+     },
+     {
+      "label": "C",
+      "value": "1 pound"
+     },
+     {
+      "label": "D",
+      "value": "1 package"
+     },
+     {
+      "label": "E",
+      "value": "1 package"
+     },
+     {
+      "label": "F",
+      "value": "1 lb (spoken)"
+     }
+    ]
+   },
+   {
+    "item": "Amount of salt for the pasta water",
+    "values": [
+     {
+      "label": "A",
+      "value": "about 2 tbsp"
+     },
+     {
+      "label": "B",
+      "value": "about 1.5 tbsp"
+     },
+     {
+      "label": "C",
+      "value": "to taste"
+     },
+     {
+      "label": "D",
+      "value": "generous amount"
+     },
+     {
+      "label": "E",
+      "value": "generous amount"
+     },
+     {
+      "label": "F",
+      "value": "generous pinch"
+     }
+    ]
+   },
+   {
+    "item": "Amount of starchy pasta water scooped out / reserved",
+    "values": [
+     {
+      "label": "A",
+      "value": "about 1 cup"
+     },
+     {
+      "label": "B",
+      "value": "roughly 1 cup"
+     },
+     {
+      "label": "C",
+      "value": "some"
+     },
+     {
+      "label": "D",
+      "value": "about 1 cup"
+     },
+     {
+      "label": "E",
+      "value": "at least 1/2 cup"
+     },
+     {
+      "label": "F",
+      "value": "about 1/2 cup"
+     }
+    ]
+   },
+   {
+    "item": "Amount of reserved pasta water added to the skillet",
+    "values": [
+     {
+      "label": "A",
+      "value": "about 1/2 cup"
+     },
+     {
+      "label": "B",
+      "value": "about 1/4 to 1/2 cup"
+     },
+     {
+      "label": "C",
+      "value": "a splash"
+     },
+     {
+      "label": "D",
+      "value": "about 1/4 to 1/2 cup"
+     },
+     {
+      "label": "E",
+      "value": "a splash"
+     },
+     {
+      "label": "F",
+      "value": "about 1/2 cup"
+     }
+    ]
+   },
+   {
+    "item": "Amount of Parmesan cheese",
+    "values": [
+     {
+      "label": "A",
+      "value": "about 1/2 cup (estimated)"
+     },
+     {
+      "label": "B",
+      "value": "to taste"
+     },
+     {
+      "label": "C",
+      "value": "one block"
+     },
+     {
+      "label": "D",
+      "value": "to taste"
+     },
+     {
+      "label": "E",
+      "value": "to taste"
+     },
+     {
+      "label": "F",
+      "value": "to taste"
+     }
+    ]
+   }
+  ],
+  "usd": 0.0817,
+  "calls": [
+   {
+    "stage": "judge-extract",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 36.8,
+    "input_tokens": 5382,
+    "output_tokens": 5913
+   }
+  ]
+ },
+ {
+  "vid": "EhrK8zwg-88",
+  "ok": true,
+  "labels": {
+   "A": "3.8-flash",
+   "B": "production-3.8-flash",
+   "C": "3.8-flash-low",
+   "D": "3.5-flash-lite",
+   "E": "3.5-flash"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 9,
+    "issues": [
+     "Preheating instructions should ideally be at the very start of the process to ensure the oven is ready by the time the chicken is prepped."
+    ],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "B",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 9,
+    "issues": [
+     "Preheating instructions are clear, but the gap notes the video didn't specify when to preheat, which is a minor interpolation."
+    ],
+    "tag": "production-3.8-flash"
+   },
+   {
+    "label": "C",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 9,
+    "issues": [
+     "Preheating is only mentioned in step 9, which would leave the cook waiting with a prepped chicken if they didn't read ahead."
+    ],
+    "tag": "3.8-flash-low"
+   },
+   {
+    "label": "D",
+    "completeness": 3,
+    "consistency": 2,
+    "plausibility": 5,
+    "clarity": 4,
+    "overall": 5,
+    "issues": [
+     "The ingredients list is missing units for multiple items (salt, pepper, butter, garlic), which conflicts with the amounts in the steps.",
+     "Fails to mention peeling the potatoes.",
+     "Instructs the cook to tent the chicken with foil while resting as a mandatory step, which ruins the crispy skin."
+    ],
+    "tag": "3.5-flash-lite"
+   },
+   {
+    "label": "E",
+    "completeness": 4,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 8,
+    "issues": [
+     "Does not explicitly include an oven preheating step before the roasting step.",
+     "Fails to instruct the cook to peel the potatoes before quartering them."
+    ],
+    "tag": "3.5-flash"
+   }
+  ],
+  "disputes": [
+   {
+    "item": "Potato preparation (peeling)",
+    "values": [
+     {
+      "label": "A",
+      "value": "Peeled and cut into quarters or sixths"
+     },
+     {
+      "label": "B",
+      "value": "Peeled and quartered (or cut into 6 pieces)"
+     },
+     {
+      "label": "C",
+      "value": "Peeled and quartered or cut into 6 pieces"
+     },
+     {
+      "label": "D",
+      "value": "Quartered (peeling not mentioned)"
+     },
+     {
+      "label": "E",
+      "value": "Quartered or cut into 6 pieces (peeling not mentioned)"
+     }
+    ]
+   },
+   {
+    "item": "Covering the chicken during the 15-minute rest",
+    "values": [
+     {
+      "label": "A",
+      "value": "Optionally tent loosely with foil, but leave uncovered for crispy skin"
+     },
+     {
+      "label": "B",
+      "value": "Optionally tent loosely with foil; avoid for ultra-crispy skin"
+     },
+     {
+      "label": "C",
+      "value": "Tent loosely with foil only if you don't mind softer skin; omit to keep skin ultra-crisp"
+     },
+     {
+      "label": "D",
+      "value": "Tent with foil and let it rest"
+     },
+     {
+      "label": "E",
+      "value": "Tent loosely with foil if desired, though keeping uncovered preserves crispy skin"
+     }
+    ]
+   },
+   {
+    "item": "Dish yield (servings)",
+    "values": [
+     {
+      "label": "A",
+      "value": "6"
+     },
+     {
+      "label": "B",
+      "value": "6"
+     },
+     {
+      "label": "C",
+      "value": "6"
+     },
+     {
+      "label": "D",
+      "value": "4"
+     },
+     {
+      "label": "E",
+      "value": "6"
+     }
+    ]
+   },
+   {
+    "item": "Amount of unsalted butter in the ingredients list",
+    "values": [
+     {
+      "label": "A",
+      "value": "2 tbsp"
+     },
+     {
+      "label": "B",
+      "value": "2 tablespoons"
+     },
+     {
+      "label": "C",
+      "value": "2 tbsp"
+     },
+     {
+      "label": "D",
+      "value": "2 (missing unit)"
+     },
+     {
+      "label": "E",
+      "value": "2 tbsp"
+     }
+    ]
+   },
+   {
+    "item": "Amount of salt for the exterior of the chicken in the ingredients list",
+    "values": [
+     {
+      "label": "A",
+      "value": "2 tsp"
+     },
+     {
+      "label": "B",
+      "value": "2 tsp (as part of 3 tsp total)"
+     },
+     {
+      "label": "C",
+      "value": "2 tsp"
+     },
+     {
+      "label": "D",
+      "value": "2 (missing unit)"
+     },
+     {
+      "label": "E",
+      "value": "2 tsp (as part of 3 tsp total)"
+     }
+    ]
+   },
+   {
+    "item": "Celsius conversion for the 425°F roasting temperature",
+    "values": [
+     {
+      "label": "A",
+      "value": "218°C"
+     },
+     {
+      "label": "B",
+      "value": "220°C"
+     },
+     {
+      "label": "C",
+      "value": "Not provided"
+     },
+     {
+      "label": "D",
+      "value": "Not provided"
+     },
+     {
+      "label": "E",
+      "value": "218°C"
+     }
+    ]
+   }
+  ],
+  "usd": 0.0798,
+  "calls": [
+   {
+    "stage": "judge-extract",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 33.4,
+    "input_tokens": 6157,
+    "output_tokens": 5621
+   }
+  ]
+ },
+ {
+  "vid": "Gynu6NydVJQ",
+  "ok": true,
+  "labels": {
+   "A": "4-argon",
+   "B": "production-3.8-flash",
+   "C": "3.8-flash-low",
+   "D": "3.5-flash",
+   "E": "3.5-flash-lite",
+   "F": "3.8-flash"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "completeness": 4,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 8,
+    "issues": [
+     "Omits the spice garnish (such as sumac or paprika) for serving, which is included in the other extractions."
+    ],
+    "tag": "4-argon"
+   },
+   {
+    "label": "B",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 9,
+    "issues": [
+     "Assumes a 30-minute chilling time but does not note it as an estimate within the step text itself."
+    ],
+    "tag": "production-3.8-flash"
+   },
+   {
+    "label": "C",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 9,
+    "issues": [
+     "Instructs to 'partially' cover the pot during the first simmer, whereas other versions indicate covering it completely."
+    ],
+    "tag": "3.8-flash-low"
+   },
+   {
+    "label": "D",
+    "completeness": 4,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 8,
+    "issues": [
+     "Combines the final 30 minutes of cooking and the complete cooling process into a single 30-minute bracket in step 6.",
+     "Does not explicitly state to uncover the pot for the final 30 minutes of simmering."
+    ],
+    "tag": "3.5-flash"
+   },
+   {
+    "label": "E",
+    "completeness": 3,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 4,
+    "overall": 7,
+    "issues": [
+     "Missing durations and visual cues for several blending steps (steps 10 and 11).",
+     "Uses vague language like 'favorite toppings' in the ingredients rather than specifying the spices.",
+     "Does not state to uncover the pot for the final 30 minutes of cooking."
+    ],
+    "tag": "3.5-flash-lite"
+   },
+   {
+    "label": "F",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 4,
+    "overall": 9,
+    "issues": [
+     "Combines bringing to a boil, skimming, and simmering into a single, dense step (step 4)."
+    ],
+    "tag": "3.8-flash"
+   }
+  ],
+  "disputes": [
+   {
+    "item": "Servings",
+    "values": [
+     {
+      "label": "A",
+      "value": "6"
+     },
+     {
+      "label": "B",
+      "value": "4"
+     },
+     {
+      "label": "C",
+      "value": "4"
+     },
+     {
+      "label": "D",
+      "value": "6"
+     },
+     {
+      "label": "E",
+      "value": "4"
+     },
+     {
+      "label": "F",
+      "value": "6"
+     }
+    ]
+   },
+   {
+    "item": "Garnish spice",
+    "values": [
+     {
+      "label": "A",
+      "value": "None listed"
+     },
+     {
+      "label": "B",
+      "value": "Sumac or chili flakes"
+     },
+     {
+      "label": "C",
+      "value": "Sumac or red spice flakes"
+     },
+     {
+      "label": "D",
+      "value": "Sumac or dried herbs"
+     },
+     {
+      "label": "E",
+      "value": "Favorite toppings"
+     },
+     {
+      "label": "F",
+      "value": "Sumac or paprika"
+     }
+    ]
+   },
+   {
+    "item": "Olive oil for drizzling",
+    "values": [
+     {
+      "label": "A",
+      "value": "About 1 tbsp"
+     },
+     {
+      "label": "B",
+      "value": "To taste"
+     },
+     {
+      "label": "C",
+      "value": "To taste"
+     },
+     {
+      "label": "D",
+      "value": "To taste"
+     },
+     {
+      "label": "E",
+      "value": "Not specified"
+     },
+     {
+      "label": "F",
+      "value": "2 tbsp"
+     }
+    ]
+   },
+   {
+    "item": "Chilling time before serving",
+    "values": [
+     {
+      "label": "A",
+      "value": "30 minutes"
+     },
+     {
+      "label": "B",
+      "value": "30 minutes"
+     },
+     {
+      "label": "C",
+      "value": "30 minutes"
+     },
+     {
+      "label": "D",
+      "value": "30 minutes"
+     },
+     {
+      "label": "E",
+      "value": "60 minutes"
+     },
+     {
+      "label": "F",
+      "value": "30 minutes"
+     }
+    ]
+   },
+   {
+    "item": "Pot coverage during the first hour of simmering",
+    "values": [
+     {
+      "label": "A",
+      "value": "Covered"
+     },
+     {
+      "label": "B",
+      "value": "Covered"
+     },
+     {
+      "label": "C",
+      "value": "Partially covered"
+     },
+     {
+      "label": "D",
+      "value": "Covered"
+     },
+     {
+      "label": "E",
+      "value": "Covered"
+     },
+     {
+      "label": "F",
+      "value": "Covered"
+     }
+    ]
+   },
+   {
+    "item": "Pot coverage during the final 30 minutes of cooking",
+    "values": [
+     {
+      "label": "A",
+      "value": "Uncovered"
+     },
+     {
+      "label": "B",
+      "value": "Uncovered"
+     },
+     {
+      "label": "C",
+      "value": "Uncovered"
+     },
+     {
+      "label": "D",
+      "value": "Not specified"
+     },
+     {
+      "label": "E",
+      "value": "Not specified"
+     },
+     {
+      "label": "F",
+      "value": "Uncovered"
+     }
+    ]
+   },
+   {
+    "item": "Chickpea mash cooling time",
+    "values": [
+     {
+      "label": "A",
+      "value": "30 minutes"
+     },
+     {
+      "label": "B",
+      "value": "30 minutes"
+     },
+     {
+      "label": "C",
+      "value": "20 minutes"
+     },
+     {
+      "label": "D",
+      "value": "Not specified separately"
+     },
+     {
+      "label": "E",
+      "value": "Not specified"
+     },
+     {
+      "label": "F",
+      "value": "30 minutes"
+     }
+    ]
+   }
+  ],
+  "usd": 0.0896,
+  "calls": [
+   {
+    "stage": "judge-extract",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 37.2,
+    "input_tokens": 6384,
+    "output_tokens": 6403
+   }
+  ]
+ },
+ {
+  "vid": "SjCkW-oAFQ8",
+  "ok": true,
+  "labels": {
+   "A": "3.8-flash-low",
+   "B": "3.5-flash-lite",
+   "C": "production-3.8-flash",
+   "D": "3.5-flash",
+   "E": "3.8-flash"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 9,
+    "issues": [],
+    "tag": "3.8-flash-low"
+   },
+   {
+    "label": "B",
+    "completeness": 3,
+    "consistency": 2,
+    "plausibility": 3,
+    "clarity": 4,
+    "overall": 3,
+    "issues": [
+     "Multiple ingredients in the list are missing units (e.g., tomatoes, spices, roasted red peppers).",
+     "Inconsistency in the amount of onion used: the ingredient list states 1 onion, but step 3 uses a quarter."
+    ],
+    "tag": "3.5-flash-lite"
+   },
+   {
+    "label": "C",
+    "completeness": 5,
+    "consistency": 3,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 7,
+    "issues": [
+     "Inconsistency in the amount of onion: the ingredient list specifies 'a quarter', but step 1 instructs to dice '0.5 yellow onion'."
+    ],
+    "tag": "production-3.8-flash"
+   },
+   {
+    "label": "D",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 4,
+    "clarity": 5,
+    "overall": 7,
+    "issues": [
+     "Specifies using 1 whole onion, which likely contradicts the video (where a quarter is mentioned) and may throw off the balance of the dish."
+    ],
+    "tag": "3.5-flash"
+   },
+   {
+    "label": "E",
+    "completeness": 5,
+    "consistency": 5,
+    "plausibility": 5,
+    "clarity": 5,
+    "overall": 9,
+    "issues": [],
+    "tag": "3.8-flash"
+   }
+  ],
+  "disputes": [
+   {
+    "item": "Amount of onion",
+    "values": [
+     {
+      "label": "A",
+      "value": "maybe a quarter"
+     },
+     {
+      "label": "B",
+      "value": "1 (ingredient list); a quarter (step 3)"
+     },
+     {
+      "label": "C",
+      "value": "a quarter of our diced onion (ingredient list); 0.5 (step 1)"
+     },
+     {
+      "label": "D",
+      "value": "1 onion"
+     },
+     {
+      "label": "E",
+      "value": "a quarter of a diced onion"
+     }
+    ]
+   },
+   {
+    "item": "Covered simmering time for the eggs",
+    "values": [
+     {
+      "label": "A",
+      "value": "5 to 12 minutes"
+     },
+     {
+      "label": "B",
+      "value": "5 minutes"
+     },
+     {
+      "label": "C",
+      "value": "5 minutes, checking up to 10 minutes"
+     },
+     {
+      "label": "D",
+      "value": "5 to 8 minutes"
+     },
+     {
+      "label": "E",
+      "value": "5 minutes"
+     }
+    ]
+   },
+   {
+    "item": "Recipe servings",
+    "values": [
+     {
+      "label": "A",
+      "value": "3"
+     },
+     {
+      "label": "B",
+      "value": "5"
+     },
+     {
+      "label": "C",
+      "value": "3"
+     },
+     {
+      "label": "D",
+      "value": "4"
+     },
+     {
+      "label": "E",
+      "value": "4"
+     }
+    ]
+   },
+   {
+    "item": "Amount of fire roasted crushed tomatoes",
+    "values": [
+     {
+      "label": "A",
+      "value": "28-ounce can"
+     },
+     {
+      "label": "B",
+      "value": "28 (missing unit)"
+     },
+     {
+      "label": "C",
+      "value": "28-ounce can"
+     },
+     {
+      "label": "D",
+      "value": "28 oz can"
+     },
+     {
+      "label": "E",
+      "value": "28 oz can"
+     }
+    ]
+   }
+  ],
+  "usd": 0.057,
+  "calls": [
+   {
+    "stage": "judge-extract",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 24.8,
+    "input_tokens": 5308,
+    "output_tokens": 3868
+   }
+  ]
+ }
+]

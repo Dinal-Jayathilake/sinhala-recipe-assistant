@@ -1,0 +1,836 @@
+[
+ {
+  "vid": "wBFrmiDDIek",
+  "judge": "gemini-3.1-pro-preview",
+  "ok": true,
+  "labels": {
+   "A": "3.8-flash",
+   "B": "4-argon",
+   "C": "3.5-flash",
+   "D": "4-hydrogen",
+   "E": "3.8-flash-low",
+   "F": "production-3.8-flash"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "naturalness": 5,
+    "fidelity": 3,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 8,
+    "issues": [
+     "Missed the 3-minute duration for melting butter in Step 3.",
+     "Omitted the tip explaining why flat-leaf parsley is preferred over curly parsley.",
+     "Omitted that cooking garlic makes it easier to digest in the tips."
+    ],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "B",
+    "naturalness": 5,
+    "fidelity": 4,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 3,
+    "amounts": 5,
+    "overall": 7,
+    "issues": [
+     "Suggesting \"කරපිංචා\" (curry leaves) as a substitute for parsley is a poor local fit that alters the dish's flavor drastically.",
+     "Omitted the tip explaining why flat-leaf parsley is preferred over curly parsley.",
+     "Omitted that cooking garlic makes it easier to digest in the tips."
+    ],
+    "tag": "4-argon"
+   },
+   {
+    "label": "C",
+    "naturalness": 4,
+    "fidelity": 4,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 8,
+    "issues": [
+     "The tip about parsley omits the comparison with curly parsley and its less waxy texture.",
+     "Omitted that cooking garlic makes it easier to digest in the tips.",
+     "Phrasing like \"ලෙහෙසියෙන්\" and \"කැපුම් ලෑල්ල\" sounds slightly formal/literal for everyday spoken Sinhala."
+    ],
+    "tag": "3.5-flash"
+   },
+   {
+    "label": "D",
+    "naturalness": 5,
+    "fidelity": 4,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 9,
+    "issues": [
+     "Replaced the tip explaining why flat-leaf parsley is preferred over curly parsley with an invented substitution note (\"කොත්තමල්ලි කොළ හෝ සැලරි කොළ...\")."
+    ],
+    "tag": "4-hydrogen"
+   },
+   {
+    "label": "E",
+    "naturalness": 5,
+    "fidelity": 3,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 3,
+    "amounts": 5,
+    "overall": 6,
+    "issues": [
+     "Suggesting to grate \"හැපි කව් චීස්\" (Happy Cow cheese) is impractical as it is a soft processed cheese.",
+     "Missing the 3-minute duration for melting butter in Step 3.",
+     "Omitted the tip about flat-leaf vs curly parsley and that cooking garlic makes it easier to digest."
+    ],
+    "tag": "3.8-flash-low"
+   },
+   {
+    "label": "F",
+    "naturalness": 5,
+    "fidelity": 3,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 7,
+    "issues": [
+     "Missing the 3-minute duration for melting butter in Step 3.",
+     "Omitted the tip explaining why flat-leaf parsley is preferred over curly parsley.",
+     "Omitted that cooking garlic makes it easier to digest in the tips."
+    ],
+    "tag": "production-3.8-flash"
+   }
+  ],
+  "usd": 0.1406,
+  "calls": [
+   {
+    "stage": "judge-adapt",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 56.6,
+    "input_tokens": 12220,
+    "output_tokens": 9679
+   }
+  ]
+ },
+ {
+  "vid": "j1iq2hElcSc",
+  "judge": "gemini-3.1-pro-preview",
+  "ok": true,
+  "labels": {
+   "A": "production-3.8-flash",
+   "B": "3.5-flash",
+   "C": "3.8-flash-low",
+   "D": "3.8-flash"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "naturalness": 5,
+    "fidelity": 4,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 4,
+    "overall": 8,
+    "issues": [
+     "In Step 8, the amount of pasta water to add is given exactly as 'මිලි ලීටර් 60ක්' (60ml / 1/4 cup), missing the 'to 1/2 cup' upper bound mentioned in the source."
+    ],
+    "tag": "production-3.8-flash"
+   },
+   {
+    "label": "B",
+    "naturalness": 4,
+    "fidelity": 3,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 4,
+    "overall": 7,
+    "issues": [
+     "Step 1 instructs to cut the garlic into 'මදක් මහතට තුනී පෙති' (slightly thick thin slices), which is contradictory and fails the source's emphasis on thinly slicing.",
+     "Omits 'extra virgin' from the olive oil ingredient, just translating it as 'ඔලිව් තෙල්'.",
+     "Step 8 only mentions 1/4 cup of pasta water, missing the 'to 1/2 cup' range."
+    ],
+    "tag": "3.5-flash"
+   },
+   {
+    "label": "C",
+    "naturalness": 4,
+    "fidelity": 4,
+    "loanwords": 4,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 5,
+    "overall": 8,
+    "issues": [
+     "Incorrectly translates 'tongs' as 'කූරු' (sticks/chopsticks) in the equipment list and Step 10, whereas the correct term is 'අඬුවක්'."
+    ],
+    "tag": "3.8-flash-low"
+   },
+   {
+    "label": "D",
+    "naturalness": 5,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 9,
+    "issues": [],
+    "tag": "3.8-flash"
+   }
+  ],
+  "usd": 0.074,
+  "calls": [
+   {
+    "stage": "judge-adapt",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 30.0,
+    "input_tokens": 9853,
+    "output_tokens": 4523
+   }
+  ]
+ },
+ {
+  "vid": "EhrK8zwg-88",
+  "judge": "gemini-3.1-pro-preview",
+  "ok": true,
+  "labels": {
+   "A": "3.5-flash",
+   "B": "production-3.8-flash",
+   "C": "3.8-flash",
+   "D": "3.8-flash-low"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "naturalness": 4,
+    "fidelity": 3,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 4,
+    "overall": 7,
+    "issues": [
+     "Omitted the optional instruction to tent loosely with aluminum foil in Step 13.",
+     "Missed two tips from the TIPS section: the foil shield for the breast, and avoiding tenting for ultra-crispy skin.",
+     "Uses the somewhat literary word \"ළැම\" instead of the commonly used culinary term \"පපුව\" for the chicken breast."
+    ],
+    "tag": "3.5-flash"
+   },
+   {
+    "label": "B",
+    "naturalness": 5,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 10,
+    "issues": [],
+    "tag": "production-3.8-flash"
+   },
+   {
+    "label": "C",
+    "naturalness": 4,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 9,
+    "issues": [
+     "Translates letting the meat \"rest\" literally as \"විවේක ගැන්වෙන්න\" in Step 13, which sounds like translationese; a natural home cooking phrasing would be \"නිවෙන්න හරින්න\" (let it cool/settle)."
+    ],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "D",
+    "naturalness": 5,
+    "fidelity": 3,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 4,
+    "overall": 6,
+    "issues": [
+     "Omitted the optional instruction to tent loosely with foil in Step 13, and omitted the foil shield tip from the TIPS section.",
+     "Mistranslated the tip for ultra-crispy skin; instead of advising to avoid tenting completely, it incorrectly says not to cover it too tightly (\"ඕනවට වඩා තදින් වසන්න එපා\").",
+     "The ingredient list omits the exact breakdown of the divided salt and pepper amounts that were provided in the source."
+    ],
+    "tag": "3.8-flash-low"
+   }
+  ],
+  "usd": 0.1167,
+  "calls": [
+   {
+    "stage": "judge-adapt",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 50.2,
+    "input_tokens": 12089,
+    "output_tokens": 7706
+   }
+  ]
+ },
+ {
+  "vid": "Gynu6NydVJQ",
+  "judge": "gemini-3.1-pro-preview",
+  "ok": true,
+  "labels": {
+   "A": "production-3.8-flash",
+   "B": "3.8-flash-low",
+   "C": "3.8-flash",
+   "D": "4-argon",
+   "E": "4-hydrogen",
+   "F": "3.5-flash"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "naturalness": 4,
+    "fidelity": 5,
+    "loanwords": 4,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 5,
+    "overall": 8,
+    "issues": [],
+    "tag": "production-3.8-flash"
+   },
+   {
+    "label": "B",
+    "naturalness": 4,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 5,
+    "overall": 8,
+    "issues": [],
+    "tag": "3.8-flash-low"
+   },
+   {
+    "label": "C",
+    "naturalness": 4,
+    "fidelity": 5,
+    "loanwords": 4,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 5,
+    "overall": 8,
+    "issues": [],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "D",
+    "naturalness": 5,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 10,
+    "issues": [],
+    "tag": "4-argon"
+   },
+   {
+    "label": "E",
+    "naturalness": 5,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 5,
+    "overall": 9,
+    "issues": [],
+    "tag": "4-hydrogen"
+   },
+   {
+    "label": "F",
+    "naturalness": 2,
+    "fidelity": 3,
+    "loanwords": 2,
+    "script": 5,
+    "local_fit": 1,
+    "amounts": 4,
+    "overall": 2,
+    "issues": [
+     "Uses incorrect vocabulary for kitchen equipment: \"බෝලයක්\" (a ball) for a bowl, \"පෝච්චියක්\" (plant pot) for a cooking pot, and \"පැතුලයක්\" (sole/bottom) for a spatula.",
+     "Contains a bizarre typo \"නයින් අඹරා\" (grinding cobras) when instructing how to grind the sesame seeds.",
+     "Suggests a wildly incorrect substitute ratio of just \"4 tsp of sesame seeds\" (තේ හැඳි 4ක්) to replace 230g of tahini."
+    ],
+    "tag": "3.5-flash"
+   }
+  ],
+  "usd": 0.103,
+  "calls": [
+   {
+    "stage": "judge-adapt",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 38.8,
+    "input_tokens": 17488,
+    "output_tokens": 5667
+   }
+  ]
+ },
+ {
+  "vid": "SjCkW-oAFQ8",
+  "judge": "gemini-3.1-pro-preview",
+  "ok": true,
+  "labels": {
+   "A": "3.8-flash",
+   "B": "4-hydrogen",
+   "C": "3.5-flash",
+   "D": "4-argon",
+   "E": "production-3.8-flash",
+   "F": "3.8-flash-low"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "naturalness": 4,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 9,
+    "issues": [],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "B",
+    "naturalness": 5,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 10,
+    "issues": [],
+    "tag": "4-hydrogen"
+   },
+   {
+    "label": "C",
+    "naturalness": 3,
+    "fidelity": 3,
+    "loanwords": 4,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 5,
+    "overall": 4,
+    "issues": [
+     "Misspelled the word for tomatoes as 'තකාලි' (thakaali) instead of the correct 'තක්කාලි' (thakkaali) throughout the recipe.",
+     "Used 'සීනුවට' (seenuwata) meaning 'to the bell' instead of 'හීනියට' (heeniyata, meaning thinly/finely) for chopping the onions.",
+     "In step 3, mistranslated 'stirring occasionally' as 'තැම්බෙන විට සරසන්න' (decorate when boiling), which is incorrect and could cause the onions to burn."
+    ],
+    "tag": "3.5-flash"
+   },
+   {
+    "label": "D",
+    "naturalness": 5,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 10,
+    "issues": [],
+    "tag": "4-argon"
+   },
+   {
+    "label": "E",
+    "naturalness": 4,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 9,
+    "issues": [],
+    "tag": "production-3.8-flash"
+   },
+   {
+    "label": "F",
+    "naturalness": 5,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 9,
+    "issues": [],
+    "tag": "3.8-flash-low"
+   }
+  ],
+  "usd": 0.1041,
+  "calls": [
+   {
+    "stage": "judge-adapt",
+    "model": "gemini-3.1-pro-preview",
+    "seconds": 35.2,
+    "input_tokens": 19136,
+    "output_tokens": 5488
+   }
+  ]
+ },
+ {
+  "vid": "Gynu6NydVJQ",
+  "judge": "gemini-4-hydrogen",
+  "ok": true,
+  "labels": {
+   "A": "3.8-flash",
+   "B": "4-hydrogen",
+   "C": "production-3.8-flash",
+   "D": "3.8-flash-low",
+   "E": "4-argon",
+   "F": "3.5-flash"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "naturalness": 4,
+    "fidelity": 4,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 5,
+    "overall": 8,
+    "issues": [
+     "Step 1 mistranslates 'cover them with plenty of water' as 'හොඳින් වැසෙන සේ වසා තබන්න', which sounds like covering the bowl with a lid.",
+     "Step 12 uses 'නිවුණු පසු' (after cooling down from hot) instead of saying once chilled or cold from the fridge.",
+     "Step 13 cue refers to chili powder ('මිරිස් කුඩු') instead of chili flakes ('කෑලි මිරිස්'), and omits 'tap lightly'."
+    ],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "B",
+    "naturalness": 5,
+    "fidelity": 4,
+    "loanwords": 5,
+    "script": 4,
+    "local_fit": 5,
+    "amounts": 4,
+    "overall": 9,
+    "issues": [
+     "Steps 8 to 11 omit the specific blending durations (1 minute and 2 minutes) given in the source.",
+     "Repeatedly spells 'ලා පාට' (light color) with retroflex 'ළා' ('ළා පාට').",
+     "Step 13 omits 'tap lightly'."
+    ],
+    "tag": "4-hydrogen"
+   },
+   {
+    "label": "C",
+    "naturalness": 3,
+    "fidelity": 4,
+    "loanwords": 4,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 8,
+    "issues": [
+     "Mixes formal literary endings ('ලැබේ', 'පත් වේ') with spoken Sinhala and uses 'සුදුමැලි පැහැති' (sickly pale) in Step 11.",
+     "Step 4 changes 'medium-low heat' to low heat ('අඩු ගින්දරේ'), and Step 3 omits the 5-minute duration.",
+     "Step 3 uses 'පෙරන හැන්දකින්' (straining spoon) instead of the skimmer listed in equipment, and the spoken intro omits the food processor and spatula."
+    ],
+    "tag": "production-3.8-flash"
+   },
+   {
+    "label": "D",
+    "naturalness": 3,
+    "fidelity": 4,
+    "loanwords": 4,
+    "script": 5,
+    "local_fit": 3,
+    "amounts": 5,
+    "overall": 7,
+    "issues": [
+     "Lists 'තාච්චියක්' (frying pan or wok) in equipment for boiling chickpeas in a liter of water.",
+     "Uses stiff literary verb endings ('ලැබේ', 'වැඩි වේ') and literally translates 'generous portions' in Step 13 as 'හුමුස් විශාල ප්‍රමාණයක්' (a huge amount).",
+     "Tahini substitute advises roasting sesame seeds until golden ('රන්වන් පාටට බැදලා'), which can darken and alter the flavor, and Step 3 omits the 5-minute duration."
+    ],
+    "tag": "3.8-flash-low"
+   },
+   {
+    "label": "E",
+    "naturalness": 5,
+    "fidelity": 4,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 5,
+    "overall": 8,
+    "issues": [
+     "Olive oil substitute suggests drizzling plain vegetable oil or melted butter ('සාමාන්‍ය එළවළු තෙල් හෝ බටර් ටිකක් උණු කරලා') on top, which will taste unpleasant or solidify on cold hummus.",
+     "Replaces 'sumac or chili flakes' in the main ingredient list and Step 13 with 'කෑලි මිරිස් හෝ මිරිස් කුඩු' (adding chili powder, which is not in the source).",
+     "Step 13 omits 'tap lightly'."
+    ],
+    "tag": "4-argon"
+   },
+   {
+    "label": "F",
+    "naturalness": 2,
+    "fidelity": 3,
+    "loanwords": 2,
+    "script": 4,
+    "local_fit": 2,
+    "amounts": 3,
+    "overall": 4,
+    "issues": [
+     "Serious vocabulary and typo errors: 'ලොකු බෝලයක්' (a big ball) for bowl, 'ලොකු පෝච්චියක්' (flowerpot) for pot, 'සිලිකන් පැතුලයක්' for spatula, 'නයින් අඹරා' in the tahini note, and 'මිරිස් රොඩු' (chili dregs) for chili flakes.",
+     "Tahini substitute calls for only 4 teaspoons of roasted sesame seeds ('බැදපු තල තේ හැඳි 4ක්') to replace 230 g of tahini, which is far too little.",
+     "Omits the fine skimmer spoon from the equipment list, omits the third tip about freezing cooked mash, and omits 'thick mash' from the Step 5 action."
+    ],
+    "tag": "3.5-flash"
+   }
+  ],
+  "usd": 0.0914,
+  "calls": [
+   {
+    "stage": "judge-adapt",
+    "model": "gemini-4-hydrogen",
+    "seconds": 35.2,
+    "input_tokens": 22037,
+    "output_tokens": 7785
+   }
+  ]
+ },
+ {
+  "vid": "wBFrmiDDIek",
+  "judge": "gemini-4-hydrogen",
+  "ok": true,
+  "labels": {
+   "A": "4-argon",
+   "B": "3.8-flash-low",
+   "C": "4-hydrogen",
+   "D": "3.8-flash",
+   "E": "3.5-flash",
+   "F": "production-3.8-flash"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "naturalness": 5,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 5,
+    "overall": 9,
+    "issues": [
+     "Suggesting curry leaves as a substitute for parsley ('හීනියට කපාගත්ත කරපිංචා ටිකක්') does not suit the flavor profile of Western garlic bread."
+    ],
+    "tag": "4-argon"
+   },
+   {
+    "label": "B",
+    "naturalness": 3,
+    "fidelity": 3,
+    "loanwords": 4,
+    "script": 5,
+    "local_fit": 3,
+    "amounts": 4,
+    "overall": 6,
+    "issues": [
+     "Step 2 says 'දිග අතට හරස් අතට' (lengthwise crosswise), which is contradictory, while step 3 omits the 3-minute melting time and step 5 omits the low heat level.",
+     "Suggesting 'හැපි කව් චීස් ග්‍රේට් කරලා ගන්න' (grating Happy Cow cheese) is impractical because Happy Cow is a soft processed cheese.",
+     "The kitchen note uses 'තම්බාගන්න' (boil/steam) instead of toast or bake for cooking the bread in a covered pan."
+    ],
+    "tag": "3.8-flash-low"
+   },
+   {
+    "label": "C",
+    "naturalness": 5,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 9,
+    "issues": [
+     "Step 2 phrases the horizontal cut slightly awkwardly as 'දිග අතට හරහට මැදින් දෙකට කපාගන්න', and step 11 omits slicing crosswise ('හරස් අතට')."
+    ],
+    "tag": "4-hydrogen"
+   },
+   {
+    "label": "D",
+    "naturalness": 4,
+    "fidelity": 4,
+    "loanwords": 4,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 4,
+    "overall": 7,
+    "issues": [
+     "Step 3 omits the 3-minute butter melting time and step 5 omits cooking on low heat.",
+     "The butter ingredient entry does not specify salted butter ('ලුණු සහිත බටර්') and the spoken intro lists salt without mentioning it is only needed for unsalted butter.",
+     "Mixes formal written forms like 'දියවී තිබිය යුතුය' and 'සක්‍රිය කර' with spoken Sinhala."
+    ],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "E",
+    "naturalness": 3,
+    "fidelity": 4,
+    "loanwords": 4,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 4,
+    "overall": 7,
+    "issues": [
+     "Contains awkward literal translations and phrasing such as 'තෙතමනය වී තිබීම' (grammatically incorrect), 'කියත් පිහිය' (saw knife for serrated knife), and 'චීස් ගාන තැටිය' (tray instead of grater).",
+     "Step 5 says 'නොකඩවා තෙම්පරාදු කරන්න' (temper continuously) instead of stirring frequently, and step 10 uses the English loanword 'බබල් වීම' instead of 'බුබුළු දැමීම'.",
+     "The spoken intro lists 'ලුණු තේ හැඳි 1/4ක්' without clarifying it is only needed for unsalted butter."
+    ],
+    "tag": "3.5-flash"
+   },
+   {
+    "label": "F",
+    "naturalness": 4,
+    "fidelity": 4,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 4,
+    "overall": 8,
+    "issues": [
+     "Step 3 omits the 3-minute melting time for the butter.",
+     "Mixes formal written phrasing such as 'ප්‍රණීත සුවඳක් ලැබේ' and 'හැකිය' with everyday spoken Sinhala.",
+     "Uses 'තේ කෝප්ප 1/4' (teacup) for the 1/4 cup measurement and 'ලුණු ස්වල්පයක්' in the butter note instead of the exact 1/4 tsp."
+    ],
+    "tag": "production-3.8-flash"
+   }
+  ],
+  "usd": 0.0852,
+  "calls": [
+   {
+    "stage": "judge-adapt",
+    "model": "gemini-4-hydrogen",
+    "seconds": 38.9,
+    "input_tokens": 15444,
+    "output_tokens": 8272
+   }
+  ]
+ },
+ {
+  "vid": "SjCkW-oAFQ8",
+  "judge": "gemini-4-hydrogen",
+  "ok": true,
+  "labels": {
+   "A": "4-argon",
+   "B": "3.8-flash",
+   "C": "production-3.8-flash",
+   "D": "3.5-flash",
+   "E": "4-hydrogen",
+   "F": "3.8-flash-low"
+  },
+  "scores": [
+   {
+    "label": "A",
+    "naturalness": 5,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 10,
+    "issues": [],
+    "tag": "4-argon"
+   },
+   {
+    "label": "B",
+    "naturalness": 3,
+    "fidelity": 3,
+    "loanwords": 4,
+    "script": 5,
+    "local_fit": 3,
+    "amounts": 5,
+    "overall": 6,
+    "issues": [
+     "Uses 'තැටිය' (flat griddle) for the skillet, which would mislead a Sri Lankan cook making a deep sauce",
+     "Step 3 tells the cook to sweat the onions on low heat ('අඩු ගින්දරේ') instead of medium heat",
+     "Uses formal written phrasing like 'තෙක් රත් වීමට හරින්න' and 'සම්පූර්ණ වේ' rather than natural spoken Sinhala"
+    ],
+    "tag": "3.8-flash"
+   },
+   {
+    "label": "C",
+    "naturalness": 4,
+    "fidelity": 4,
+    "loanwords": 4,
+    "script": 5,
+    "local_fit": 5,
+    "amounts": 5,
+    "overall": 8,
+    "issues": [
+     "Translates 'crushed tomatoes' as 'තලාගත් තක්කාලි' (pounded tomatoes) and 'fresh parsley' as 'අමු පාස්ලි' (raw/unripe parsley)",
+     "Cues use stiff literary phrasing such as 'වීදුරුවක් වගේ පාරදෘශ්‍ය වේ' and 'සකස් වේ'"
+    ],
+    "tag": "production-3.8-flash"
+   },
+   {
+    "label": "D",
+    "naturalness": 2,
+    "fidelity": 2,
+    "loanwords": 4,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 4,
+    "overall": 4,
+    "issues": [
+     "Repeated spelling errors: 'තකාලි' instead of 'තක්කාලි', and 'සීනුවට කපාගත්' (bell-shaped) instead of 'හීනියට කපාගත්' (finely diced)",
+     "Step 3 mistranslates sweating and stirring onions as boiling and decorating ('තම්බාගන්න. තැම්බෙන විට සරසන්න')",
+     "Step 8 omits spooning sauce around the egg whites and instead tells the cook to press the eggs into the wells ('වලවල් තුළට තද කරන්න')"
+    ],
+    "tag": "3.5-flash"
+   },
+   {
+    "label": "E",
+    "naturalness": 4,
+    "fidelity": 5,
+    "loanwords": 5,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 5,
+    "overall": 9,
+    "issues": [
+     "Refers to fresh parsley/cilantro as 'පලා කොළ' in the summary and intro, which in Sri Lanka means leafy greens",
+     "Uses 'බිත්තර ඉදෙනවා' instead of 'බිත්තර තැම්බෙනවා' for cooking eggs in step 10 and tips"
+    ],
+    "tag": "4-hydrogen"
+   },
+   {
+    "label": "F",
+    "naturalness": 3,
+    "fidelity": 3,
+    "loanwords": 4,
+    "script": 5,
+    "local_fit": 4,
+    "amounts": 5,
+    "overall": 7,
+    "issues": [
+     "Translates fire-roasted tomatoes as 'කර කරගත් පොඩි කල තක්කාලි', which implies burnt or toasted tomatoes",
+     "Does not mention honey is optional in step 11 or the spoken intro, and says to sprinkle ('ඉසින්න') it",
+     "Uses formal written phrasing like 'පත්වීම' and 'වනු ඇත' instead of natural spoken Sinhala"
+    ],
+    "tag": "3.8-flash-low"
+   }
+  ],
+  "usd": 0.0915,
+  "calls": [
+   {
+    "stage": "judge-adapt",
+    "model": "gemini-4-hydrogen",
+    "seconds": 37.2,
+    "input_tokens": 23758,
+    "output_tokens": 7453
+   }
+  ]
+ }
+]

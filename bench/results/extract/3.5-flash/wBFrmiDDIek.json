@@ -1,0 +1,216 @@
+{
+ "is_recipe": true,
+ "title": "Easy Homemade Garlic Bread",
+ "dish_summary": "Warm, crispy French bread coated in garlic-parsley butter and topped with melted Parmesan cheese.",
+ "servings": 6,
+ "servings_estimated": true,
+ "total_minutes": 20,
+ "ingredients": [
+  {
+   "id": "french_bread",
+   "name": "French bread",
+   "quantity": 16.0,
+   "quantity_text": "1 16 oz. loaf",
+   "unit": "oz",
+   "source": "on_screen",
+   "grams": 460.0,
+   "is_liquid": false,
+   "prep": "sliced lengthwise",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "butter",
+   "name": "salted butter",
+   "quantity": 10.0,
+   "quantity_text": "10 Tbsp.",
+   "unit": "tbsp",
+   "source": "on_screen",
+   "grams": 141.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "garlic",
+   "name": "garlic",
+   "quantity": 4.0,
+   "quantity_text": "4 cloves",
+   "unit": "clove",
+   "source": "on_screen",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "minced",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "salt",
+   "name": "salt",
+   "quantity": 0.25,
+   "quantity_text": "1/4 tsp",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": true,
+   "group": null
+  },
+  {
+   "id": "parsley",
+   "name": "flat-leaf Italian parsley",
+   "quantity": 4.0,
+   "quantity_text": "4 Tbsp.",
+   "unit": "tbsp",
+   "source": "on_screen",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "chopped",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "parmesan_cheese",
+   "name": "Parmesan cheese",
+   "quantity": 0.25,
+   "quantity_text": "1/4 Cup",
+   "unit": "cup",
+   "source": "on_screen",
+   "grams": 22.5,
+   "is_liquid": false,
+   "prep": "grated",
+   "optional": false,
+   "group": null
+  }
+ ],
+ "equipment": [
+  "baking sheet",
+  "serrated knife",
+  "small skillet",
+  "chef's knife",
+  "cutting board",
+  "wooden spoon",
+  "pastry brush",
+  "box grater"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "text": "Preheat your oven to 350°F (176°C).",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": 350.0,
+   "temperature_c": 176.0,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 2,
+   "text": "Slice 1 loaf (16 oz / 460g) French bread lengthwise down the middle using a serrated knife and place the halves cut-side up on a baking sheet.",
+   "ingredient_ids": [
+    "french_bread"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 3,
+   "text": "In a small skillet over medium-low heat, melt 10 tbsp (141g) butter.",
+   "ingredient_ids": [
+    "butter"
+   ],
+   "duration_minutes": 2.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium-low",
+   "visual_cue": "Butter is fully melted and bubbling gently."
+  },
+  {
+   "n": 4,
+   "text": "Add 4 minced garlic cloves (and 1/4 tsp salt if using unsalted butter) to the skillet and cook while stirring constantly for 2 minutes to soften the garlic without burning it.",
+   "ingredient_ids": [
+    "garlic",
+    "salt"
+   ],
+   "duration_minutes": 2.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": "medium-low",
+   "visual_cue": "Garlic becomes fragrant and lightly golden, not dark brown or burnt."
+  },
+  {
+   "n": 5,
+   "text": "Remove the skillet from heat and stir in 4 tbsp chopped flat-leaf Italian parsley.",
+   "ingredient_ids": [
+    "parsley"
+   ],
+   "duration_minutes": 1.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 6,
+   "text": "Spoon and brush the warm garlic-butter mixture evenly across the cut side of all bread halves, ensuring total coverage to the edges.",
+   "ingredient_ids": [
+    "french_bread"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Bread surface is completely soaked and coated with herbs and butter."
+  },
+  {
+   "n": 7,
+   "text": "Sprinkle 1/4 cup (22.5g) grated Parmesan cheese evenly over the top of the buttered bread.",
+   "ingredient_ids": [
+    "parmesan_cheese"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 8,
+   "text": "Bake in the oven at 350°F (176°C) for 5 minutes, then switch the oven to broil and cook for an additional 5 minutes.",
+   "ingredient_ids": [],
+   "duration_minutes": 10.0,
+   "temperature_f": 350.0,
+   "temperature_c": 176.0,
+   "heat_level": null,
+   "visual_cue": "Bread edges and Parmesan cheese turn deep golden brown."
+  },
+  {
+   "n": 9,
+   "text": "Remove from oven, slice into serving pieces with a serrated knife, and serve warm.",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  }
+ ],
+ "tips": [
+  "Pre-cooking the garlic in butter removes the raw harshness, sweetens the garlic, and makes it easier to digest.",
+  "Using flat-leaf Italian parsley provides better flavor and texture than curly parsley.",
+  "Use a serrated knife to easily slice soft bread without squishing it."
+ ],
+ "left_out": [
+  "Discussion about stainless steel soap bars for garlic smell on fingers.",
+  "Personal story about his dad viewing parsley as just a garnish.",
+  "Channel subscription call-outs and links to easy side dish playlists."
+ ],
+ "gaps": [
+  "The video uses two smaller baguettes instead of a single large 16 oz French bread loaf; instructions work identically for both."
+ ]
+}

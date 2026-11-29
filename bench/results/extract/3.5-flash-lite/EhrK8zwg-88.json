@@ -1,0 +1,478 @@
+{
+ "is_recipe": true,
+ "title": "Roasted Chicken and Vegetables",
+ "dish_summary": "A whole roasted chicken surrounded by tender vegetables, served as a main dish.",
+ "servings": 4,
+ "servings_estimated": true,
+ "total_minutes": 105,
+ "ingredients": [
+  {
+   "id": "carrots",
+   "name": "carrots",
+   "quantity": 2.0,
+   "quantity_text": "2 large",
+   "unit": "piece",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "cut into 1-inch pieces",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "potatoes",
+   "name": "Yukon gold potatoes",
+   "quantity": 6.0,
+   "quantity_text": "6",
+   "unit": "piece",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "quartered",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "onion",
+   "name": "onion",
+   "quantity": 1.0,
+   "quantity_text": "1",
+   "unit": "medium",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "peeled and coarsely chopped into 1-inch pieces",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "garlic",
+   "name": "garlic",
+   "quantity": 1.0,
+   "quantity_text": "1",
+   "unit": "head",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "cut in half parallel to the base",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "fresh_rosemary",
+   "name": "fresh rosemary",
+   "quantity": 4.0,
+   "quantity_text": "4",
+   "unit": "sprig",
+   "source": "estimated",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "fresh",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "olive_oil",
+   "name": "olive oil",
+   "quantity": 1.0,
+   "quantity_text": "about a tablespoon",
+   "unit": "tbsp",
+   "source": "spoken",
+   "grams": 13.5,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "salt_veggies",
+   "name": "salt",
+   "quantity": 0.5,
+   "quantity_text": "1/2",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "vegetables"
+  },
+  {
+   "id": "black_pepper_veggies",
+   "name": "black pepper",
+   "quantity": 0.25,
+   "quantity_text": "1/4",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "vegetables"
+  },
+  {
+   "id": "chicken",
+   "name": "whole chicken",
+   "quantity": 5.5,
+   "quantity_text": "5 and a half pound",
+   "unit": "lb",
+   "source": "spoken",
+   "grams": 2494.76,
+   "is_liquid": false,
+   "prep": "gizzards removed, patted dry",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "lemons",
+   "name": "lemon",
+   "quantity": 1.0,
+   "quantity_text": "1",
+   "unit": "piece",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "cut in half",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "salt_chicken_inside",
+   "name": "salt",
+   "quantity": 0.5,
+   "quantity_text": "1/2",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "chicken_inside"
+  },
+  {
+   "id": "black_pepper_chicken_inside",
+   "name": "black pepper",
+   "quantity": 0.25,
+   "quantity_text": "1/4",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "chicken_inside"
+  },
+  {
+   "id": "unsalted_butter",
+   "name": "unsalted butter",
+   "quantity": 2.0,
+   "quantity_text": "2",
+   "unit": "tbsp",
+   "source": "spoken",
+   "grams": 28.35,
+   "is_liquid": false,
+   "prep": "melted",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "salt_chicken_outside",
+   "name": "salt",
+   "quantity": 2.0,
+   "quantity_text": "2",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "chicken_outside"
+  },
+  {
+   "id": "black_pepper_chicken_outside",
+   "name": "black pepper",
+   "quantity": 0.5,
+   "quantity_text": "1/2",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "chicken_outside"
+  }
+ ],
+ "equipment": [
+  "knife",
+  "cutting board",
+  "large mixing bowl",
+  "spatula",
+  "roasting pan",
+  "paper towels",
+  "kitchen string",
+  "oven-safe thermometer",
+  "aluminum foil",
+  "serving platter",
+  "two firm spatulas"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "text": "Cut 2 large carrots into 1-inch pieces.",
+   "ingredient_ids": [
+    "carrots"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 2,
+   "text": "Quarter 6 Yukon gold potatoes.",
+   "ingredient_ids": [
+    "potatoes"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 3,
+   "text": "Peel and coarsely chop 1 medium onion into 1-inch pieces.",
+   "ingredient_ids": [
+    "onion"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 4,
+   "text": "Cut 1 head of garlic in half parallel to the base.",
+   "ingredient_ids": [
+    "garlic"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 5,
+   "text": "Place the prepared vegetables, half of the garlic head, and 2 sprigs of fresh rosemary into a large mixing bowl.",
+   "ingredient_ids": [
+    "carrots",
+    "potatoes",
+    "onion",
+    "garlic",
+    "fresh_rosemary"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 6,
+   "text": "Drizzle in about a tablespoon of olive oil, season with 1/2 tsp salt and 1/4 tsp black pepper, and give it a rough toss to coat.",
+   "ingredient_ids": [
+    "olive_oil",
+    "salt_veggies",
+    "black_pepper_veggies"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 7,
+   "text": "Remove the gizzards from the 5.5 lb whole chicken and pat dry on the outside and inside with paper towels.",
+   "ingredient_ids": [
+    "chicken"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 8,
+   "text": "Transfer the chicken to a roasting pan with the breast side up.",
+   "ingredient_ids": [
+    "chicken"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 9,
+   "text": "Season inside the chicken with 1/2 tsp salt and 1/4 tsp black pepper.",
+   "ingredient_ids": [
+    "salt_chicken_inside",
+    "black_pepper_chicken_inside"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 10,
+   "text": "Stuff the chicken with 1 lemon cut in half, the remaining half of the head of garlic, and 2 sprigs of fresh rosemary.",
+   "ingredient_ids": [
+    "lemons",
+    "garlic",
+    "fresh_rosemary"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 11,
+   "text": "Melt 2 tbsp of unsalted butter and brush the chicken all over the top and sides.",
+   "ingredient_ids": [
+    "unsalted_butter"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 12,
+   "text": "While the butter is still somewhat wet, sprinkle the chicken all over with 2 tsp salt and 1/2 tsp black pepper, turning it over to season the back side as well.",
+   "ingredient_ids": [
+    "salt_chicken_outside",
+    "black_pepper_chicken_outside"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 13,
+   "text": "Add the prepared vegetables to the pan, spreading them evenly around the chicken.",
+   "ingredient_ids": [
+    "carrots",
+    "potatoes",
+    "onion"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 14,
+   "text": "Tuck the wings behind the chicken.",
+   "ingredient_ids": [
+    "chicken"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 15,
+   "text": "Tie the legs together with kitchen string for a better presentation.",
+   "ingredient_ids": [
+    "chicken"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 16,
+   "text": "Insert an oven-safe thermometer into the deepest part of the chicken thigh or base of the chicken breast.",
+   "ingredient_ids": [
+    "chicken"
+   ],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 17,
+   "text": "Place the roasting pan in the lower third of the oven so the chicken roasts in the center.",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": 425.0,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "preheated oven"
+  },
+  {
+   "n": 18,
+   "text": "Roast for about 80 to 90 minutes. If the chicken breast starts to brown too much, create a foil shield by shaping a piece of aluminum foil into a triangle and placing it directly over the browned chicken breast.",
+   "ingredient_ids": [],
+   "duration_minutes": 85.0,
+   "temperature_f": 425.0,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "internal temperature reaches 165 degrees Fahrenheit at the chicken thigh or juices run clear when cutting into the thigh"
+  },
+  {
+   "n": 19,
+   "text": "Remove the chicken from the oven, transfer it to a serving platter, and arrange the roasted vegetables around the chicken.",
+   "ingredient_ids": [],
+   "duration_minutes": null,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 20,
+   "text": "Tent with foil and let it rest for 15 minutes before carving and serving.",
+   "ingredient_ids": [],
+   "duration_minutes": 15.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  }
+ ],
+ "tips": [
+  "Fully thaw frozen chicken in the refrigerator before using.",
+  "Organic chicken is usually a good indicator of good quality.",
+  "Tuck the wings behind the chicken to prevent them from browning.",
+  "Let the chicken rest for 15 minutes before cutting so it stays juicy."
+ ],
+ "left_out": [
+  "Sponsor segment and channel intro",
+  "Chatter with spouse at the end of the video"
+ ],
+ "gaps": [
+  "Exact oven preheat instruction time assumed based on standard roasting methods.",
+  "Exact amount of fresh rosemary assumed to be 4 sprigs total (2 for veggies, 2 for stuffing)."
+ ]
+}

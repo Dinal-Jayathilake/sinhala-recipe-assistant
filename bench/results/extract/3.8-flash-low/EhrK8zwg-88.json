@@ -1,0 +1,363 @@
+{
+ "is_recipe": true,
+ "title": "Juicy Roast Chicken with Vegetables",
+ "dish_summary": "A whole roasted chicken seasoned with butter, salt, and pepper, stuffed with lemon, garlic, and fresh rosemary, and roasted over a medley of potatoes, carrots, and onions.",
+ "servings": 6,
+ "servings_estimated": true,
+ "total_minutes": 110,
+ "ingredients": [
+  {
+   "id": "carrots",
+   "name": "carrots",
+   "quantity": 2.0,
+   "quantity_text": "2",
+   "unit": "piece",
+   "source": "spoken",
+   "grams": 250.0,
+   "is_liquid": false,
+   "prep": "cut into 1-inch pieces",
+   "optional": false,
+   "group": "vegetables"
+  },
+  {
+   "id": "potatoes",
+   "name": "Yukon Gold potatoes",
+   "quantity": 6.0,
+   "quantity_text": "6",
+   "unit": "piece",
+   "source": "spoken",
+   "grams": 900.0,
+   "is_liquid": false,
+   "prep": "peeled and quartered or cut into 6 pieces",
+   "optional": false,
+   "group": "vegetables"
+  },
+  {
+   "id": "onion",
+   "name": "yellow onion",
+   "quantity": 1.0,
+   "quantity_text": "1 medium",
+   "unit": "piece",
+   "source": "spoken",
+   "grams": 200.0,
+   "is_liquid": false,
+   "prep": "peeled and coarsely chopped into 1-inch pieces",
+   "optional": false,
+   "group": "vegetables"
+  },
+  {
+   "id": "garlic",
+   "name": "garlic",
+   "quantity": 1.0,
+   "quantity_text": "1 whole head",
+   "unit": "head",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "unpeeled, halved crosswise",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "lemon",
+   "name": "lemon",
+   "quantity": 1.0,
+   "quantity_text": "1",
+   "unit": "piece",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": "cut in half",
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "rosemary",
+   "name": "fresh rosemary",
+   "quantity": 4.0,
+   "quantity_text": "4 sprigs (2 for vegetables, 2 for chicken)",
+   "unit": "sprig",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": null
+  },
+  {
+   "id": "olive_oil",
+   "name": "olive oil",
+   "quantity": 1.0,
+   "quantity_text": "about 1 tbsp",
+   "unit": "tbsp",
+   "source": "spoken",
+   "grams": null,
+   "is_liquid": true,
+   "prep": null,
+   "optional": false,
+   "group": "vegetables"
+  },
+  {
+   "id": "veg_salt",
+   "name": "salt",
+   "quantity": 0.5,
+   "quantity_text": "1/2 tsp",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 3.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "vegetables"
+  },
+  {
+   "id": "veg_black_pepper",
+   "name": "black pepper",
+   "quantity": 0.25,
+   "quantity_text": "1/4 tsp",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 1.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "vegetables"
+  },
+  {
+   "id": "whole_chicken",
+   "name": "whole chicken",
+   "quantity": 5.5,
+   "quantity_text": "5 1/2 lb",
+   "unit": "lb",
+   "source": "spoken",
+   "grams": 2500.0,
+   "is_liquid": false,
+   "prep": "giblets/gizzards removed, patted dry",
+   "optional": false,
+   "group": "chicken"
+  },
+  {
+   "id": "cavity_salt",
+   "name": "salt",
+   "quantity": 0.5,
+   "quantity_text": "1/2 tsp",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 3.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "chicken"
+  },
+  {
+   "id": "cavity_pepper",
+   "name": "black pepper",
+   "quantity": 0.25,
+   "quantity_text": "1/4 tsp",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 1.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "chicken"
+  },
+  {
+   "id": "butter",
+   "name": "unsalted butter",
+   "quantity": 2.0,
+   "quantity_text": "2 tbsp",
+   "unit": "tbsp",
+   "source": "spoken",
+   "grams": 28.0,
+   "is_liquid": true,
+   "prep": "melted",
+   "optional": false,
+   "group": "chicken"
+  },
+  {
+   "id": "chicken_salt",
+   "name": "salt",
+   "quantity": 2.0,
+   "quantity_text": "2 tsp",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 12.0,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "chicken"
+  },
+  {
+   "id": "chicken_pepper",
+   "name": "black pepper",
+   "quantity": 0.5,
+   "quantity_text": "1/2 tsp",
+   "unit": "tsp",
+   "source": "spoken",
+   "grams": 1.5,
+   "is_liquid": false,
+   "prep": null,
+   "optional": false,
+   "group": "chicken"
+  }
+ ],
+ "equipment": [
+  "Chef's knife",
+  "Cutting board",
+  "Large mixing bowl",
+  "Spatula",
+  "Roasting pan or large baking dish",
+  "Pastry brush",
+  "Paper towels",
+  "Kitchen twine",
+  "Oven-safe probe thermometer or instant-read meat thermometer",
+  "Aluminum foil",
+  "Large serving platter"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "text": "Cut 2 large carrots into 1-inch pieces. Peel 6 Yukon Gold potatoes and quarter them (or cut into 6 pieces if large). Peel 1 medium onion and chop into 1-inch pieces. Cut 1 whole head of garlic in half horizontally across the cloves without peeling. Cut 1 lemon in half.",
+   "ingredient_ids": [
+    "carrots",
+    "potatoes",
+    "onion",
+    "garlic",
+    "lemon"
+   ],
+   "duration_minutes": 5.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Vegetables cut into uniform bite-sized pieces"
+  },
+  {
+   "n": 2,
+   "text": "In a large bowl, combine the cut carrots, potatoes, onion, half of the garlic head, and 2 sprigs of rosemary. Drizzle with 1 tbsp olive oil and season with 1/2 tsp salt and 1/4 tsp black pepper. Toss well to coat evenly and set aside.",
+   "ingredient_ids": [
+    "carrots",
+    "potatoes",
+    "onion",
+    "garlic",
+    "rosemary",
+    "olive_oil",
+    "veg_salt",
+    "veg_black_pepper"
+   ],
+   "duration_minutes": 2.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Vegetables evenly coated in oil and seasonings"
+  },
+  {
+   "n": 3,
+   "text": "Remove the neck and giblets from inside the 5.5 lb whole chicken. Thoroughly pat dry the outside and inside cavity using paper towels.",
+   "ingredient_ids": [
+    "whole_chicken"
+   ],
+   "duration_minutes": 3.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Chicken skin completely dry to the touch"
+  },
+  {
+   "n": 4,
+   "text": "Place the chicken breast-side up in a roasting pan. Season the interior cavity with 1/2 tsp salt and 1/4 tsp black pepper.",
+   "ingredient_ids": [
+    "whole_chicken",
+    "cavity_salt",
+    "cavity_pepper"
+   ],
+   "duration_minutes": 1.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 5,
+   "text": "Stuff the cavity of the chicken with both halves of the lemon, the remaining half head of garlic, and 2 sprigs of rosemary.",
+   "ingredient_ids": [
+    "lemon",
+    "garlic",
+    "rosemary"
+   ],
+   "duration_minutes": 1.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Cavity filled snugly with aromatics"
+  },
+  {
+   "n": 6,
+   "text": "Brush all sides of the chicken with 2 tbsp melted unsalted butter. While the butter is still wet, season generously all over (top, sides, and back) with 2 tsp salt and 1/2 tsp black pepper.",
+   "ingredient_ids": [
+    "butter",
+    "chicken_salt",
+    "chicken_pepper"
+   ],
+   "duration_minutes": 2.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Skin completely coated with butter and evenly speckled with salt and pepper"
+  },
+  {
+   "n": 7,
+   "text": "Arrange the seasoned vegetable mixture evenly around the chicken in the roasting pan. Tuck the chicken wings behind its back to prevent burning, and tie the legs together with kitchen twine.",
+   "ingredient_ids": [],
+   "duration_minutes": 2.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Wings tucked behind, legs tied firmly, vegetables distributed in a single layer around the bird"
+  },
+  {
+   "n": 8,
+   "text": "Insert an oven-safe meat thermometer probe into the thickest part of the thigh (or base of the breast). Position an oven rack in the lower third of the oven.",
+   "ingredient_ids": [],
+   "duration_minutes": 1.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": null
+  },
+  {
+   "n": 9,
+   "text": "Roast in a preheated oven at 425°F for 80 to 90 minutes. If the breast begins to overbrown during roasting, fold a sheet of foil into a triangle shield and tent it directly over the breast.",
+   "ingredient_ids": [],
+   "duration_minutes": 85.0,
+   "temperature_f": 425.0,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Golden browned skin, juices run clear, and internal temperature reaches 165°F in the thigh"
+  },
+  {
+   "n": 10,
+   "text": "Remove the pan from the oven and transfer the chicken to a large platter. Surround it with the roasted vegetables. Rest for 15 minutes before carving (tent loosely with foil only if you don't mind softer skin; omit foil to keep skin ultra-crisp).",
+   "ingredient_ids": [],
+   "duration_minutes": 15.0,
+   "temperature_f": null,
+   "temperature_c": null,
+   "heat_level": null,
+   "visual_cue": "Juices redistribute; chicken is tender and rested"
+  }
+ ],
+ "tips": [
+  "Patting the chicken completely dry with paper towels is essential for achieving crisp skin.",
+  "Do not cut the onions too small, or they will burn during the long roasting time.",
+  "Placing the oven rack in the lower third allows a whole bird to roast right in the center of the oven.",
+  "Fold a piece of aluminum foil into a triangle shield over the breast if it browns too quickly while roasting.",
+  "Skipping the foil tent while resting preserves the ultra-crisp, crunchy texture of the skin."
+ ],
+ "left_out": [
+  "Husband tasting reaction segment and banter",
+  "Channel subscription and notification bell call-to-actions"
+ ],
+ "gaps": [
+  "Oven preheat step wasn't stated at the start of video; assumed 425°F preheated before roasting."
+ ]
+}
