@@ -10,6 +10,7 @@ import time
 import urllib.parse
 from collections import defaultdict
 from pathlib import Path
+from typing import Optional
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
@@ -139,13 +140,30 @@ def new(req: Request, url: str = Form(...), redo: int = Form(0)):
     return RedirectResponse(f"/h/{token}", status_code=303)
 
 
+def with_fresh_audio(token: str, recipe: Optional[dict]) -> Optional[dict]:
+    """The recipe with a version on every clip name ("step-1.mp3?v=1795940467"). Clips are cached for a year, and
+    making a recipe again writes new audio under the same names, so without the version a phone that played the
+    old clip keeps playing it. The version is when the recipe was last written."""
+    audio = (recipe or {}).get("audio")
+    if not audio:
+        return recipe
+    try:
+        v = int((store.rdir(token) / "recipe.json").stat().st_mtime)
+    except OSError:
+        return recipe
+    tag = lambda name: f"{name}?v={v}" if name else name  # noqa: E731
+    fresh = {k: tag(n) for k, n in audio.items() if isinstance(n, str)}
+    fresh["steps"] = {k: tag(n) for k, n in (audio.get("steps") or {}).items()}
+    return {**recipe, "audio": {**audio, **fresh}}
+
+
 @app.get("/h/{token}", response_class=HTMLResponse)
 def sender_view(req: Request, token: str):
     need_auth(req)
     st = store.get_status(token)
     if not st:
         raise HTTPException(404)
-    recipe = store.get_recipe(token) if st["state"] == "done" else None
+    recipe = with_fresh_audio(token, store.get_recipe(token)) if st["state"] == "done" else None
     chef_url = str(req.base_url).rstrip("/") + f"/r/{token}"
     if req.headers.get("x-forwarded-proto") == "https":
         chef_url = chef_url.replace("http://", "https://")
@@ -177,7 +195,7 @@ def good_answers(token: str) -> list[dict]:
 
 @app.get("/r/{token}", response_class=HTMLResponse)
 def chef(req: Request, token: str):
-    r = store.get_recipe(token)
+    r = with_fresh_audio(token, store.get_recipe(token))
     if not r:
         raise HTTPException(404, "not found")
     qa = [q for q in good_answers(token) if q.get("id") is not None][-CHEF_ANSWERS:][::-1]

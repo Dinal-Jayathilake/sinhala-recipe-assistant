@@ -305,3 +305,18 @@ def test_question_ids_are_never_reused(web):
     log = [q for q in store.qa_log(tok) if q["id"] != 2]
     store._write(store.rdir(tok) / "qa.json", log)
     assert store.add_qa(tok, {"answer_si": "b"}) == max(ids) + 1
+
+
+def test_clip_links_change_when_a_recipe_is_made_again(web):
+    """Clips are cached for a year under fixed names, so the link must change when the audio does."""
+    import os
+    web, store, tok = web
+    recipe = {"audio": {"intro": "intro.mp3", "all": "all.mp3", "steps": {"1": "step-1.mp3"}}}
+    path = store.rdir(tok) / "recipe.json"
+    os.utime(path, (1000, 1000))
+    first = web.with_fresh_audio(tok, recipe)["audio"]
+    assert first == {"intro": "intro.mp3?v=1000", "all": "all.mp3?v=1000", "steps": {"1": "step-1.mp3?v=1000"}}
+    os.utime(path, (2000, 2000))
+    assert web.with_fresh_audio(tok, recipe)["audio"]["steps"]["1"] == "step-1.mp3?v=2000"
+    assert recipe["audio"]["intro"] == "intro.mp3"  # the stored recipe is left alone
+    assert web.with_fresh_audio(tok, {"sinhala": {}}) == {"sinhala": {}}
