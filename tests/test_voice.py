@@ -78,3 +78,20 @@ def test_a_clip_is_kept_when_it_cannot_be_heard_back(monkeypatch, tmp_path):
 def test_cer_ignores_spacing_and_punctuation_but_not_numbers():
     assert voice.cer("ග්‍රෑම් හාරසිය හැටක්", "ග්‍රෑම් හාරසිය  හැටක්.") == 0
     assert voice.cer("ග්‍රෑම් හාරසිය හැටක් බර පාන් ගෙඩිය", "ග්‍රෑම් එකසිය හතළිහ බර පාන් ගෙඩිය") > voice.MAX_CER
+
+
+def test_the_voice_reads_the_written_step_word_for_word(monkeypatch, tmp_path):
+    from app import voice
+    from app.numbers_si import spell_out
+    # brackets are read, as pauses; nothing is dropped or reworded
+    assert voice.spoken("බටර් ග්‍රෑම් 140 (මේස හැඳි 10ක් පමණ) දාන්න.") == "බටර් ග්‍රෑම් 140, මේස හැඳි 10ක් පමණ, දාන්න."
+    assert voice.spoken("හොඳට කලවම් කරගන්න. (රත් වුණු වතුරට දාන්න එපා.)") == "හොඳට කලවම් කරගන්න. රත් වුණු වතුරට දාන්න එපා."
+    assert voice.spoken("මධ්‍යම-අඩු ගින්දරේ විනාඩි 8-10ක් තියන්න") == "මධ්‍යම අඩු ගින්දරේ විනාඩි 8 සිට 10ක් තියන්න"
+    assert "(" not in spell_out(voice.spoken("180°C ට (ඕවන් එකේ) විනාඩි 20ක්"))
+    said = {}
+    monkeypatch.setattr(voice, "speak", lambda text, out, usage=None, stage="tts", retries=2: said.setdefault(stage, text))
+    monkeypatch.setattr(voice, "concat", lambda files, out: out)
+    recipe = {"intro_speech_si": "හඳුන්වාදීම", "steps": [
+        {"n": 1, "text_si": "වතුර ලීටර් 1ක් පමණ දාන්න. (උණු වතුර එපා.)", "speech_si": "වෙනස් විදිහකට කියපු එකක්"}]}
+    voice.voice_recipe(recipe, tmp_path, None, workers=1)
+    assert said == {"tts-intro": "හඳුන්වාදීම", "tts-1": "වතුර ලීටර් 1ක් පමණ දාන්න. උණු වතුර එපා."}

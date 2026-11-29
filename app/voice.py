@@ -1,4 +1,5 @@
-"""Sinhala audio with Gemini TTS (ADR-0005): one clip for the intro + ingredients, one per step.
+"""Sinhala audio with Gemini TTS (ADR-0005): one clip for the intro + ingredients, one per step. Each step clip
+reads the written step itself (spoken()), so the voice and the screen say the same thing.
 
 Every clip is heard back before it is kept (ADR-0013): a text model transcribes it and the clip is recorded again
 when the transcript is too far from the script. In a 20-clip listen test, gemini-3.8-flash-tts put an invented
@@ -140,11 +141,28 @@ def concat(files: list[Path], out: Path) -> Path:
     return out
 
 
+def spoken(written: str) -> str:
+    """The written step as the voice should say it: the same words in the same order. Brackets become pauses
+    (their words are still read), and a dash between words or numbers is read as a space or "සිට". Digits, °C and
+    unit letters are spelled out later by speak(). The chef reads along while listening, so the voice must not
+    paraphrase what is on the screen."""
+    t = re.sub(r"(?<=\d)\s*[-–]\s*(?=\d)", " සිට ", written)
+    t = re.sub(r"\s*[-–]\s*", " ", t)
+    t = re.sub(r"([.!?,;:])\s*\(\s*", r"\g<1> ", t)      # "…කරගන්න. (රත් වුණු…" -> "…කරගන්න. රත් වුණු…"
+    t = re.sub(r"\s*\(\s*", ", ", t)
+    t = re.sub(r"([.!?,;:])\s*\)", r"\g<1>", t)
+    t = re.sub(r"\s*\)\s*(?=[.!?,;:])", "", t)
+    t = re.sub(r"\s*\)\s*", ", ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return re.sub(r"^[,\s]+|[,\s]+$", "", t)
+
+
 def voice_recipe(recipe_si: dict, audio_dir: Path, usage: Usage, workers: int | None = None) -> dict:
     """Returns {'intro': 'intro.mp3', 'steps': {n: 'step-n.mp3'}, 'all': 'all.mp3'} relative to audio_dir."""
     jobs = [("intro", recipe_si["intro_speech_si"], audio_dir / "intro.mp3")]
     for s in recipe_si["steps"]:
-        jobs.append((s["n"], s["speech_si"], audio_dir / f"step-{s['n']}.mp3"))
+        # text_si, not the model's speech_si: that one rephrased the step, and what he hears must be what he reads
+        jobs.append((s["n"], spoken(s["text_si"]), audio_dir / f"step-{s['n']}.mp3"))
     with ThreadPoolExecutor(workers or WORKERS) as ex:
         list(ex.map(lambda j: speak(j[1], j[2], usage, stage=f"tts-{j[0]}"), jobs))
     concat([j[2] for j in jobs], audio_dir / "all.mp3")

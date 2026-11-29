@@ -11,7 +11,7 @@ Paste an English YouTube cooking video. Get back a recipe a Sri Lankan cook can 
 1. **Extract**: Gemini watches the YouTube video directly (no scraping, so YouTube's block on hosted servers doesn't apply) and returns structured English: ingredients with where each amount came from, steps, times, temperatures and visual cues.
 2. **Adapt**: a second call writes everyday spoken Sinhala for a Sri Lankan kitchen. Metric amounts come from code, not the model. It adds local substitutes and a no-oven method.
 3. **Check**: Sinhala-script-only, no corrupted vowel signs, amounts and temperatures match the conversion, spoken and written numbers agree. On failure it regenerates with the errors fed back.
-4. **Voice**: Gemini TTS, one clip per step. Numbers are spelled out in Sinhala by code (`app/numbers_si.py`), so the spoken number can't drift from the written one.
+4. **Voice**: Gemini TTS, one clip per step. Each clip reads the written step itself, word for word, so the cook hears what is on the screen. Numbers are spelled out in Sinhala by code (`app/numbers_si.py`), so the spoken number can't drift from the written one.
 5. **Ask**: the cook asks by voice or text. The answer uses the recipe as context. Scaling ("for 6 people") is calculated by a tool function, not guessed.
 
 ## Run locally
