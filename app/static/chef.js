@@ -238,10 +238,26 @@
   var shown = null;     // qid in the sheet
   var waitTimer = null;
 
-  // keep the sheet sitting just above the bar, whatever its height
-  function measure() { doc.documentElement.style.setProperty('--askbar-h', bar.offsetHeight + 'px'); }
+  // Keep the sheet (and "to the top") a fixed gap above the bar's visible edge, whatever the bar's height.
+  // --askbar-h is how far that edge is from the bottom of the screen. It is measured from the edge itself, and
+  // again whenever the screen changes: on an iPhone the space under the bar grows when Safari's toolbar slides
+  // away, which changes no element's content size, so a size observer alone missed it and the sheet ended up
+  // touching the bar.
+  var barIn = $('.askbar-in', bar) || bar, lastH = null;
+  function measure() {
+    var h = Math.round(window.innerHeight - barIn.getBoundingClientRect().top);
+    if (h > 0 && h !== lastH) { lastH = h; doc.documentElement.style.setProperty('--askbar-h', h + 'px'); }
+  }
   measure();
-  if (window.ResizeObserver) new ResizeObserver(measure).observe(bar); else on(window, 'resize', measure);
+  if (window.ResizeObserver) {
+    var ro = new ResizeObserver(measure);
+    try { ro.observe(bar, { box: 'border-box' }); ro.observe(barIn, { box: 'border-box' }); } catch (e) { ro.observe(bar); }
+  }
+  on(window, 'resize', measure);
+  on(window, 'orientationchange', measure);
+  on(window, 'pageshow', measure);
+  if (window.visualViewport) on(window.visualViewport, 'resize', measure);
+  on(window, 'scroll', function () { if (!measure.q) { measure.q = requestAnimationFrame(function () { measure.q = 0; measure(); }); } }, { passive: true });
 
   function setMic(state, d) {
     bar.dataset.state = state;

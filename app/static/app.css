@@ -540,7 +540,7 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 .to-top { position: fixed; z-index: 24; right: max(var(--gutter), calc((100% - 40rem) / 2 - var(--ctl-lg) - var(--sp-4))); bottom: calc(var(--sp-4) + env(safe-area-inset-bottom)); width: var(--ctl-lg); height: var(--ctl-lg); display: grid; place-items: center; border-radius: 50%; background-color: var(--surface); color: var(--text); box-shadow: var(--float), inset 0 0 0 1.5px var(--border-control); touch-action: manipulation; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity var(--d2) ease, transform var(--d2) var(--ease-out), visibility 0s linear var(--d2); }
 .to-top .i { width: 22px; height: 22px; }
 .to-top.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity var(--d2) ease, transform var(--d2) var(--ease-out); }
-.side-chef .to-top { bottom: calc(var(--askbar-h, var(--askbar)) + var(--sp-1)); }
+.side-chef .to-top { bottom: calc(var(--askbar-h, var(--askbar)) + var(--sp-3)); }
 .side-chef:has(.sheet[data-sheet]:not([hidden])) .to-top { opacity: 0; visibility: hidden; }
 .side-sender .to-top { right: max(var(--gutter), calc((100% - 70rem) / 2 + var(--gutter))); }
 @media (hover: hover) and (pointer: fine) { .to-top:hover { background-color: var(--surface-2); } }
@@ -597,8 +597,9 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 }
 
 /* the answer, docked above the ask bar */
-.sheet[data-sheet] { position: fixed; left: 0; right: 0; bottom: var(--askbar-h, var(--askbar)); z-index: 25; pointer-events: none; padding: 0 var(--gutter); background: none; border-radius: 0; overflow: visible; }
-.sheet-in { pointer-events: auto; max-width: 40rem; margin: 0 auto; max-height: calc(100dvh - var(--askbar-h, var(--askbar)) - 72px); overflow-y: auto; overscroll-behavior: contain; background-color: var(--surface); color: var(--text); border-radius: var(--r-card); box-shadow: var(--float), inset 0 0 0 1px var(--border); padding: var(--sp-4); transition: transform var(--d3) var(--ease-out), opacity var(--d2) ease; }
+/* --askbar-h: from the bottom of the screen to the ask bar's top edge (chef.js). The sheet floats 12px above it. */
+.sheet[data-sheet] { position: fixed; left: 0; right: 0; bottom: calc(var(--askbar-h, var(--askbar)) + var(--sp-3)); z-index: 25; pointer-events: none; padding: 0 var(--gutter); background: none; border-radius: 0; overflow: visible; }
+.sheet-in { pointer-events: auto; max-width: 40rem; margin: 0 auto; max-height: calc(100dvh - var(--askbar-h, var(--askbar)) - 84px); overflow-y: auto; overscroll-behavior: contain; background-color: var(--surface); color: var(--text); border-radius: var(--r-card); box-shadow: var(--float), inset 0 0 0 1px var(--border); padding: var(--sp-4); transition: transform var(--d3) var(--ease-out), opacity var(--d2) ease; }
 .sheet[hidden] { display: block !important; visibility: hidden; }
 .sheet[hidden] .sheet-in { transform: translateY(24px); opacity: 0; }
 .sheet-q { display: flex; gap: var(--sp-3); align-items: center; }
