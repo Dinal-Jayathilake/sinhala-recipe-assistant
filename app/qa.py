@@ -29,7 +29,7 @@ Answer like a helpful person standing next to him in the kitchen:
 - If the question involves numbers (people, grams, minutes), repeat the number you understood so he can catch a mishearing.
 - If the question isn't about cooking or this meal, say so kindly in one sentence.
 - If the question is garbled or you can't tell what he means, kindly ask him to say it again instead of guessing.
-- Write ONLY in Sinhala script (loanwords transliterated, e.g. ඕවන්, බටර්). Units g, ml, °C are allowed.
+- Write ONLY in Sinhala script (loanwords transliterated, e.g. ඕවන්, බටර්). Write units as Sinhala words like the recipe does (ග්‍රෑම් 380, මිලි ලීටර් 150, කිලෝ 1), not g, ml or kg. Only °C may stay as a symbol.
 
 answer_si is the answer for reading (digits allowed). speech_si is the same answer as natural speech for a voice to read: no brackets or symbols, and exactly the same numbers as answer_si, written as digits (fractions too: 3/4, 1 1/2, never as words) with the unit word before them, e.g. ග්‍රෑම් 140ක්, තේ හැඳි 3/4ක්.
 """
