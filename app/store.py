@@ -87,7 +87,7 @@ def qa_log(token: str) -> list[dict]:
 def add_qa(token: str, item: dict) -> int:
     with _lock:
         log = qa_log(token)
-        item["id"] = len(log) + 1
+        item["id"] = max((q.get("id", 0) for q in log), default=0) + 1  # never reuse an id, even if one was removed
         item["at"] = time.time()
         log.append(item)
         _write(rdir(token) / "qa.json", log)

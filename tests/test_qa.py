@@ -295,3 +295,13 @@ def test_chef_page_keeps_earlier_answers(web):
     store.add_qa(tok, {"heard_si": "බටර්?", "answer_si": LEAKED})  # saved before the fix
     page = TestClient(web.app).get(f"/r/{tok}").text
     assert "Format strictly" not in page and "පළමු උත්තරය" in page
+    store.add_qa(tok, {"asked_text": "????? ???????", "heard_si": "????? ???????", "answer_si": "ආයෙත් අහන්න."})
+    assert "????? ???????" not in TestClient(web.app).get(f"/r/{tok}").text
+
+
+def test_question_ids_are_never_reused(web):
+    web, store, tok = web
+    ids = [store.add_qa(tok, {"answer_si": "a"}) for _ in range(3)]
+    log = [q for q in store.qa_log(tok) if q["id"] != 2]
+    store._write(store.rdir(tok) / "qa.json", log)
+    assert store.add_qa(tok, {"answer_si": "b"}) == max(ids) + 1

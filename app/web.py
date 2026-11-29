@@ -167,8 +167,10 @@ def status(token: str):
 
 def good_answers(token: str) -> list[dict]:
     """Stored answers worth showing or giving the model as history. Before the 29 Nov fix an answer could be saved
-    with the model's JSON in it (and its voice read that JSON out), so those are left out rather than shown again."""
-    return [q for q in store.qa_log(token) if q.get("answer_si") and "{" not in q["answer_si"]]
+    with the model's JSON in it (and its voice read that JSON out), so those are left out rather than shown again.
+    So is a question that arrived garbled ("?????" from a client that mangled the Sinhala): there is nothing to read."""
+    return [q for q in store.qa_log(token) if q.get("answer_si") and "{" not in q["answer_si"]
+            and any(ch.isalpha() for ch in (q.get("heard_si") or q.get("asked_text") or ""))]
 
 
 @app.get("/r/{token}", response_class=HTMLResponse)
