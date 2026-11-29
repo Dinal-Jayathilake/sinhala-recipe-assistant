@@ -21,7 +21,7 @@ A little warmth keeps it from feeling clinical: faint grain on artwork, tiles an
 
 ## 3. Tokens
 
-All tokens live at the top of `app/static/app.css`. Dark mode follows the system setting (`prefers-color-scheme`).
+All tokens live at the top of `app/static/app.css`. Dark mode follows the system setting (`prefers-color-scheme`) until someone presses the sun/moon button in the top bar or the chef's title row. That choice is stored in `localStorage` (`theme`), set as `data-theme` on `<html>` before the page paints, and wins over the system setting on every page.
 
 ### Colour
 

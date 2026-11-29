@@ -12,7 +12,7 @@
 {% set n_steps = si.steps|length %}
 <main class="c-wrap">
   <header class="c-head">
-    <h1 class="c-title">{{ si.title_si }}</h1>
+    <div class="c-title-row"><h1 class="c-title">{{ si.title_si }}</h1>{{ theme_toggle("එළිය හෝ අඳුරු පෙනුම මාරු කරන්න") }}</div>
     <p class="metas lg">
       {% if si.time_si %}<span>{{ icon('clock') }}<span class="vh">මුළු කාලය </span>{{ si.time_si }}</span>{% endif %}
       {% if si.servings %}<span>{{ icon('users') }}{{ si.servings }} දෙනෙකුට</span>{% endif %}

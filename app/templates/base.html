@@ -5,10 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F5F8F6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141715" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F8F6" media="(prefers-color-scheme: light)" data-tc="light">
+<meta name="theme-color" content="#141715" media="(prefers-color-scheme: dark)" data-tc="dark">
 <title>{% block title %}Sinhala recipes{% endblock %}</title>
-<script>document.documentElement.className = 'js';</script>
+<script>
+/* Runs before the page paints: a theme picked with the toggle (light or dark) beats the phone's setting. */
+(function (d) {
+  d.className = 'js';
+  var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+})(document.documentElement);
+</script>
 {% block preload %}
 <link rel="preload" href="{{ font('urbanist.woff2') }}" as="font" type="font/woff2" crossorigin>
 {% endblock %}
@@ -20,5 +27,26 @@
 {% block sprite %}{{ sprite(SENDER_ICONS) }}{% endblock %}
 {{ doodles() }}
 {% block body %}{% endblock %}
+<script>
+(function (d) {
+  var COLORS = {light: '#F5F8F6', dark: '#141715'};
+  function current() {
+    return d.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  }
+  function paintBar(t) {
+    document.querySelectorAll('meta[data-tc]').forEach(function (m) { m.content = COLORS[t]; });
+  }
+  if (d.hasAttribute('data-theme')) paintBar(current());
+  document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      var t = current() === 'dark' ? 'light' : 'dark';
+      d.setAttribute('data-theme', t);
+      try { localStorage.setItem('theme', t); } catch (e) {}
+      paintBar(t);
+    });
+  });
+})(document.documentElement);
+</script>
 </body>
 </html>

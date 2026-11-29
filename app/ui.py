@@ -26,6 +26,10 @@ FONT_VERSION = "3"  # bump when a file in static/fonts changes (app.css uses the
 # Lucide (ISC, lucide.dev) outline icons, drawn with currentColor; brand glyphs from Simple Icons (CC0).
 # Only the shapes the app uses are kept. Rendered once per page as a <symbol> sprite and referenced with <use>.
 _LUCIDE = {
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/>'
+           '<path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/>'
+           '<path d="m19.07 4.93-1.41 1.41"/>',
+    "moon": '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
     "play": '<path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/>',
     "pause": '<rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/>',
     "mic": '<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>',
@@ -99,16 +103,23 @@ _SOLID = {"play", "pause"}  # outline shapes that read better filled at button s
 
 CHEF_ICONS = ("play", "pause", "mic", "keyboard", "send", "x", "check", "clock", "timer", "users", "arrow-left",
               "arrow-right", "external", "bulb", "spinner", "flame", "list", "list-ordered", "question", "alert",
-              "wifi-off", "youtube", "pot", "eye")
+              "wifi-off", "youtube", "pot", "eye", "sun", "moon")
 SENDER_ICONS = ("play", "pause", "check", "arrow-left", "arrow-right", "external", "copy", "refresh", "alert",
               "spinner", "circle-check", "circle-x", "lock", "mic", "keyboard", "whatsapp", "youtube", "clock",
-              "users", "x", "pot", "question", "bulb", "timer", "eye", "link", "arrow-up", "chevron-right", "receipt")
+              "users", "x", "pot", "question", "bulb", "timer", "eye", "link", "arrow-up", "chevron-right", "receipt", "sun", "moon")
 
 
 def icon(name: str, cls: str = "") -> Markup:
     kind = "i-brand" if name in _BRANDS else ("i-solid" if name in _SOLID else "")
     return Markup(f'<svg class="i {kind} {escape(cls)}" aria-hidden="true" focusable="false">'
                   f'<use href="#i-{escape(name)}"/></svg>')
+
+
+def theme_toggle(label: str) -> Markup:
+    """Light/dark switch. Hidden until base.html's script shows it, so it never appears without JavaScript. The
+    moon shows in light mode and the sun in dark mode (app.css)."""
+    return Markup(f'<button class="theme-toggle" type="button" data-theme-toggle hidden aria-label="{escape(label)}"'
+                  f' title="{escape(label)}">{icon("moon", "i-moon")}{icon("sun", "i-sun")}</button>')
 
 
 def sprite(names) -> Markup:
@@ -292,7 +303,7 @@ def install(app, tpl) -> None:
     env = tpl.env
     env.filters.update(ago=ago, elapsed=elapsed, seconds_en=seconds_en, minutes_en=minutes_en, minutes_si=minutes_si,
                        usd=usd)
-    env.globals.update(icon=icon, sprite=sprite, doodles=doodles, pot_art=pot_art, asset=asset, font=font,
+    env.globals.update(icon=icon, sprite=sprite, theme_toggle=theme_toggle, doodles=doodles, pot_art=pot_art, asset=asset, font=font,
                        video_id_for=video_id_for,
                        state_label=lambda s: STATE_LABELS.get(s, s or "Unknown"),
                        CHEF_ICONS=CHEF_ICONS, SENDER_ICONS=SENDER_ICONS)

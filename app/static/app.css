@@ -70,8 +70,9 @@
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   color-scheme: light dark;
 }
+/* Dark tokens: from the phone's setting unless the toggle picked light, or from the toggle (data-theme on <html>). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --n-1: #0E100F; --n-2: #141715; --n-3: #1B1F1D; --n-4: #212623; --n-5: #272D2A; --n-6: #2F3531; --n-7: #3A423D; --n-8: #4F5A54; --n-9: #6C7871; --n-10: #7A877F; --n-11: #AAB4AE; --n-12: #EEF1EF;
     --a-1: #0D160F; --a-2: #0E1D13; --a-3: #102B19; --a-4: #12361E; --a-5: #164225; --a-6: #1B4F2D; --a-7: #246239; --a-8: #2D7B48; --a-9: #1B8245; --a-10: #309154; --a-11: #86D29B; --a-12: #E0F5E5;
     --red-11: #FF8579; --red-3: #3C1714;
@@ -83,6 +84,19 @@
     --float: 0 16px 32px -16px rgb(0 0 0 / .7);
   }
 }
+:root[data-theme="dark"] {
+  --n-1: #0E100F; --n-2: #141715; --n-3: #1B1F1D; --n-4: #212623; --n-5: #272D2A; --n-6: #2F3531; --n-7: #3A423D; --n-8: #4F5A54; --n-9: #6C7871; --n-10: #7A877F; --n-11: #AAB4AE; --n-12: #EEF1EF;
+  --a-1: #0D160F; --a-2: #0E1D13; --a-3: #102B19; --a-4: #12361E; --a-5: #164225; --a-6: #1B4F2D; --a-7: #246239; --a-8: #2D7B48; --a-9: #1B8245; --a-10: #309154; --a-11: #86D29B; --a-12: #E0F5E5;
+  --red-11: #FF8579; --red-3: #3C1714;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -0.198 0.103'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url%28%23g%29'/%3E%3C/svg%3E");
+  --grain-faint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -0.066 0.034'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url%28%23g%29'/%3E%3C/svg%3E");
+  --surface: var(--n-3); --surface-2: var(--n-5); --surface-3: var(--n-7);
+  --text-3: var(--n-10); --on-text: var(--n-1); --d-white: var(--n-12);
+  --d-2: var(--a-8); --d-3: var(--a-5);
+  --float: 0 16px 32px -16px rgb(0 0 0 / .7);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 @media (min-width: 600px) { :root { --gutter: 32px; } }
 
 /* ---------- base ---------- */
@@ -255,6 +269,20 @@ details > summary::-webkit-details-marker { display: none; }
 .topbar-in { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
 .brand { display: inline-flex; align-items: center; gap: var(--sp-2); text-decoration: none; color: var(--text); font-weight: 800; font-size: var(--fs-md); letter-spacing: -.01em; }
 .brand .pot-art { width: 40px; height: 29px; }
+.topbar-end { display: flex; align-items: center; gap: var(--sp-2); }
+/* light/dark switch: a quiet round button; the moon offers dark, the sun offers light */
+.theme-toggle { width: var(--ctl-lg); height: var(--ctl-lg); flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--text-2); touch-action: manipulation; transition: background-color var(--d1) var(--ease-out), color var(--d1) var(--ease-out); }
+.theme-toggle:hover { background-color: var(--surface-2); color: var(--text); }
+.theme-toggle .i { width: 20px; height: 20px; }
+.theme-toggle .i-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .i-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .i-moon { display: none; }
+}
+.c-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--sp-3); }
+.c-title-row .theme-toggle { margin: -4px -8px 0 0; }
 main.wrap { padding-bottom: var(--sp-16); }
 main.wrap > * + * { margin-top: var(--sp-4); }
 

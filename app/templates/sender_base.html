@@ -5,7 +5,7 @@
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="/">{{ pot_art() }}<span>Sinhala recipes</span></a>
-    {% block topnav %}{% endblock %}
+    <div class="topbar-end">{% block topnav %}{% endblock %}{{ theme_toggle("Switch between light and dark") }}</div>
   </div>
 </header>
 {% endblock %}
