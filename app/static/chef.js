@@ -232,17 +232,18 @@
   var typeBtn = $('[data-ask-type]'), cancelBtn = $('[data-ask-cancel]');
   var sheet = $('[data-sheet]'), sheetQ = $('[data-sheet-q]'), sheetA = $('[data-sheet-a]'), sheetIcon = $('.q-icon', sheet);
   var list = $('[data-qa-list]'), answers = $('#answers');
-  var MIC = { idle: 'ප්‍රශ්නයක් අහන්න', recording: 'කතා කරලා ඉවර නම් ඔබන්න', sending: 'උත්තරය හොයනවා…' };
+  var MIC = { idle: 'ප්‍රශ්නයක් අහන්න', recording: 'කතා කරලා ඉවර නම් ඔබන්න', sending: 'ප්‍රශ්නයක් අහන්න' };  // the sheet shows the waiting; the bar just rests
   var WAIT = {
     hear: 'ප්‍රශ්නය අහගන්නවා…',   // listening to your question
     find: 'උත්තරය හොයනවා…',       // finding the answer
     soon: 'තව ටිකයි…',            // almost there
-    you: 'ඔබේ ප්‍රශ්නය',           // your question (voice, before we know the words)
+    you: 'ඔබේ ප්‍රශ්නය',           // your question (in the list, when there are no words to show)
+    title: 'උත්තරය',              // the answer (the sheet's heading)
     voice: 'හඬ ලෑස්ති කරනවා…',    // getting the voice ready
     voiceErr: 'හඬ ආවේ නෑ. ආයෙත් ඔබන්න.', // the voice didn't come, tap again
     listen: 'උත්තරය අහන්න'          // listen to the answer
   };
-  var asks = {};        // qid -> {text, byVoice, t0, card}
+  var asks = {};        // qid -> {text, byVoice, t0, card, id, answer, audio, audioState, revealed, hold}
   var shown = null;     // qid in the sheet
   var waitTimer = null;
 
@@ -285,23 +286,26 @@
       '<span class="disc" aria-hidden="true">' + iconSvg('play', 'i-play') + iconSvg('pause', 'i-pause') + iconSvg('spinner', 'i-spinner') +
       '</span><span class="lbl">' + WAIT.listen + '</span></a>' + seekHtml(id);
   }
-  function setQuestionLine(q) {
-    var words = q.heard || q.text;
-    sheetQ.textContent = words || WAIT.you;
-    if (sheetIcon) sheetIcon.innerHTML = '<use href="#i-' + (q.byVoice ? 'mic' : 'keyboard') + '"/>';
+  // One thing at a time in the sheet: a single waiting line until the written answer AND its voice are both ready,
+  // then the answer with its voice already playing. What he asked is not echoed back there: his words appearing,
+  // then the answer, then the voice, read as three separate events with three spinners.
+  var HOLD_MS = 30000; // if the voice takes this long, show the written answer and let the voice follow
+  function setHeader(q) {
+    sheetQ.textContent = WAIT.title;
+    if (sheetIcon) sheetIcon.innerHTML = '<use href="#i-' + (q && q.byVoice === false ? 'keyboard' : 'mic') + '"/>';
   }
   function renderWait(qid) {
     var q = asks[qid]; if (!q) return;
-    sheetA.innerHTML = '<div class="wait"><p class="wait-line">' + iconSvg('spinner') + '<span data-wait-text></span>' +
-      '<span class="secs" data-wait-secs aria-hidden="true"></span></p><div class="wait-bar" aria-hidden="true"><span></span></div></div>';
+    sheetA.innerHTML = '<div class="wait"><p class="wait-line">' + iconSvg('spinner') + '<span data-wait-text></span></p>' +
+      '<div class="wait-bar" aria-hidden="true"><span></span></div></div>';
     stopWait();
-    var text = $('[data-wait-text]', sheetA), secs = $('[data-wait-secs]', sheetA), barEl = $('.wait-bar span', sheetA);
+    var text = $('[data-wait-text]', sheetA), barEl = $('.wait-bar span', sheetA);
     function step() {
       var s = (Date.now() - q.t0) / 1000;
-      var say = q.byVoice ? (s < 4 ? WAIT.hear : s < 11 ? WAIT.find : WAIT.soon) : (s < 8 ? WAIT.find : WAIT.soon);
+      var say = q.answer != null ? WAIT.voice
+        : q.byVoice ? (s < 4 ? WAIT.hear : s < 11 ? WAIT.find : WAIT.soon) : (s < 8 ? WAIT.find : WAIT.soon);
       if (text.textContent !== say) text.textContent = say;
-      secs.textContent = mmss(Math.floor(s));
-      barEl.style.setProperty('--p', (0.08 + 0.84 * (1 - Math.exp(-s / 7))).toFixed(3));
+      barEl.style.setProperty('--p', (0.08 + 0.84 * (1 - Math.exp(-s / 9))).toFixed(3));
     }
     step(); waitTimer = setInterval(step, 500);
   }
@@ -317,24 +321,51 @@
     }
     return q.card;
   }
+  // the list of earlier answers keeps each question's words: that is how one answer is told from another
   function paintCard(qid) {
     var q = asks[qid], c = card(qid);
-    var body = q.answer != null
-      ? '<p>' + esc(q.answer) + '</p>' + answerButton(q.id, q.audio)
-      : '<p class="wait-line">' + iconSvg('spinner') + '<span>' + WAIT.find + '</span></p>';
     c.innerHTML = '<p class="qa-ask">' + iconSvg(q.byVoice ? 'mic' : 'keyboard') + '<span>' + esc(q.heard || q.text || WAIT.you) + '</span></p>' +
-      '<div class="qa-ans">' + body + '</div>';
-    if (q.id != null && Seek) Seek.refresh('qa:' + q.id);
+      '<div class="qa-ans"><p>' + esc(q.answer) + '</p>' + answerButton(q.id, q.audio) + '</div>';
+    if (Seek) Seek.refresh('qa:' + q.id);
+  }
+
+  function answerButtons(id) { return $$('[data-answer="' + id + '"]'); }
+  function paintAudio(id, st) {
+    answerButtons(id).forEach(function (b) {
+      setPlay(b, st === 'playing' ? 'playing' : st === 'loading' ? 'loading' : st === 'paused' ? 'paused' : 'idle');
+      b.classList.toggle('is-attn', st === 'blocked');
+    });
+    var note = $('[data-voice-note]', sheetA), q = asks[shown];
+    if (note && q && q.id === id) {  // only for a voice that failed; while it loads, the play button itself spins
+      note.hidden = st !== 'error';
+      note.innerHTML = st === 'error' ? iconSvg('alert') + '<span>' + WAIT.voiceErr + '</span>' : '';
+    }
+  }
+  function reveal(qid) {
+    var q = asks[qid];
+    if (!q || q.revealed || q.answer == null) return;
+    q.revealed = true;
+    clearTimeout(q.hold);
+    paintCard(qid);
+    if (shown === qid || shown === null) {
+      shown = qid;
+      stopWait();
+      setHeader(q);
+      sheetA.innerHTML = '<p class="answer-text">' + esc(q.answer) + '</p>' + answerButton(q.id, q.audio) +
+        '<p class="voice-note" data-voice-note hidden></p>';
+      if (Seek) Seek.refresh('qa:' + q.id);
+      openSheet();
+    }
+    paintAudio(q.id, q.audioState || 'idle');
   }
 
   on(doc, 'ask:question', function (e) {
     var d = e.detail;
     asks[d.qid] = { text: d.text || '', byVoice: !!d.byVoice, t0: Date.now() };
     shown = d.qid;
-    setQuestionLine(asks[d.qid]);
+    setHeader(asks[d.qid]);
     renderWait(d.qid);
     openSheet();
-    paintCard(d.qid);
     if (form && !form.hidden && d.byVoice === false && input) input.blur();
   });
 
@@ -342,16 +373,8 @@
     var d = e.detail, q = asks[d.qid];
     if (!q) { q = asks[d.qid] = { text: '', byVoice: !!d.heard_si, t0: Date.now() }; }
     q.id = d.id; q.heard = d.heard_si || ''; q.answer = d.answer_si || ''; q.audio = d.audio;
-    paintCard(d.qid);
-    if (shown === d.qid || shown === null) {
-      shown = d.qid;
-      stopWait();
-      setQuestionLine(q);
-      sheetA.innerHTML = '<p class="answer-text">' + esc(q.answer) + '</p>' + answerButton(q.id, q.audio) +
-        '<p class="voice-note" data-voice-note hidden></p>';
-      if (Seek) Seek.refresh('qa:' + q.id);
-      openSheet();
-    }
+    // not shown yet: the waiting line now says the voice is being prepared, and ask:audio reveals both together
+    q.hold = setTimeout(function () { reveal(d.qid); }, HOLD_MS);
   });
 
   on(doc, 'ask:failed', function (e) {
@@ -361,11 +384,12 @@
       if (typeBtn) typeBtn.setAttribute('aria-expanded', 'true');
       if (input) input.focus();
     }
-    if (d.qid && asks[d.qid] && asks[d.qid].card) { asks[d.qid].card.remove(); if (!list.children.length) answers.hidden = true; }
+    var q = d.qid && asks[d.qid];
+    if (q) { clearTimeout(q.hold); if (q.card) { q.card.remove(); if (!list.children.length) answers.hidden = true; } }
     if (!d.qid || shown === d.qid || shown === null) {
       stopWait();
-      var q = d.qid && asks[d.qid];
-      if (q) setQuestionLine(q); else { sheetQ.textContent = ''; if (sheetIcon) sheetIcon.innerHTML = '<use href="#i-question"/>'; }
+      setHeader(q);
+      if (!q && sheetIcon) sheetIcon.innerHTML = '<use href="#i-question"/>';
       var icon = d.reason === 'network' ? 'wifi-off' : (d.reason === 'no_mic' ? 'keyboard' : 'alert');
       sheetA.innerHTML = '<p class="fail">' + iconSvg(icon) + '<span>' + esc(d.message || 'සමාවෙන්න, දැන් උත්තර දෙන්න බැරි වුණා. ආයෙත් අහන්න.') + '</span></p>';
       shown = d.qid || null;
@@ -373,20 +397,15 @@
     }
   });
 
-  function answerButtons(id) { return $$('[data-answer="' + id + '"]'); }
   on(doc, 'ask:audio', function (e) {
-    var d = e.detail, st = d.state;
-    answerButtons(d.id).forEach(function (b) {
-      setPlay(b, st === 'playing' ? 'playing' : st === 'loading' ? 'loading' : st === 'paused' ? 'paused' : 'idle');
-      b.classList.toggle('is-attn', st === 'blocked');
-    });
-    var note = $('[data-voice-note]', sheetA);
-    var q = asks[shown];
-    if (note && q && q.id === d.id) {
-      note.hidden = !(st === 'loading' || st === 'error');
-      note.innerHTML = st === 'loading' ? iconSvg('spinner', 'i-spinner') + '<span>' + WAIT.voice + '</span>'
-        : st === 'error' ? iconSvg('alert') + '<span>' + WAIT.voiceErr + '</span>' : '';
+    var d = e.detail, st = d.state, qid = null;
+    for (var k in asks) if (asks[k].id === d.id) qid = k;
+    if (qid) {
+      asks[qid].audioState = st;
+      // the voice has started, or it can't start by itself (blocked, failed): either way the wait is over
+      if (!asks[qid].revealed) { if (st !== 'loading') reveal(qid); return; }
     }
+    paintAudio(d.id, st);
   });
 
   on(doc, 'click', function (e) {
