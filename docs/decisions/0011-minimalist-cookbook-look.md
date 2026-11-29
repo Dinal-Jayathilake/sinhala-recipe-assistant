@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by [ADR-0012](0012-calm-screens-one-green.md)
 date: 2026-11-29
 ---
 # Visual identity: a minimalist cookbook

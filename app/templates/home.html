@@ -1,47 +1,38 @@
 {% extends "sender_base.html" %}
 {% block title %}Sinhala recipes{% endblock %}
-{% block topbar %}{% endblock %}
 {% block mainclass %}narrow home{% endblock %}
 {% block main %}
-<section class="cover" aria-labelledby="intake-title">
-  <span class="badge" aria-hidden="true">{{ icon('pot') }}</span>
-  <h1 class="display" id="intake-title">Sinhala recipes</h1>
-  <p class="lede">Paste an English cooking video. Your chef gets the recipe in Sinhala, written and read aloud, on WhatsApp.</p>
-  <span class="dash" aria-hidden="true"></span>
+<section class="hi" aria-labelledby="intake-title">
+  <h1 id="intake-title">Paste a video. <span>Get it in Sinhala.</span></h1>
 </section>
 
 <form method="post" action="/new" class="intake" id="newform">
-  <label class="label" for="url">YouTube link</label>
-  <input class="input" id="url" name="url" type="text" inputmode="url" enterkeyhint="go" autocomplete="off" spellcheck="false"
-         placeholder="youtube.com/watch?v=…" value="{{ url or '' }}" required
-         {% if error %}aria-invalid="true" aria-describedby="url-error"{% endif %}>
+  <label class="vh" for="url">YouTube link</label>
+  <div class="field{% if error %} is-bad{% endif %}">
+    {{ icon('link') }}
+    <input class="field-input" id="url" name="url" type="text" inputmode="url" enterkeyhint="go" autocomplete="off" spellcheck="false"
+           placeholder="Paste a YouTube link" value="{{ url or '' }}" required
+           {% if error %}aria-invalid="true" aria-describedby="url-error"{% endif %}>
+    <button class="sub" type="submit" data-busy="Starting…" aria-label="Make the Sinhala recipe">{{ icon('arrow-up') }}<span class="vh">Make the Sinhala recipe</span></button>
+  </div>
   {% if error %}<p class="field-error" id="url-error" role="alert">{{ icon('alert') }}<span>{{ error }} Copy the link from YouTube's Share button and paste it here.</span></p>{% endif %}
-  <button class="btn btn-primary btn-lg btn-block" type="submit" data-busy="Starting…">Make the Sinhala recipe</button>
-  <p class="hint">Usually ready in two to four minutes, a little longer for a long video. You can close this page while it works.</p>
+  <p class="hint">Ready in two to four minutes, a little longer for a long video. You can close this page while it works.</p>
 </form>
 
 <section class="recipes" aria-labelledby="rail-title">
-  <h2 class="h-2 ruled" id="rail-title">Your recipes</h2>
+  <div class="list-h"><h2 id="rail-title">Your recipes</h2>{% if recipes %}<span>{{ recipes|length }}</span>{% endif %}</div>
   {% if recipes %}
-  <ul class="index">
+  <ul class="glist media">
     {% for x in recipes %}
     {% set kind = 'done' if x.state == 'done' else ('error' if x.state == 'error' else 'work') %}
     <li>
-      <a class="index-row" href="/h/{{ x.token }}">
-        <span class="thumb" aria-hidden="true"><span class="thumb-img" style="background-image:url(https://i.ytimg.com/vi/{{ x.video_id }}/mqdefault.jpg)"></span></span>
-        <span class="index-text">
-          {% if x.state == 'done' %}
-          <span class="index-title">{{ x.title }}</span>
-          {% if x.title_si %}<span class="index-si" lang="si">{{ x.title_si }}</span>{% endif %}
-          {% else %}
-          <span class="index-title">YouTube video</span>
-          <span class="index-si">{{ x.video_id }}</span>
-          {% endif %}
+      <a class="gr" href="/h/{{ x.token }}">
+        <span class="tm thumb" aria-hidden="true"><span class="thumb-img" style="background-image:url(https://i.ytimg.com/vi/{{ x.video_id }}/mqdefault.jpg)"></span></span>
+        <span class="tx">
+          <span class="ti">{{ x.title if x.state == 'done' and x.title else 'YouTube video' }}</span>
+          <span class="mt mt--{{ kind }}">{% if kind == 'work' %}{{ icon('spinner', 'spin') }}{% elif kind == 'error' %}{{ icon('alert') }}{% endif %}{{ state_label(x.state) }}{% if kind != 'work' %}, {{ x.updated|ago }}{% endif %}</span>
         </span>
-        <span class="index-meta">
-          <span class="state state--{{ kind }}">{% if kind == 'work' %}<span class="dot" aria-hidden="true"></span>{% endif %}{{ state_label(x.state) }}</span>
-          <span class="when">{{ x.updated|ago }}</span>
-        </span>
+        {{ icon('chevron-right', 'chev') }}
       </a>
     </li>
     {% endfor %}

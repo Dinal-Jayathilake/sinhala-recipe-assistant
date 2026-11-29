@@ -2,15 +2,14 @@
 {% block lang %}si{% endblock %}
 {% block title %}ලින්ක් එක වැඩ කරන්නේ නෑ{% endblock %}
 {% block bodyclass %}side-chef no-bar{% endblock %}
-{% block preload %}<link rel="preload" href="{{ font('noto-serif-sinhala-si.woff2') }}" as="font" type="font/woff2" crossorigin>{% endblock %}
+{% block preload %}<link rel="preload" href="{{ font('yaldevi-700-si.woff2') }}" as="font" type="font/woff2" crossorigin>{% endblock %}
 {% block sprite %}{{ sprite(['pot']) }}{% endblock %}
 {% block body %}
 <main class="c-wrap c-lost">
-  <section class="cover" aria-labelledby="lost-h">
-    <span class="badge" aria-hidden="true">{{ icon('pot') }}</span>
+  <section class="lost-in" aria-labelledby="lost-h">
+    <div class="big-art">{{ pot_art() }}</div>
     <h1 class="c-title" id="lost-h">මේ ලින්ක් එක වැඩ කරන්නේ නෑ</h1>
     <p class="lede">ලින්ක් එක එවපු කෙනාගෙන් ආයෙත් ඉල්ලන්න.</p>
-    <span class="dash" aria-hidden="true"></span>
   </section>
 </main>
 {% endblock %}

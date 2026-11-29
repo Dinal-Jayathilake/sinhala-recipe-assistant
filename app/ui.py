@@ -1,4 +1,4 @@
-"""Presentation helpers for the templates (ADR-0011, docs/visual-design.md).
+"""Presentation helpers for the templates (ADR-0012, docs/visual-design.md).
 
 `install(app, tpl)` registers Jinja filters and globals, the inline SVG icon set, friendly HTML 404 pages
 (Sinhala for a chef link, English elsewhere), gzip for text responses and long-lived caching for
@@ -20,7 +20,7 @@ from starlette.middleware.gzip import GZipMiddleware
 from . import store
 
 STATIC = Path(__file__).resolve().parent / "static"
-FONT_VERSION = "2"  # bump when a file in static/fonts changes (app.css uses the same ?v=)
+FONT_VERSION = "3"  # bump when a file in static/fonts changes (app.css uses the same ?v=)
 
 # ---------- icons ----------
 # Lucide (ISC, lucide.dev) outline icons, drawn with currentColor; brand glyphs from Simple Icons (CC0).
@@ -42,6 +42,12 @@ _LUCIDE = {
              '<path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/>',
     "arrow-left": '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
     "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    "arrow-up": '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+    "chevron-right": '<path d="m9 18 6-6-6-6"/>',
+    "list-ordered": '<path d="M10 12h11"/><path d="M10 18h11"/><path d="M10 6h11"/><path d="M4 10h2"/><path d="M4 6h1v4"/>'
+                    '<path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>',
+    "receipt": '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>'
+               '<path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
     "external": '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     "copy": '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
     "refresh": '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/>'
@@ -92,11 +98,11 @@ _BRANDS = {  # Simple Icons, CC0
 _SOLID = {"play", "pause"}  # outline shapes that read better filled at button size
 
 CHEF_ICONS = ("play", "pause", "mic", "keyboard", "send", "x", "check", "clock", "timer", "users", "arrow-left",
-              "arrow-right", "external", "bulb", "spinner", "flame", "list", "question", "alert", "wifi-off",
-              "youtube", "pot")
+              "arrow-right", "external", "bulb", "spinner", "flame", "list", "list-ordered", "question", "alert",
+              "wifi-off", "youtube", "pot", "eye")
 SENDER_ICONS = ("play", "pause", "check", "arrow-left", "arrow-right", "external", "copy", "refresh", "alert",
               "spinner", "circle-check", "circle-x", "lock", "mic", "keyboard", "whatsapp", "youtube", "clock",
-              "users", "x", "pot", "question", "bulb", "timer", "eye")
+              "users", "x", "pot", "question", "bulb", "timer", "eye", "link", "arrow-up", "chevron-right", "receipt")
 
 
 def icon(name: str, cls: str = "") -> Markup:
@@ -112,6 +118,51 @@ def sprite(names) -> Markup:
         if body:
             parts.append(f'<symbol id="i-{n}" viewBox="0 0 24 24">{body}</symbol>')
     return Markup('<svg xmlns="http://www.w3.org/2000/svg" style="display:none">' + "".join(parts) + "</svg>")
+
+
+# ---------- doodles ----------
+# Hand-drawn art (docs/visual-design.md): fills printed slightly off the line, a wobble on the ink and a fine grain.
+# The filters must live in a rendered <svg> (not display:none), or browsers drop them.
+_DOODLE_FILTERS = (
+    '<filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.03" '
+    'numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" '
+    'yChannelSelector="G"/></filter>'
+    '<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" '
+    'numOctaves="2" stitchTiles="stitch" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  '
+    '0 0 0 0 0  0 0 0 -1.3 0.62" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gm"/><feMerge>'
+    '<feMergeNode in="SourceGraphic"/><feMergeNode in="gm"/></feMerge></filter>')
+_LEAF = 'd="M0 0 C 6 -8, 20 -8, 26 0 C 20 8, 6 8, 0 0 Z"'
+_LEAVES = "".join(f'<path transform="translate({x} {y}) rotate({r})" {_LEAF}/>' for x, y, r in
+                  ((262, 234, -70), (272, 230, 18), (288, 223, -74), (297, 220, 12), (313, 214, -80), (321, 211, 6)))
+_POT = (
+    '<symbol id="d-pot" viewBox="0 0 360 260"><g transform="translate(6 5)" filter="url(#grain)">'
+    '<circle cx="262" cy="70" r="46" style="fill:var(--d-2)"/>'
+    '<path d="M88 140 C 88 224, 272 224, 272 140 Z" style="fill:var(--d-1)"/>'
+    '<ellipse cx="180" cy="140" rx="86" ry="14" style="fill:var(--d-2)"/>'
+    '<path d="M30 226 C 52 244, 104 246, 132 224 C 106 234, 64 232, 38 218 Z" style="fill:var(--d-1)"/>'
+    '<path d="M60 212 C 82 226, 120 224, 140 206 C 118 214, 86 214, 66 204 Z" style="fill:var(--d-1)"/>'
+    f'<g style="fill:var(--d-1)">{_LEAVES}'
+    '<path transform="translate(150 138) rotate(-12)" d="M0 0 C 4 -5, 14 -5, 18 0 C 14 5, 4 5, 0 0 Z"/>'
+    '<path transform="translate(196 136) rotate(10)" d="M0 0 C 4 -5, 14 -5, 18 0 C 14 5, 4 5, 0 0 Z"/></g></g>'
+    '<g filter="url(#wob)" fill="none" style="stroke:var(--d-line)" stroke-width="3.2" stroke-linecap="round" '
+    'stroke-linejoin="round"><path d="M88 140 C 88 224, 272 224, 272 140"/><ellipse cx="180" cy="140" rx="92" ry="17"/>'
+    '<path d="M150 210 q30 10 60 0"/><path d="M146 118 c-12 -14 12 -22 0 -38 c-10 -12 8 -20 2 -30"/>'
+    '<path d="M180 112 c-12 -16 14 -24 0 -42 c-10 -12 10 -22 2 -34"/><path d="M214 118 c-12 -14 12 -22 0 -38"/>'
+    '<path d="M30 226 C 52 244, 104 246, 132 224 C 106 234, 64 232, 38 218 Z"/><path d="M132 224 c 8 -2 14 -8 16 -16"/>'
+    '<path d="M60 212 C 82 226, 120 224, 140 206 C 118 214, 86 214, 66 204 Z"/><path d="M140 206 c 6 -3 10 -9 10 -15"/>'
+    f'<path d="M246 244 C 270 226, 300 214, 340 206"/>{_LEAVES}<path d="M14 250 C 120 242, 240 254, 350 246"/></g>'
+    '<g style="fill:var(--d-line)"><circle cx="112" cy="120" r="2.6"/><circle cx="250" cy="122" r="2.6"/>'
+    '<circle cx="236" cy="100" r="2.2"/><circle cx="124" cy="98" r="2"/></g></symbol>')
+
+
+def doodles() -> Markup:
+    return Markup('<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">'
+                  f'<defs>{_DOODLE_FILTERS}</defs>{_POT}</svg>')
+
+
+def pot_art(cls: str = "") -> Markup:
+    return Markup(f'<svg class="pot-art {escape(cls)}" viewBox="0 0 360 260" aria-hidden="true" focusable="false">'
+                  '<use href="#d-pot"/></svg>')
 
 
 # ---------- assets ----------
@@ -241,7 +292,8 @@ def install(app, tpl) -> None:
     env = tpl.env
     env.filters.update(ago=ago, elapsed=elapsed, seconds_en=seconds_en, minutes_en=minutes_en, minutes_si=minutes_si,
                        usd=usd)
-    env.globals.update(icon=icon, sprite=sprite, asset=asset, font=font, video_id_for=video_id_for,
+    env.globals.update(icon=icon, sprite=sprite, doodles=doodles, pot_art=pot_art, asset=asset, font=font,
+                       video_id_for=video_id_for,
                        state_label=lambda s: STATE_LABELS.get(s, s or "Unknown"),
                        CHEF_ICONS=CHEF_ICONS, SENDER_ICONS=SENDER_ICONS)
 

@@ -248,7 +248,7 @@
   // ---------- questions: render what ask.js reports ----------
   var bar = $('[data-askbar]');
   if (!bar) return;
-  var mic = $('[data-ask-mic]'), micLbl = $('.m-lbl', mic), micTime = $('.m-time', mic), lvl = $('.lvl', mic);
+  var mic = $('[data-ask-mic]'), micLbl = $('.m-lbl b', mic) || $('.m-lbl', mic), micTime = $('.m-time', mic), lvl = $('.lvl', mic);
   var form = $('[data-ask-form]'), input = form && $('[name=text]', form);
   var typeBtn = $('[data-ask-type]'), cancelBtn = $('[data-ask-cancel]');
   var sheet = $('[data-sheet]'), sheetQ = $('[data-sheet-q]'), sheetA = $('[data-sheet-a]'), sheetIcon = $('.q-icon', sheet);

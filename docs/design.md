@@ -29,10 +29,10 @@ Chef: opens link ──► listens / reads step by step ──► taps 🎤 and 
 
 ## 3. UI direction
 
-**The look: a minimalist cookbook** ([ADR-0011](decisions/0011-minimalist-cookbook-look.md), details in [visual-design.md](visual-design.md)). White pages, light serif titles in both scripts, line icons in a soft saffron circle, thin rules and square dark buttons, so the step, its play button and the mic are the only strong shapes on the chef's screen.
+**The look: calm screens in one green** ([ADR-0012](decisions/0012-calm-screens-one-green.md), details in [visual-design.md](visual-design.md)). A sage-grey page, lists in one white sheet, black to mark where you are and one green for the thing to press, so the step, its play button and the mic are the only strong shapes on the chef's screen.
 
 **Chef page: "listen first, cook mode".** Inspired by the cook modes in recipe apps (NYT Cooking, Google's recipe cook mode): one step on screen at a time, big type, screen kept awake.
-- Large Sinhala type (Noto Sans Sinhala body at 19 px, steps at 22 px, Noto Serif Sinhala headings), high contrast, no English apart from the video link.
+- Large Sinhala type (Noto Sans Sinhala body at 18 px, steps at 24 px, Yaldevi bold titles), high contrast, no English apart from the video link.
 - One big ▶ per step. Next/back buttons sized for wet or floury fingers (at least 56 px). Ingredients are a tick-off list with their own ▶.
 - A fixed 🎤 **ප්‍රශ්නයක් අහන්න** (ask a question) button: tap to talk (tap again to send), or type. The answer is read aloud automatically.
 - Screen Wake Lock so the phone doesn't lock mid-recipe. Audio files are cached after the first play.
