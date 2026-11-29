@@ -16,8 +16,9 @@ A little warmth keeps it from feeling clinical: faint grain on artwork, tiles an
 2. **One thing at a time.** Cook mode shows one step. The ask bar has one big button.
 3. **Arm's length, wet hands.** Sinhala body text is 18 px with a 1.75 line height, and the step text is 24 px. Next, Back, the mic and the keyboard button are 56 to 64 px, in the bottom half for the thumb.
 4. **One focal point.** One filled green control per screen. Secondary actions are outlined (1.5 px, `--border-control`).
-5. **It works without JavaScript.** Every play control is a link to the MP3, and the whole recipe, every step included, is readable with scripts off. JavaScript adds cook mode, timers, ticks and questions.
+5. **It works without JavaScript.** Every play control is a link to the MP3, and the whole recipe, every step included, is readable with scripts off. JavaScript adds cook mode, timers, ticks, seek bars and questions.
 6. **Nothing moves the layout.** Labels that change reserve their width, fonts use `font-display: swap`, and pictures have a fixed aspect ratio with a placeholder behind them.
+7. **Never leave someone wondering where they are.** In-page links glide (instantly under reduced motion), the place you land on glows soft green for a moment and takes focus, and there is always a way back: "උඩටම යන්න" on the chef's page, "All recipes" in words on the sender's.
 
 ## 3. Tokens
 
@@ -76,7 +77,7 @@ Sinhala lines run at 1.7 to 1.75 because the vowel signs above and below need ro
 * **Space:** 4, 8, 12, 16, 20, 24, 32, 40, 48, 64 and 80 px. The page gutter is 16 px on phones and 32 px from 600 px up. The chef's page is at most 40 rem wide.
 * **Controls:** 24, 32, 40, 48, 56 and 64 px.
 * **Corners:** 8 px inside a sheet, 24 px for sheets and tiles, 32 px for big panels, round for controls.
-* **Motion:** `--ease-out: cubic-bezier(.2, .8, .2, 1)` with 120, 200 and 320 ms. The new step slides in from the side you're moving towards, the answer sheet rises from the ask bar, and the timer icon shakes when time is up. Under `prefers-reduced-motion` the slide, shake and spinners stop.
+* **Motion:** `--ease-out: cubic-bezier(.2, .8, .2, 1)` with 120, 200 and 320 ms. The new step slides in from the side you're moving towards, the answer sheet rises from the ask bar, and the timer icon shakes when time is up. In-page links scroll smoothly (`scroll-behavior` on `html`), and the heading or step you land on fades from soft green over 1.6 s once scrolling stops. Under `prefers-reduced-motion` the slide, shake, spinners and smooth scrolling stop; the landing glow is a colour fade and stays.
 
 ## 4. Components
 
@@ -89,12 +90,15 @@ Sinhala lines run at 1.7 to 1.75 because the vowel signs above and below need ro
 | **Stages** (`.stages`, `.stage`) | progress | Five rows: a soft green circle with a check when done, a ring with a spinner for the current one, an empty ring for the rest. |
 | **Review header** (`.r-head`, `.send-row`) | review | The video picture, both titles, made-in time, checks and cost, then the one green button "Send to the chef" (WhatsApp), an outlined "Copy link" and "See the chef's page". |
 | **Review sections** (`.gsec`) | review | Ingredients, steps, tips, what the video didn't say, the chef's questions and how it was made, each a row that opens in place. Ingredients and steps show what the tool understood next to what the chef reads; on a phone the EN and SI labels hang in their own column. |
-| **Bento** (`.bento`, `.tile`) | chef top | The green lead tile plays the ingredients clip; the white tile jumps to cook mode and shows the number of steps. |
+| **Bento** (`.bento`, `.tile`) | chef top | The green lead tile plays the ingredients clip (its link covers the tile) and carries that clip's seek bar where the progress line used to be; the white tile glides to cook mode and shows the number of steps. |
 | **Ingredient row** (`.ings`, `.ing`, `.check`) | chef | A round checkbox, the name, the amount, then the note and the substitute ("නැත්නම් …") in a quiet fill. Ticked rows are struck through and the tally shows "2 / 16". |
-| **Step** (`.step`, `.step-no`, `.step-bar`, `.cue`) | chef cook mode | The number in a black circle, "පියවර 12න් 2" and the time, a progress line, the step at 24 px, "බලාගන්න" (what to look for), then the green play button and the timer. |
+| **Step** (`.step`, `.step-no`, `.step-bar`, `.cue`) | chef cook mode | The number in a black circle, "පියවර 12න් 2" and the time, a progress line, the step at 24 px, "බලාගන්න" (what to look for), then the green play button, its seek bar and the timer. Next or Back pressed low on a long step scrolls the new step's start into view; a jump from "සියලුම පියවර" or a timer chip glides to the step, lights it and moves focus to it. |
 | **Timer** (`.timer`, `.dock`) | steps with a duration | An outlined pill; running, it shows the time left in Instrument Serif digits. Timers keep running between steps and through a reload; other steps' timers sit as chips above the ask bar. |
 | **Ask bar** (`.askbar`, `.mic`, `.square`, `.ask-form`) | chef, floating at the bottom | A white pill: keyboard button, "ප්‍රශ්නයක් අහන්න / කතා කරන්න, නැත්නම් ලියන්න", and a black mic. Recording shows a cancel button, level bars, a clock and a green send button. |
-| **Answer sheet** (`.sheet[data-sheet]`) | above the ask bar | The question, then the wait line, then the answer and its play button. Every answer is also kept in "ඔබේ ප්‍රශ්න" lower on the page. |
+| **Answer sheet** (`.sheet[data-sheet]`) | above the ask bar | The question, then the wait line, then the answer, its play button and seek bar. Every answer is also kept in "ඔබේ ප්‍රශ්න" lower on the page; the two seek bars move together. |
+| **Seek bar** (`.seek`, `.seek-in`, `.seek-t`) | under every clip: lead tile, each step, the whole recipe, answers, review steps | A native range input: a 6 px `--accent-track` line filled with `--accent` up to a 24 px `--accent` dot, whose clear border makes a 44 px hit area. Elapsed time on the left, the clip's length on the right (read from the MP3 header by `ui.mp3_seconds`, so it shows before anything loads). Dragging seeks live (at most every 150 ms); letting go of a clip that isn't playing plays it from there; a clip that isn't loaded yet starts where its bar was put. Arrows move 5 s. Screen readers hear "තත්පර 12, මුළු විනාඩි 1 තත්පර 5" / "12 s of 1 min 5 s". `static/seek.js` drives it; hidden without JavaScript, where the play link opens the phone's own player. |
+| **To the top** (`.to-top`) | chef | "↑ උඩටම යන්න". A plain link at the end of the page without JavaScript; with it, a pill that floats at the top right of the content column once the tiles have scrolled away. Sections land 48 px down (`scroll-margin-top`) so their heading clears it. |
+| **Back** (`.btn-back`, `.page-end`) | progress, review | "← All recipes" in words at the top (it used to be an icon alone), and "Back to top" and "All recipes" at the end of the review page. |
 
 Icons are one inline SVG sprite per page (`ui.sprite()`): Lucide line icons, plus the WhatsApp and YouTube marks from Simple Icons. The pot artwork and its sketchy-line filters come from `ui.pot_art()` and `ui.doodles()`.
 
@@ -107,7 +111,8 @@ Checked on 29 Nov 2026 against a local run with fixture recipes (the five test v
 * **No JavaScript:** the chef's page shows all 12 steps with 14 working audio links, and hides the ask bar.
 * **Reflow:** no horizontal scroll at 320, 360 or 390 px on any page, with every review section open.
 * **Contrast:** the pairs in the table above, measured in both themes.
-* **Tests:** `python3 -m pytest -q tests` passes (46 tests).
+* **Tests:** `python3 -m pytest -q tests` passes (46 tests at the time; 53 now).
+* **Seek bars and navigation (checked later, 29 Nov 2026):** in Chromium at 375 px light and dark and at 1280 px: dragging the ingredients, step and answer bars, letting go on an idle answer (it plays from there), Next playing the next step while the previous bar resets, pause and resume on the review page, the step-by-step tile, a jump from "සියලුම පියවර", and "උඩටම යන්න". Clip lengths match `ffprobe` to the millisecond.
 
 ### Page weight (cold cache, bytes on the wire, 390 px, without audio or thumbnails)
 
@@ -151,6 +156,9 @@ New with this look:
 | Servings | 3 දෙනෙකුට | For 3 people |
 | Ask bar | ප්‍රශ්නයක් අහන්න · කතා කරන්න, නැත්නම් ලියන්න | Ask a question · Speak, or type |
 | All steps | සියලුම පියවර | All the steps |
+| Floating button | උඩටම යන්න | Go right to the top |
+| Seek bar label (screen readers) | පියවර 3: ඉස්සරහට හෝ පස්සට යන්න | Step 3: go forward or back |
+| Seek bar position (screen readers) | තත්පර 12, මුළු විනාඩි 1 තත්පර 5 | 12 seconds, of 1 minute 5 seconds in all |
 
 Unchanged from before: "ලෑස්ති කරගත්ත ඒවා ලකුණු කරන්න." (tick what you've got ready), "නැත්නම්" (or else), "පියවර 12න් 2" (step 2 of 12), "බලාගන්න" (watch for).
 

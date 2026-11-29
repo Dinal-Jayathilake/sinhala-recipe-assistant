@@ -1,6 +1,7 @@
-/* The chef's page: step audio, cook mode, timers, ingredient ticks, and the Q&A display.
+/* The chef's page: step audio, cook mode, timers, ingredient ticks, moving around the page, and the Q&A display.
  * Questions themselves (mic, upload, answer audio) live in ask.js; this file only listens to its events
- * (ask:state / ask:question / ask:answer / ask:failed / ask:audio) and renders them. See docs/visual-design.md.
+ * (ask:state / ask:question / ask:answer / ask:failed / ask:audio) and renders them. Seek bars are driven by seek.js;
+ * this file tells it which clip each player holds and how to start one. See docs/visual-design.md.
  */
 (function () {
   'use strict';
@@ -56,7 +57,6 @@
     var lbl = $('.lbl[data-lbl-on]', btn);
     if (lbl) lbl.textContent = state === 'playing' || state === 'loading' ? lbl.dataset.lblOn : lbl.dataset.lbl;
     else btn.setAttribute('aria-pressed', state === 'playing' || state === 'loading' ? 'true' : 'false');
-    if (state === 'idle') { var m = $('.meter', btn); if (m) m.style.setProperty('--p', 0); }
   }
 
   function playClip(btn) {
@@ -83,10 +83,65 @@
       }
     });
     on(player, 'error', function () { setPlay(current, 'idle'); });
-    on(player, 'timeupdate', function () {
-      if (!current || !player.duration) return;
-      var m = $('.meter', current); if (m) m.style.setProperty('--p', (player.currentTime / player.duration).toFixed(3));
+  }
+
+  // ---------- seek bars (seek.js): which clip each player holds, and how to start one ----------
+  var Seek = window.Seek;
+  if (Seek) {
+    if (player) Seek.attach(player, function () { return player.dataset.src || null; });
+    if (window.Ask && window.Ask.media) Seek.attach(window.Ask.media, window.Ask.key);
+    Seek.play = function (key) {
+      var b = key.indexOf('qa:') === 0 ? $('[data-answer="' + key.slice(3) + '"]') : $('[data-play][href="' + key + '"]');
+      if (b) b.click();
+    };
+  }
+  function seekHtml(id) { return Seek ? Seek.html('qa:' + id, 'උත්තරය: ඉස්සරහට හෝ පස්සට යන්න') : ''; }
+
+  // ---------- moving around the page: glide there, show where you landed, offer a way back ----------
+  function smooth() { return reduce.matches ? 'auto' : 'smooth'; }
+  // Briefly light up what you landed on and move focus there, so a jump never leaves you wondering where you are.
+  function land(el, focusEl) {
+    if (!el) return;
+    var f = focusEl || $('h1, h2', el) || el;
+    if (!f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1');
+    try { f.focus({ preventScroll: true }); } catch (err) { f.focus(); }
+    afterScroll(function () {        // glow once the glide has stopped, so it is seen
+      el.classList.remove('is-landed');
+      void el.offsetWidth;          // restart the fade when you land on the same place twice
+      el.classList.add('is-landed');
+      clearTimeout(el._landed);
+      el._landed = setTimeout(function () { el.classList.remove('is-landed'); }, 1600);
     });
+  }
+  // runs fn when the page stops scrolling (or at once if it isn't scrolling)
+  function afterScroll(fn) {
+    var t = null, done = false, moved = false, ends = 'onscrollend' in window;
+    function go() {
+      if (done) return; done = true; clearTimeout(t);
+      window.removeEventListener('scroll', onScroll); window.removeEventListener('scrollend', go);
+      fn();
+    }
+    function onScroll() { moved = true; if (!ends) { clearTimeout(t); t = setTimeout(go, 150); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    if (ends) window.addEventListener('scrollend', go);
+    setTimeout(function () { if (!moved) go(); }, 150);   // already there: nothing to wait for
+    setTimeout(go, 2000);                                  // never wait for ever
+  }
+  // links to a place on this page (the step-by-step tile, "to the top"): the browser glides there (app.css)
+  on(doc, 'click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    var t = doc.getElementById(a.getAttribute('href').slice(1));
+    if (t) setTimeout(function () { land(t); }, 0);
+  });
+  // "to the top": floats at the top of the screen once the tiles have scrolled away
+  var toTop = $('[data-to-top]'), topMark = $('.bento') || $('.c-head');
+  if (toTop && topMark && window.IntersectionObserver) {
+    toTop.classList.add('is-float');
+    new IntersectionObserver(function (es) {
+      var en = es[es.length - 1];
+      toTop.classList.toggle('is-shown', !en.isIntersecting && en.boundingClientRect.top < 0);
+    }).observe(topMark);
   }
   on(doc, 'click', function (e) {
     var b = e.target.closest && e.target.closest('[data-play]');
@@ -121,7 +176,15 @@
     jumps.forEach(function (b, j) { if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     if (status && opts.announce) status.textContent = 'පියවර ' + (i + 1) + ' / ' + steps.length;
     store.set('step', i);
-    if (opts.scroll) $('#cook').scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+    var cook = $('#cook');
+    if (opts.scroll) {
+      // from the list of all steps or a timer chip: glide up to the step, light it up and put focus on it
+      cook.scrollIntoView({ behavior: smooth(), block: 'start' });
+      land(steps[i], steps[i]);
+    } else if (opts.announce && steps[i].getBoundingClientRect().top < 0) {
+      // Next or Back pressed low on a long step: bring the new step's start into view, not its middle
+      cook.scrollIntoView({ behavior: smooth(), block: 'start' });
+    }
     renderDock();
   }
   function stepAudio(i) { return steps[i] && $('[data-step-audio]', steps[i]); }
@@ -304,7 +367,7 @@
   function answerButton(id, url) {
     return '<a class="play play-quiet" href="' + esc(url) + '" role="button" aria-pressed="false" data-answer="' + esc(id) + '">' +
       '<span class="disc" aria-hidden="true">' + iconSvg('play', 'i-play') + iconSvg('pause', 'i-pause') + iconSvg('spinner', 'i-spinner') +
-      '</span><span class="lbl">' + WAIT.listen + '</span></a>';
+      '</span><span class="lbl">' + WAIT.listen + '</span></a>' + seekHtml(id);
   }
   function setQuestionLine(q) {
     var words = q.heard || q.text;
@@ -345,6 +408,7 @@
       : '<p class="wait-line">' + iconSvg('spinner') + '<span>' + WAIT.find + '</span></p>';
     c.innerHTML = '<p class="qa-ask">' + iconSvg(q.byVoice ? 'mic' : 'keyboard') + '<span>' + esc(q.heard || q.text || WAIT.you) + '</span></p>' +
       '<div class="qa-ans">' + body + '</div>';
+    if (q.id != null && Seek) Seek.refresh('qa:' + q.id);
   }
 
   on(doc, 'ask:question', function (e) {
@@ -369,6 +433,7 @@
       setQuestionLine(q);
       sheetA.innerHTML = '<p class="answer-text">' + esc(q.answer) + '</p>' + answerButton(q.id, q.audio) +
         '<p class="voice-note" data-voice-note hidden></p>';
+      if (Seek) Seek.refresh('qa:' + q.id);
       openSheet();
     }
   });

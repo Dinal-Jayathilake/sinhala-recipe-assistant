@@ -6,7 +6,7 @@
 {% if not r %}
 {# ---------------- in progress / failed ---------------- #}
 <div class="narrow progress-page">
-  <div class="bar"><a href="/" class="round" aria-label="All recipes">{{ icon('arrow-left') }}</a><span class="bar-t">YouTube video</span><span class="bar-gap"></span></div>
+  <nav class="bar" aria-label="Back"><a href="/" class="btn btn-line btn-back">{{ icon('arrow-left') }}<span>All recipes</span></a></nav>
   {% if st.state == 'error' %}
   <section class="panel is-error" aria-labelledby="d-title">
     <div class="hi md"><h1 id="d-title">Couldn't make this one</h1></div>
@@ -71,7 +71,7 @@
 {% set si = r.sinhala %}{% set en = r.english %}
 {% set n_est = en.ingredients|selectattr('source', 'equalto', 'estimated')|list|length %}
 <div class="review">
-  <div class="bar"><a href="/" class="round" aria-label="All recipes">{{ icon('arrow-left') }}</a><span class="bar-gap"></span></div>
+  <nav class="bar" aria-label="Back"><a href="/" class="btn btn-line btn-back">{{ icon('arrow-left') }}<span>All recipes</span></a></nav>
   <header class="r-head">
     <span class="thumb cover" aria-hidden="true"><span class="thumb-img" style="background-image:url(https://i.ytimg.com/vi/{{ r.video_id }}/hqdefault.jpg)"></span></span>
     <div class="r-head-text">
@@ -137,9 +137,11 @@
             <div class="si-side" lang="si">
               <div><span class="lang">SI</span>{{ t.text_si }}</div>
               {% if r.audio and r.audio.steps and r.audio.steps[t.n|string] %}
-              <a class="mini-play" href="/r/{{ token }}/a/{{ r.audio.steps[t.n|string] }}" data-play aria-label="Play step {{ t.n }} in Sinhala">
+              {% set clip = r.audio.steps[t.n|string] %}
+              <a class="mini-play" href="/r/{{ token }}/a/{{ clip }}" data-play aria-label="Play step {{ t.n }} in Sinhala">
                 <span class="disc">{{ icon('play', 'i-play') }}{{ icon('pause', 'i-pause') }}</span><span lang="en">Play</span>
               </a>
+              <div class="seek-wrap" lang="en">{{ seek_bar('/r/' ~ token ~ '/a/' ~ clip, 'Step ' ~ t.n ~ ' in Sinhala, position', clip_seconds(token, clip)) }}</div>
               {% endif %}
             </div>
           </div>
@@ -224,8 +226,13 @@
       </div>
     </details>
   </div>
+
+  <nav class="page-end" aria-label="More">
+    <a class="text-link" href="#main">{{ icon('arrow-up') }}<span>Back to top</span></a>
+    <a class="text-link" href="/">{{ icon('arrow-left') }}<span>All recipes</span></a>
+  </nav>
 </div>
 <audio id="player" preload="none"></audio>
 {% endif %}
 {% endblock %}
-{% block scripts %}<script src="{{ asset('/static/sender.js') }}" defer></script>{% endblock %}
+{% block scripts %}{% if r %}<script src="{{ asset('/static/seek.js') }}" defer></script>{% endif %}<script src="{{ asset('/static/sender.js') }}" defer></script>{% endblock %}

@@ -103,7 +103,7 @@ _SOLID = {"play", "pause"}  # outline shapes that read better filled at button s
 
 CHEF_ICONS = ("play", "pause", "mic", "keyboard", "send", "x", "check", "clock", "timer", "users", "arrow-left",
               "arrow-right", "external", "bulb", "spinner", "flame", "list", "list-ordered", "question", "alert",
-              "wifi-off", "youtube", "pot", "eye", "sun", "moon")
+              "wifi-off", "youtube", "pot", "eye", "sun", "moon", "arrow-up")
 SENDER_ICONS = ("play", "pause", "check", "arrow-left", "arrow-right", "external", "copy", "refresh", "alert",
               "spinner", "circle-check", "circle-x", "lock", "mic", "keyboard", "whatsapp", "youtube", "clock",
               "users", "x", "pot", "question", "bulb", "timer", "eye", "link", "arrow-up", "chevron-right", "receipt", "sun", "moon")
@@ -174,6 +174,86 @@ def doodles() -> Markup:
 def pot_art(cls: str = "") -> Markup:
     return Markup(f'<svg class="pot-art {escape(cls)}" viewBox="0 0 360 260" aria-hidden="true" focusable="false">'
                   '<use href="#d-pot"/></svg>')
+
+
+# ---------- audio clips: length and seek bar ----------
+# The seek bar under each clip shows its length before anything has loaded (the players use preload="none"), so
+# the length is read from the MP3 itself: the Xing/Info frame count when there is one, else size over bitrate.
+_BR = {1: (0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320),
+       2: (0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160)}
+_SR = {3: (44100, 48000, 32000), 2: (22050, 24000, 16000), 0: (11025, 12000, 8000)}  # by the header's version bits
+_lengths: dict[tuple, float | None] = {}
+
+
+def mp3_seconds(path) -> float | None:
+    """Length of an MP3 (MPEG audio layer III) in seconds, or None when it can't be read."""
+    p = Path(path)
+    try:
+        st = p.stat()
+    except OSError:
+        return None
+    key = (str(p), st.st_mtime_ns, st.st_size)
+    if key not in _lengths:
+        _lengths[key] = _read_mp3_seconds(p, st.st_size)
+    return _lengths[key]
+
+
+def _read_mp3_seconds(p: Path, size: int) -> float | None:
+    try:
+        with p.open("rb") as f:
+            head = f.read(10)
+            start = 0
+            if head[:3] == b"ID3" and len(head) == 10:
+                start = 10 + ((head[6] & 0x7F) << 21 | (head[7] & 0x7F) << 14 | (head[8] & 0x7F) << 7 | (head[9] & 0x7F))
+                if head[5] & 0x10:
+                    start += 10
+            f.seek(start)
+            b = f.read(8192)
+    except OSError:
+        return None
+    for i in range(len(b) - 4):
+        if b[i] != 0xFF or b[i + 1] & 0xE0 != 0xE0:
+            continue
+        ver, layer = (b[i + 1] >> 3) & 3, (b[i + 1] >> 1) & 3
+        bri, sri = b[i + 2] >> 4, (b[i + 2] >> 2) & 3
+        if ver == 1 or layer != 1 or bri in (0, 15) or sri == 3:
+            continue
+        rate = _SR[ver][sri]
+        spf = 1152 if ver == 3 else 576
+        mono = (b[i + 3] >> 6) == 3
+        x = i + 4 + ((17 if mono else 32) if ver == 3 else (9 if mono else 17))
+        if b[x:x + 4] in (b"Xing", b"Info") and int.from_bytes(b[x + 4:x + 8], "big") & 1:
+            frames = int.from_bytes(b[x + 8:x + 12], "big")
+            if frames:
+                return frames * spf / rate
+        kbps = _BR[1 if ver == 3 else 2][bri]
+        return (size - start - i) * 8 / (kbps * 1000)
+    return None
+
+
+def clip_seconds(token: str, name: str) -> float | None:
+    """Length of a recipe's clip ('step-3.mp3', 'step-3.mp3?v=17…', 'qa-2.mp3'); None if it isn't there (yet)."""
+    try:
+        return mp3_seconds(store.rdir(token) / "audio" / name.split("?")[0])
+    except ValueError:
+        return None
+
+
+def _mmss(s) -> str:
+    s = int(round(s))
+    return f"{s // 60}:{s % 60:02d}"
+
+
+def seek_bar(key: str, label: str, seconds=None) -> Markup:
+    """A seek bar for one clip: a range input plus elapsed and total time. `key` ties it to its clip (the clip's
+    URL, or 'qa:<id>' for an answer); static/seek.js drives it. Hidden without JavaScript (app.css), where the play
+    link opens the MP3 in the phone's own player instead. seek.js builds the same markup for new answers."""
+    dur = f"{seconds:.2f}" if seconds else "0"
+    total = _mmss(seconds) if seconds else "–:––"
+    return Markup(f'<div class="seek" data-seek="{escape(key)}" data-dur="{dur}">'
+                  f'<input class="seek-in" type="range" min="0" max="{dur}" step="any" value="0" aria-label="{escape(label)}">'
+                  f'<span class="seek-t" aria-hidden="true"><span data-seek-at>0:00</span><span data-seek-len>{total}</span></span>'
+                  '</div>')
 
 
 # ---------- assets ----------
@@ -303,7 +383,7 @@ def install(app, tpl) -> None:
     env = tpl.env
     env.filters.update(ago=ago, elapsed=elapsed, seconds_en=seconds_en, minutes_en=minutes_en, minutes_si=minutes_si,
                        usd=usd)
-    env.globals.update(icon=icon, sprite=sprite, theme_toggle=theme_toggle, doodles=doodles, pot_art=pot_art, asset=asset, font=font,
+    env.globals.update(icon=icon, sprite=sprite, seek_bar=seek_bar, clip_seconds=clip_seconds, theme_toggle=theme_toggle, doodles=doodles, pot_art=pot_art, asset=asset, font=font,
                        video_id_for=video_id_for,
                        state_label=lambda s: STATE_LABELS.get(s, s or "Unknown"),
                        CHEF_ICONS=CHEF_ICONS, SENDER_ICONS=SENDER_ICONS)

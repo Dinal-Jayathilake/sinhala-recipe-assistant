@@ -1,4 +1,5 @@
-/* The sender's side: live progress, copy link, play a step, confirm a re-make, show password. Plain JS, no deps. */
+/* The sender's side: live progress, copy link, play a step (with its seek bar, seek.js), confirm a re-make, show
+   password. Plain JS, no deps. */
 (function () {
   'use strict';
   var doc = document;
@@ -70,10 +71,15 @@
       e.preventDefault();
       if (current === b && !player.paused) { player.pause(); return; }
       paint(current, false); current = b;
-      player.src = b.getAttribute('href');
+      var src = b.getAttribute('href');
+      if (player.getAttribute('src') !== src) player.src = src;   // the same clip again resumes where it was
       var p = player.play(); if (p && p.catch) p.catch(function () { paint(b, false); });
       paint(b, true);
     });
+    if (window.Seek) {
+      Seek.attach(player, function () { return player.getAttribute('src'); });
+      Seek.play = function (key) { var b = $('[data-play][href="' + key + '"]'); if (b) b.click(); };
+    }
     doc.addEventListener('keydown', function (e) {   // a link acting as a button also answers to Space
       if (e.key === ' ' && e.target.matches && e.target.matches('a[role=button]')) { e.preventDefault(); e.target.click(); }
     });

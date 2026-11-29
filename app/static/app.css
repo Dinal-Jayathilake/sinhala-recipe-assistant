@@ -102,6 +102,8 @@
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* In-page links (the step-by-step tile, "to the top", skip links) glide instead of jumping. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background-color: var(--bg); background-image: var(--grain-faint); color: var(--text); font: 500 var(--fs-md)/1.5 var(--f-en); -webkit-font-smoothing: antialiased; }
 img, svg { display: block; }
 button, input, textarea { font: inherit; color: inherit; }
@@ -179,7 +181,6 @@ details > summary::-webkit-details-marker { display: none; }
   .btn-go:hover:not(:disabled) { background-color: var(--accent-hover); }
   .btn-line:hover:not(:disabled) { background-color: var(--surface-2); }
 }
-.round { width: var(--ctl-lg); height: var(--ctl-lg); border-radius: 50%; display: grid; place-items: center; flex: none; background-color: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--border-control); text-decoration: none; }
 .text-link { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--ctl-lg); font-weight: 700; color: var(--text); text-decoration: underline; }
 .text-link .i { width: 16px; height: 16px; }
 
@@ -254,15 +255,30 @@ details > summary::-webkit-details-marker { display: none; }
 .play.is-loading .disc .i-spinner { opacity: 1; transform: none; animation: spin 900ms linear infinite; }
 .play.is-playing .disc, .play.is-paused .disc, .play.is-loading .disc { background-color: var(--accent-subtle); color: var(--accent-text); box-shadow: none; }
 .play .lbl { font-weight: 700; }
-.play .meter { position: absolute; left: 60px; right: 0; bottom: 2px; height: 4px; border-radius: 2px; background-color: var(--accent-track); overflow: hidden; opacity: 0; transition: opacity var(--d2) ease; }
-.play .meter::after { content: ""; position: absolute; inset: 0; background-color: var(--accent); transform-origin: left; transform: scaleX(var(--p, 0)); }
-.play.is-playing .meter, .play.is-paused .meter, .play.is-loading .meter { opacity: 1; }
 .play-quiet { min-height: var(--ctl-md); font-size: var(--fs-sm); }
 .play-quiet .disc { width: var(--ctl-md); height: var(--ctl-md); }
 .play-quiet .disc .i { width: 16px; height: 16px; }
-.play-quiet .meter { left: 52px; }
 .play.is-attn .disc { box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--danger-text); }
 
+/* the seek bar under a clip: drag to any point, elapsed time on the left, the whole length on the right.
+   The thumb's hit area is 44 px square (a 24 px dot inside a clear border), so a thumb can take it. The fill runs
+   to the dot's centre: the dot travels from 22 px in to 22 px short of each end. Needs JavaScript (seek.js);
+   without it the play link opens the MP3 in the phone's own player, which has its own bar. */
+.seek { position: relative; display: grid; width: 100%; min-width: 0; justify-self: stretch; }
+.seek-in { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; padding: 0; background: transparent; cursor: pointer; border-radius: var(--pill);
+  --fill: calc(22px + (100% - 44px) * var(--p, 0)); }
+.seek-in:focus-visible { outline: 2px solid var(--focus); outline-offset: 0; }
+.seek-in::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--fill), var(--accent-track) var(--fill)); }
+.seek-in::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: 44px; height: 44px; margin-top: -19px; border: 10px solid transparent; border-radius: 50%; background: var(--accent) padding-box; }
+.seek-in::-moz-range-track { height: 6px; border-radius: 3px; background-color: var(--accent-track); }
+.seek-in::-moz-range-progress { height: 6px; border-radius: 3px; background-color: var(--accent); }
+.seek-in::-moz-range-thumb { box-sizing: border-box; width: 44px; height: 44px; border: 10px solid transparent; border-radius: 50%; background: var(--accent) padding-box; }
+.seek-in:active::-webkit-slider-thumb { background-color: var(--accent-hover); }
+.seek-in:active::-moz-range-thumb { background-color: var(--accent-hover); }
+.seek-t { display: flex; justify-content: space-between; gap: var(--sp-2); margin-top: -8px; padding: 0 10px; font: 600 var(--fs-xs)/1.3 var(--f-en); color: var(--text-2); font-variant-numeric: tabular-nums; pointer-events: none; }
+.side-chef .seek-t { font-size: var(--fs-sm); }
+.qa-ans .seek, .sheet-a .seek { margin-top: calc(-1 * var(--sp-2)); }   /* sit close under the play button */
+.no-js .seek { display: none !important; }
 /* ================= the sender's side (English) ================= */
 .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
 .narrow { max-width: 34rem; }
@@ -297,11 +313,12 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 .empty { margin-top: var(--sp-3); padding: var(--sp-5) var(--sp-4); border-radius: var(--r-card); background-color: var(--surface); color: var(--text-2); }
 .empty strong { color: var(--text); }
 
-/* the bar at the top of a recipe: back, title */
+/* the bar at the top of a recipe: back to the list, in words */
 .bar { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--ctl-lg); }
-.bar-t { flex: 1; text-align: center; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-gap { width: var(--ctl-lg); flex: none; }
-.review .bar .bar-gap { flex: 1; }
+.btn-back { padding: 0 var(--sp-5) 0 var(--sp-4); }
+/* the end of the review page: back to the top, back to the list */
+.page-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-2) var(--sp-4); }
+.gsec { scroll-margin-top: var(--sp-4); }
 
 /* progress and error */
 .progress-page { display: grid; gap: var(--sp-4); }
@@ -375,6 +392,7 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 .chips .tag { margin-left: 0; }
 .sub { display: block; margin-top: var(--sp-2); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-in); background-color: var(--surface-2); font-size: var(--fs-sm); line-height: 1.6; color: var(--text); }
 .si-side { display: grid; gap: var(--sp-2); justify-items: start; }
+.si-side .seek-wrap { justify-self: stretch; max-width: 24rem; margin-top: calc(-1 * var(--sp-2)); }
 .mini-play { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--ctl-md); color: var(--text); font-size: var(--fs-sm); font-weight: 700; text-decoration: none; }
 .mini-play .disc { position: relative; width: var(--ctl-sm); height: var(--ctl-sm); display: grid; place-items: center; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--border-control); }
 .mini-play .disc .i { position: absolute; width: 14px; height: 14px; }
@@ -421,13 +439,18 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 .tile .icn { width: var(--ctl-xl); height: var(--ctl-xl); border-radius: 50%; background-color: var(--surface-2); display: grid; place-items: center; }
 .tile .icn .i { width: 24px; height: 24px; }
 .tile-go { background-color: var(--accent-subtle); }
+.tile-go .play-lead { position: static; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-3); }
+.tile-go .play-lead::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }   /* the whole tile plays */
+.tile-go .play-lead:focus-visible { outline: none; }
+.tile-go:has(.play-lead:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+.tile-go .seek { z-index: 1; align-self: stretch; margin: calc(-1 * var(--sp-2)) calc(-1 * var(--sp-2)) calc(-1 * var(--sp-2)); width: auto; }
 .tile-go .disc { width: var(--ctl-xl); height: var(--ctl-xl); background-color: var(--accent); color: var(--on-accent); box-shadow: none; }
 .tile-go .disc .i { width: 24px; height: 24px; }
-.tile-go.is-playing .disc, .tile-go.is-paused .disc, .tile-go.is-loading .disc { background-color: var(--accent); color: var(--on-accent); }
-.tile-go .meter { position: static; align-self: stretch; height: 4px; opacity: 1; }
+.tile-go .play.is-playing .disc, .tile-go .play.is-paused .disc, .tile-go .play.is-loading .disc { background-color: var(--accent); color: var(--on-accent); }
 .tile-go .sub { color: var(--text-2); }
 
-.c-sec { display: grid; gap: var(--sp-3); padding-top: var(--sp-4); scroll-margin-top: var(--sp-5); }
+.c-sec { display: grid; gap: var(--sp-3); padding-top: var(--sp-4); scroll-margin-top: var(--sp-12); }   /* heading clears "to the top" */
+.c-head { scroll-margin-top: var(--sp-6); }   /* "to the top" lands at the very top of the page */
 .c-sec .list-h h2 { font-family: var(--f-si-title); font-size: var(--fs-2xl); font-weight: 700; line-height: 1.5; }
 .sec-note { margin-top: calc(-1 * var(--sp-2)); font-size: var(--fs-sm); color: var(--text-2); }
 .tally { display: inline-flex; align-items: center; gap: 6px; font: 700 var(--fs-sm)/1 var(--f-en); color: var(--text-2); font-variant-numeric: tabular-nums; }
@@ -475,7 +498,7 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 .step-tools .play .disc .i { width: 24px; height: 24px; }
 .step-tools .play.is-playing .disc, .step-tools .play.is-paused .disc, .step-tools .play.is-loading .disc { background-color: var(--accent); color: var(--on-accent); }
 .step-tools .play .lbl { font-size: var(--fs-lg); }
-.step-tools .play .meter { left: 76px; }
+.step-tools .seek { flex: 1 1 100%; margin-top: calc(-1 * var(--sp-2)); }
 .timer { display: inline-flex; align-items: center; gap: var(--sp-3); height: var(--ctl-xl); padding: 0 var(--sp-5) 0 var(--sp-1); border-radius: var(--pill); background-color: var(--surface); box-shadow: inset 0 0 0 1.5px var(--border-control); color: var(--text); touch-action: manipulation; }
 .t-ring { width: var(--ctl-lg); height: var(--ctl-lg); flex: none; display: grid; place-items: center; border-radius: 50%; background-color: var(--surface-2); }
 .t-ring .i { width: 22px; height: 22px; }
@@ -501,11 +524,25 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 .all-row[aria-current="step"] { background-color: var(--surface-2); }
 .all-row[aria-current="step"] .all-n { color: var(--text); }
 .no-js .all-row { cursor: default; }
-#all-steps .play { justify-self: start; }
+.clip { display: grid; justify-items: start; }
 .tips { display: grid; gap: var(--sp-3); }
 .tips li { position: relative; padding-left: var(--sp-5); font-size: var(--fs-md); }
 .tips li::before { content: ""; position: absolute; left: 2px; top: .75em; width: 8px; height: 8px; border-radius: 50%; background-color: var(--border-strong); }
 .c-wrap > .video-row { padding-top: var(--sp-2); }
+
+/* where you landed after a jump: the heading (or the step) glows soft green for a moment, then fades */
+.c-sec.is-landed > .list-h h2, .no-js .c-sec:target > .list-h h2, .step.is-landed .step-head { animation: landed 1.6s ease-out; }
+.c-sec .list-h h2 { border-radius: var(--r-in); }
+.step-head { border-radius: var(--pill); }
+[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
+
+/* "to the top": a plain link at the end of the page; with JavaScript it floats at the top once you have scrolled
+   past the tiles, beside the content column, away from the ask bar and timers at the bottom */
+.to-top { justify-self: center; display: inline-flex; align-items: center; gap: var(--sp-2); min-height: var(--ctl-lg); padding: 0 var(--sp-5) 0 var(--sp-4); border-radius: var(--pill); background-color: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--border-control); font-weight: 700; font-size: var(--fs-md); line-height: 1.3; text-decoration: none; touch-action: manipulation; }
+.to-top .i { width: 20px; height: 20px; }
+.to-top.is-float { position: fixed; z-index: 30; top: calc(var(--sp-3) + env(safe-area-inset-top)); right: max(var(--gutter), calc((100% - 40rem) / 2 + var(--gutter))); box-shadow: var(--float), inset 0 0 0 1.5px var(--border-control); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity var(--d2) ease, transform var(--d2) var(--ease-out), visibility 0s linear var(--d2); }
+.to-top.is-float.is-shown { opacity: 1; visibility: visible; transform: none; transition: opacity var(--d2) ease, transform var(--d2) var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .to-top:hover { background-color: var(--surface-2); } }
 
 /* questions and answers: the question in grey, the answer on white */
 .qa-thread { display: grid; gap: var(--sp-3); }
@@ -600,6 +637,7 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 
 /* ---------- motion ---------- */
 @keyframes spin { to { transform: rotate(360deg); } }
+@keyframes landed { 0%, 40% { background-color: var(--accent-subtle); box-shadow: 0 0 0 8px var(--accent-subtle); } 100% { background-color: transparent; box-shadow: 0 0 0 8px transparent; } }
 @keyframes step-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
 @keyframes step-in-back { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
 @keyframes ring { 0%, 100% { transform: none; } 20% { transform: rotate(-12deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(4deg); } }
@@ -612,5 +650,6 @@ main.wrap > * + * { margin-top: var(--sp-4); }
   .sheet[hidden] .sheet-in { transform: none; }
   .play .disc .i { transition: opacity var(--d2) ease; transform: none !important; }
   .mic .lvl span { transition: none; }
+  .to-top.is-float { transform: none !important; }
   .btn { transition: none; }
 }

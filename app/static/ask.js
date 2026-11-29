@@ -9,6 +9,7 @@
  *   ask:audio    {id, state: "loading"|"playing"|"paused"|"ended"|"blocked"|"error"}
  * Markup hooks: <form data-ask-form> with [name=text], <button data-ask-mic>, optional <button data-ask-cancel>.
  * API: Ask.play(id[, url]) toggles an answer's voice, Ask.stopAudio(), Ask.send(text), Ask.toggleMic().
+ * Ask.media is the answer player and Ask.key() names the answer loaded in it ("qa:<id>", or null), for seek bars.
  *
  * Phones only allow sound that starts inside a tap. The answer arrives ~10 s after the tap, so the shared
  * player is "unlocked" with a silent clip during the tap itself, and the answer later plays on that same element.
@@ -262,5 +263,7 @@
   });
   document.addEventListener('visibilitychange', function () { if (document.hidden) cancelRec(); });
 
-  window.Ask = { play: toggle, stopAudio: stopAudio, send: sendText, toggleMic: toggleMic, cancel: cancelRec };
+  function key() { return currentId != null && player.src && player.src.indexOf('data:') !== 0 ? 'qa:' + currentId : null; }
+
+  window.Ask = { play: toggle, stopAudio: stopAudio, send: sendText, toggleMic: toggleMic, cancel: cancelRec, media: player, key: key };
 })();

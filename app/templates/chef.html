@@ -11,7 +11,7 @@
 {% block body %}
 {% set n_steps = si.steps|length %}
 <main class="c-wrap">
-  <header class="c-head">
+  <header class="c-head" id="top">
     <div class="c-title-row"><h1 class="c-title">{{ si.title_si }}</h1>{{ theme_toggle("එළිය හෝ අඳුරු පෙනුම මාරු කරන්න") }}</div>
     <p class="metas lg">
       {% if si.time_si %}<span>{{ icon('clock') }}<span class="vh">මුළු කාලය </span>{{ si.time_si }}</span>{% endif %}
@@ -21,9 +21,14 @@
 
   <div class="bento">
     {% if r.audio and r.audio.intro %}
-    <a class="tile tile-go play play-lead" href="/r/{{ token }}/a/{{ r.audio.intro }}" data-play>
-      {{ disc() }}<span class="lbl-wrap"><span class="lbl">අමුද්‍රව්‍ය අහන්න</span><span class="sub">මුලින්ම මේක අහලා බඩු ලෑස්ති කරගන්න</span></span><span class="meter" aria-hidden="true"></span>
-    </a>
+    {% set href = '/r/' ~ token ~ '/a/' ~ r.audio.intro %}
+    {# The link covers the whole tile (app.css); the seek bar sits on top of it, where the progress line used to be. #}
+    <div class="tile tile-go">
+      <a class="play play-lead" href="{{ href }}" data-play>
+        {{ disc() }}<span class="lbl-wrap"><span class="lbl">අමුද්‍රව්‍ය අහන්න</span><span class="sub">මුලින්ම මේක අහලා බඩු ලෑස්ති කරගන්න</span></span>
+      </a>
+      {{ seek_bar(href, 'අමුද්‍රව්‍ය: ඉස්සරහට හෝ පස්සට යන්න', clip_seconds(token, r.audio.intro)) }}
+    </div>
     {% endif %}
     <a class="tile" href="#cook"><span class="icn" aria-hidden="true">{{ icon('list-ordered') }}</span><span class="lbl-wrap"><span class="lbl">පියවරෙන් පියවර</span><span class="sub">පියවර {{ n_steps }}</span></span></a>
   </div>
@@ -82,8 +87,9 @@
             {% set clip = r.audio.steps[s.n|string] if r.audio and r.audio.steps else none %}
             {% if clip %}
             <a class="play" href="/r/{{ token }}/a/{{ clip }}" data-play data-step-audio aria-label="මේ පියවර අහන්න">
-              {{ disc() }}<span class="lbl" data-lbl="අහන්න" data-lbl-on="නවත්වන්න">අහන්න</span><span class="meter" aria-hidden="true"></span>
+              {{ disc() }}<span class="lbl" data-lbl="අහන්න" data-lbl-on="නවත්වන්න">අහන්න</span>
             </a>
+            {{ seek_bar('/r/' ~ token ~ '/a/' ~ clip, 'පියවර ' ~ s.n ~ ': ඉස්සරහට හෝ පස්සට යන්න', clip_seconds(token, clip)) }}
             {% endif %}
             {% if s.duration_minutes %}
             <button class="timer" type="button" data-timer data-min="{{ s.duration_minutes }}" data-step="{{ s.n }}">
@@ -110,9 +116,12 @@
       {% endfor %}
     </ol>
     {% if r.audio and r.audio.all %}
-    <a class="play play-quiet" href="/r/{{ token }}/a/{{ r.audio.all }}" data-play>
-      {{ disc() }}<span class="lbl">මුළු රෙසිපියම අහන්න</span><span class="meter" aria-hidden="true"></span>
-    </a>
+    <div class="clip">
+      <a class="play play-quiet" href="/r/{{ token }}/a/{{ r.audio.all }}" data-play>
+        {{ disc() }}<span class="lbl">මුළු රෙසිපියම අහන්න</span>
+      </a>
+      {{ seek_bar('/r/' ~ token ~ '/a/' ~ r.audio.all, 'මුළු රෙසිපිය: ඉස්සරහට හෝ පස්සට යන්න', clip_seconds(token, r.audio.all)) }}
+    </div>
     {% endif %}
   </section>
 
@@ -134,11 +143,16 @@
         <p class="qa-ask">{{ icon('mic' if q.by_voice else 'keyboard') }}<span>{{ q.heard_si or q.asked_text }}</span></p>
         <div class="qa-ans"><p>{{ q.answer_si }}</p>
           <a class="play play-quiet" href="/r/{{ token }}/qa/{{ q.id }}.mp3" role="button" aria-pressed="false" data-answer="{{ q.id }}"><span class="disc" aria-hidden="true">{{ icon('play', 'i-play') }}{{ icon('pause', 'i-pause') }}{{ icon('spinner', 'i-spinner') }}</span><span class="lbl">උත්තරය අහන්න</span></a>
+          {{ seek_bar('qa:' ~ q.id, 'උත්තරය: ඉස්සරහට හෝ පස්සට යන්න', clip_seconds(token, 'qa-' ~ q.id ~ '.mp3')) }}
         </div>
       </li>
       {%- endfor %}
     </ol>
   </section>
+
+  {# Without JavaScript this is a plain link at the end of the page; chef.js floats it at the top once the tiles
+     have scrolled away, so there is always a way back to the start. #}
+  <a class="to-top" href="#top" data-to-top>{{ icon('arrow-up') }}<span>උඩටම යන්න</span></a>
 </main>
 
 <div class="sheet" data-sheet hidden>
@@ -172,6 +186,7 @@
 </div>
 <audio id="player" preload="none"></audio>
 <script>window.SRA = {token: {{ token|tojson }}};</script>
+<script src="{{ asset('/static/seek.js') }}" defer></script>
 <script src="{{ asset('/static/ask.js') }}" defer></script>
 <script src="{{ asset('/static/chef.js') }}" defer></script>
 {% endblock %}
