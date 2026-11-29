@@ -22,3 +22,6 @@ Chosen option: "Automatic checks + regenerate + fallback chain".
 ### Consequences
 * Good, because the known failure modes are caught before the chef sees them.
 * Bad, because a retry adds latency and cost. We log retry rates per model to choose the default.
+
+## Update, 29 Nov 2026: words that mean another ingredient
+Testing an unseen butter chicken video, "white onion" came out as "සුදු ලූනු ගෙඩි". Word for word that is "white onion", but සුදු ලූනු is what Sri Lankans call garlic, so the cook would reach for the wrong thing. The adapt prompt now lists the words that are easy to get wrong (onions, shallots, spring onions, capsicum, coriander leaves), and a new check (`check_terms`) sends any English "onion" written as සුදු ලූනු back for a fix round. The list is short on purpose: each entry is a mistake we saw or one a Sri Lankan cook would trip on.

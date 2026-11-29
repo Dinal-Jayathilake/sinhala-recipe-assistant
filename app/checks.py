@@ -165,5 +165,22 @@ def check_numbers(r: RecipeSi, table: dict) -> list[str]:
     return out
 
 
+# English word in the ingredient -> Sinhala that means something else, and what to write instead.
+MISLEADING = [("onion", "garlic", "සුදු ලූනු", "an onion is ලොකු ලූනු (or රතු ලූනු for shallots); සුදු ලූනු means garlic")]
+
+
+def check_terms(e: Extraction, r: RecipeSi) -> list[str]:
+    """Names that would make him use the wrong ingredient (a "white onion" written as garlic)."""
+    out = []
+    names = {i.id: i.name.lower() for i in e.ingredients}
+    for i in r.ingredients:
+        en = names.get(i.id, "")
+        for word, unless, wrong, fix in MISLEADING:
+            if word in en and unless not in en and wrong in i.name_si:
+                out.append(f"ingredient {i.id} ({en}): name_si '{i.name_si}' is wrong: {fix}")
+    return out
+
+
 def run_all(e: Extraction, r: RecipeSi, table: dict) -> list[str]:
-    return (check_structure(e, r) + check_script(r) + check_speech_numbers(r) + check_numbers(r, table))
+    return (check_structure(e, r) + check_terms(e, r) + check_script(r) + check_speech_numbers(r) +
+            check_numbers(r, table))

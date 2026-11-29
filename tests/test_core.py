@@ -74,6 +74,16 @@ def test_clean_recipe_passes_all_checks():
     assert checks.run_all(e, recipe_si(), conversion_table(e)) == []
 
 
+def test_an_onion_written_as_garlic_is_caught():
+    e, r = extraction(), recipe_si()
+    e.ingredients[0].name, r.ingredients[0].name_si = "white onion", "සුදු ලූනු ගෙඩි"
+    assert any("garlic" in p for p in checks.check_terms(e, r))
+    r.ingredients[0].name_si = "ලොකු ලූනු"
+    assert checks.check_terms(e, r) == []
+    e.ingredients[0].name, r.ingredients[0].name_si = "garlic", "සුදු ලූනු"
+    assert checks.check_terms(e, r) == []
+
+
 def test_foreign_script_and_latin_words_are_caught():
     probs = checks.check_script(recipe_si(title="హమ్మస් hummus"))
     assert any("Telugu" in p for p in probs) and any("hummus" in p for p in probs)

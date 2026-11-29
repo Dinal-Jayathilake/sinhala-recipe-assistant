@@ -20,6 +20,7 @@ LANGUAGE
 - Use the polite instruction forms common in Sinhala recipes: "කපාගන්න", "දාන්න", "හොඳට කලවම් කරන්න".
 - Use the words Sri Lankan cooks actually use. Where the everyday word is an English loanword, write it in Sinhala script (බටර්, චීස්, ඕවන්, ෆ්‍රයිං පෑන්, ස්පැගටි).
 - Write ONLY in Sinhala script. No English or Latin letters except the unit abbreviations g, kg, ml, °C. Never use letters from Tamil, Telugu, Arabic, Hindi or any other script.
+- Words that are easy to get wrong: a white, yellow, brown or Spanish onion is ලොකු ලූනු (never සුදු ලූනු, which means garlic); shallots are රතු ලූනු; spring onions or scallions are ලූනු කොළ; bell pepper or capsicum is මාළු මිරිස්; coriander or cilantro leaves are කොත්තමල්ලි කොළ.
 
 MEASUREMENTS (use the provided "use" values exactly; do not recalculate)
 - quantity_metric / unit_metric = the provided metric_value / metric_unit. amount_si shows that number in DIGITS with the Sinhala unit word before it: "ග්‍රෑම් 140", "මිලි ලීටර් 240", "මේස හැඳි 2" (tbsp), "තේ හැඳි 1/4" (tsp), "ලීටර් 1 1/2", "බික් 4" (cloves). Write fractions as 1/2, 1/4, 1 1/2, never 0.5.
