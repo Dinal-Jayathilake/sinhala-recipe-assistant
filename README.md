@@ -5,6 +5,7 @@ Paste an English YouTube cooking video. Get back a recipe a Sri Lankan cook can 
 - **Design:** [docs/design.md](docs/design.md)
 - **Decisions (ADRs):** [docs/decisions/](docs/decisions/)
 - **Deploy:** [docs/deploy.md](docs/deploy.md) (Google Cloud Run)
+- **Logs and usage data:** [docs/observability.md](docs/observability.md)
 
 ## How it works
 

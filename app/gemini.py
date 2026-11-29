@@ -1,4 +1,4 @@
-"""Thin Gemini wrapper: per-stage model chains, retries on overload, usage logging for cost per recipe."""
+"""Thin Gemini wrapper: per-stage model chains, retries on overload, and one base-data record per call attempt."""
 from __future__ import annotations
 
 import json
@@ -13,6 +13,8 @@ from typing import Optional, Type
 from google import genai
 from google.genai import errors, types
 from pydantic import BaseModel
+
+from . import obs
 
 log = logging.getLogger("gemini")
 
@@ -135,20 +137,61 @@ def client() -> genai.Client:
         return _client
 
 
+def _modalities(details) -> dict:
+    """[{modality: TEXT, token_count: 12}, ...] -> {"text": 12}: video, audio and text are priced differently."""
+    out = {}
+    for d in details or []:
+        m = getattr(d, "modality", None)
+        name = (getattr(m, "name", None) or str(m or "")).lower()
+        if name and getattr(d, "token_count", None):
+            out[name] = d.token_count
+    return out
+
+
 @dataclass
 class Usage:
+    """Base data for one piece of work (a recipe, a question): one record per model call ATTEMPT, failed ones
+    included, plus one record per recorded clip take. Costs, retry counts and time per stage are worked out from
+    these; nothing derived is stored except output_tokens, kept as the billable sum for older readers."""
     calls: list[dict] = field(default_factory=list)
+    takes: list[dict] = field(default_factory=list)
 
-    def add(self, stage: str, model: str, resp, seconds: float, thinking: Optional[str] = None):
-        um = resp.usage_metadata
+    def add(self, stage: str, model: str, resp, seconds: float, thinking: Optional[str] = None, *,
+            attempt: int = 1, started: Optional[float] = None) -> dict:
+        um = getattr(resp, "usage_metadata", None)
+        answer = getattr(um, "candidates_token_count", 0) or 0
+        thought = getattr(um, "thoughts_token_count", 0) or 0
+        pin, pout = PRICES.get(model, PRICES["default"])
+        cand = (getattr(resp, "candidates", None) or [None])[0]
+        finish = getattr(getattr(cand, "finish_reason", None), "name", None)
         call = {
-            "stage": stage, "model": model, "seconds": round(seconds, 1),
+            "at": obs.now_iso(started), "stage": stage, "model": model, "attempt": attempt, "ok": True,
+            "seconds": round(seconds, 2),
             "input_tokens": getattr(um, "prompt_token_count", 0) or 0,
-            "output_tokens": (getattr(um, "candidates_token_count", 0) or 0) + (getattr(um, "thoughts_token_count", 0) or 0),
+            "output_tokens": answer + thought,  # billable output: the answer plus the thinking
+            "thinking_tokens": thought,
+            "cached_tokens": getattr(um, "cached_content_token_count", 0) or 0,
+            "input_by_type": _modalities(getattr(um, "prompt_tokens_details", None)),
+            "usd_per_m_in": pin, "usd_per_m_out": pout,  # the prices this call was costed at
         }
         if thinking:
             call["thinking"] = thinking
+        if finish:
+            call["finish"] = finish
         self.calls.append(call)
+        return call
+
+    def failed(self, stage: str, model: str, seconds: float, *, attempt: int, started: float, code=None,
+               error: str = "", quota: Optional[dict] = None) -> dict:
+        call = {"at": obs.now_iso(started), "stage": stage, "model": model, "attempt": attempt, "ok": False,
+                "seconds": round(seconds, 2), "input_tokens": 0, "output_tokens": 0, "error": error[:200]}
+        if code is not None:
+            call["http_code"] = code
+        if quota and quota.get("quota_ids"):
+            call["quota_id"] = ",".join(quota["quota_ids"])
+            call["quota_per_day"] = bool(quota.get("per_day"))
+        self.calls.append(call)
+        return call
 
     def total_usd(self) -> float:
         tot = 0.0
@@ -218,23 +261,27 @@ def generate(stage: str, contents, *, schema: Optional[Type[BaseModel]] = None, 
             try:
                 resp = client().models.generate_content(model=model, contents=contents,
                                                         config=types.GenerateContentConfig(**mcfg))
-                if usage is not None:
-                    usage.add(stage, model, resp, time.time() - t, level if tc is not None else None)
-                log.info("%s ok on %s in %.1fs", stage, model, time.time() - t)
+                call = (usage if usage is not None else Usage()).add(
+                    stage, model, resp, time.time() - t, level if tc is not None else None,
+                    attempt=attempt + 1, started=t)
+                obs.event("model_call", **call)
                 return resp, model
             except errors.APIError as e:
                 last = e
+                q = quota_info(e) if e.code == 429 else None
+                call = (usage if usage is not None else Usage()).failed(
+                    stage, model, time.time() - t, attempt=attempt + 1, started=t, code=e.code,
+                    error=str(e), quota=q)
+                obs.event("model_call", level=logging.WARNING, **call)
                 if e.code == 429:
-                    q = quota_info(e)
-                    log.warning("%s: %s attempt %d: 429 %s=%s retry %ss", stage, model, attempt + 1,
-                                ",".join(q["quota_ids"]) or "quota", ",".join(map(str, q["quota_values"])), q["retry_s"])
                     if q["per_day"]:
                         _exhausted[model] = time.time() + min(q["retry_s"] or 3600, 24 * 3600)
+                        obs.event("model_quota_exhausted", level=logging.WARNING, stage=stage, model=model,
+                                  quota_id=",".join(q["quota_ids"]), skip_seconds=round(_exhausted[model] - time.time()))
                         break  # daily quota: retrying can't help; next model now
                     if not final:
                         time.sleep(min(q["retry_s"] or 10 * (attempt + 1), MAX_WAIT_S))
                 else:
-                    log.warning("%s: %s attempt %d failed: %s %s", stage, model, attempt + 1, e.code, str(e)[:160])
                     if e.code == 400 and tc is not None and "think" in str(e).lower():
                         log.warning("%s: %s rejects thinking=%s; using its default", stage, model, level)
                         mcfg.pop("thinking_config", None)
@@ -246,10 +293,14 @@ def generate(stage: str, contents, *, schema: Optional[Type[BaseModel]] = None, 
                         time.sleep(3 * (attempt + 1))
             except Exception as e:  # timeouts, connection resets
                 last = e
-                log.warning("%s: %s attempt %d failed: %s", stage, model, attempt + 1, str(e)[:160])
+                call = (usage if usage is not None else Usage()).failed(
+                    stage, model, time.time() - t, attempt=attempt + 1, started=t,
+                    error=f"{type(e).__name__}: {e}")
+                obs.event("model_call", level=logging.WARNING, **call)
                 if not final:
                     time.sleep(3)
             attempt += 1
+    obs.event("model_chain_failed", level=logging.ERROR, stage=stage, models=chain, error=str(last)[:200])
     raise RuntimeError(f"{stage}: all models failed; last error: {last}")
 
 

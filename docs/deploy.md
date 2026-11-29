@@ -19,7 +19,7 @@ gcloud run deploy sinhala-recipes --source . --region $REGION \
   --cpu 1 --memory 1Gi --timeout 300 --concurrency 40 \
   --add-volume name=data,type=cloud-storage,bucket=$BUCKET \
   --add-volume-mount volume=data,mount-path=/data \
-  --set-env-vars "GEMINI_API_KEY=...,APP_PASSWORD=...,DATA_DIR=/data"
+  --set-env-vars "GEMINI_API_KEY=...,APP_PASSWORD=...,DATA_DIR=/data,GOOGLE_CLOUD_PROJECT=$PROJECT"
 ```
 
 `--allow-unauthenticated` makes the service reachable from a phone; the app itself asks for the password on the
@@ -30,3 +30,6 @@ overrides the per-stage defaults for every text stage. To move an older deployme
 
 Cost: scale-to-zero means the instance is billed only while it is up (≈ USD 0.07 per hour of activity, mostly inside
 Cloud Run's free tier). Gemini is ≈ USD 0.17–0.25 per recipe and ≈ USD 0.01 per question.
+
+Logs are JSON on stdout and land in Cloud Logging; see [observability.md](observability.md) for where to look.
+`GOOGLE_CLOUD_PROJECT` lets each line join its request's trace.

@@ -10,12 +10,11 @@ from typing import Optional
 
 from google.genai import types
 
-from . import checks, prompts
+from . import checks, obs, prompts
 from .gemini import Usage, generate, parse
 from .schemas import Extraction, RecipeSi
 from .units import conversion_table
 
-log = logging.getLogger("pipeline")
 
 YT_ID = re.compile(r"(?:v=|youtu\.be/|shorts/|embed/)([A-Za-z0-9_-]{11})")
 
@@ -41,7 +40,7 @@ def extract(url: str, usage: Usage) -> tuple[Extraction, str]:
     ex = parse(resp, Extraction)
     problems = checks.check_extraction(ex)
     if problems:
-        log.info("extraction problems, asking for a fix: %s", problems)
+        obs.event("checks_failed", stage="extract", round=0, problems=problems[:40], count=len(problems))
         fix_contents = [contents, types.Content(role="model", parts=[types.Part(text=resp.text)]),
                         types.Content(role="user", parts=[types.Part(text=prompts.FIX.format(problems="\n".join(problems)))])]
         resp, model = generate("extract-fix", fix_contents, schema=Extraction, system=prompts.EXTRACT, usage=usage,
@@ -62,16 +61,17 @@ def adapt(ex: Extraction, usage: Usage, max_fixes: int = 2) -> tuple[RecipeSi, s
     resp, model = generate("adapt", history, schema=RecipeSi, system=prompts.ADAPT, usage=usage)
     r = parse(resp, RecipeSi)
     problems = checks.run_all(ex, r, table)
-    if problems:
-        log.info("first-round problems: %s", problems)
     while problems and rounds < max_fixes:
+        obs.event("checks_failed", stage="adapt", round=rounds, problems=problems[:40], count=len(problems))
         rounds += 1
-        log.info("adapt round %d: %d problems", rounds, len(problems))
         history += [types.Content(role="model", parts=[types.Part(text=resp.text)]),
                     types.Content(role="user", parts=[types.Part(text=prompts.FIX.format(problems="\n".join(problems[:40])))])]
         resp, model = generate(f"adapt-fix{rounds}", history, schema=RecipeSi, system=prompts.ADAPT, usage=usage)
         r = parse(resp, RecipeSi)
         problems = checks.run_all(ex, r, table)
+    if problems:
+        obs.event("checks_still_failing", level=logging.WARNING, stage="adapt", round=rounds,
+                  problems=problems[:40], count=len(problems))
     return r, model, problems, rounds
 
 

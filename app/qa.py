@@ -14,11 +14,11 @@ from typing import Optional
 from google.genai import types
 from pydantic import BaseModel, Field
 
+from . import obs
 from .checks import _numbers_in, describe, script_problems
 from .gemini import Usage, generate, parse
 from .units import frac, nice
 
-log = logging.getLogger("qa")
 
 SYSTEM = """You are a friendly, experienced Sri Lankan home cook helping another cook who speaks only Sinhala. He is cooking the recipe below right now and has a question about it, in everyday spoken Sinhala, sometimes mixed with English words. He typed it, or said it and it was transcribed, so it may have small transcription slips.
 
@@ -305,13 +305,13 @@ def answer(recipe: dict, *, text: Optional[str] = None, audio: Optional[bytes] =
             best = (out, bad, model, scaled)
         if not bad:
             break
-        log.warning("answer has %s, %s", describe(bad), "asking again" if not attempt else "keeping the cleaner one")
+        obs.event("answer_not_clean", level=logging.WARNING, attempt=attempt + 1, problems=sorted(bad))
     out, bad, model, scaled = best
     if "empty answer" in bad:
         raise RuntimeError("empty answer from the model")
     spoken = speech_for(out)
     if spoken != out.get("speech_si"):
-        log.warning("spoken answer had other numbers than the written one; reading the written one")
+        obs.event("answer_speech_numbers_differ", level=logging.WARNING)
     out["speech_si"] = spoken
     out["heard_si"] = question  # what was said or typed, never the model's paraphrase of it
     out["model"] = model

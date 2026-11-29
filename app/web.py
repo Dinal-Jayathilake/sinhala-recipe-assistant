@@ -18,10 +18,10 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
 
-from . import pipeline, qa, store, ui, voice
+from . import obs, pipeline, qa, store, ui, voice
 from .gemini import Usage
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
+obs.setup()
 log = logging.getLogger("web")
 
 ROOT = Path(__file__).resolve().parent
@@ -34,6 +34,25 @@ app = FastAPI(title="Sinhala recipe assistant", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 tpl = Jinja2Templates(directory=ROOT / "templates")
 ui.install(app, tpl)
+
+
+@app.middleware("http")
+async def request_context(req: Request, call_next):
+    """Tie every line written while serving a request to that request (and to Cloud Run's own request log line),
+    and record requests that fail or crash. Successful requests are already in Cloud Run's request log."""
+    tok = obs.bind(trace=obs.trace_for(req.headers.get("x-cloud-trace-context")), path=req.url.path)
+    t = time.time()
+    try:
+        resp = await call_next(req)
+        if resp.status_code >= 500:
+            obs.event("request_failed", level=logging.ERROR, method=req.method, status=resp.status_code,
+                      seconds=round(time.time() - t, 2))
+        return resp
+    except Exception:
+        log.exception("request crashed: %s %s", req.method, req.url.path)
+        raise
+    finally:
+        obs.unbind(tok)
 
 # ---------- auth (the sender's side only) ----------
 
@@ -61,6 +80,7 @@ def login_page(req: Request, next: str = "/", bad: int = 0):
 @app.post("/login")
 def login(password: str = Form(...), next: str = Form("/")):
     if PASSWORD and not hmac.compare_digest(password.strip(), PASSWORD):
+        obs.event("login_failed", level=logging.WARNING)  # the attempt, never what was typed
         time.sleep(1)
         return RedirectResponse(f"/login?bad=1&next={urllib.parse.quote(next)}", status_code=303)
     # Only same-site paths: "//host" and "/\\host" are read by browsers as another site.
@@ -80,14 +100,27 @@ _jobs_lock = threading.Lock()
 def _job(token: str, url: str):
     usage = Usage()
     t0 = time.time()
+    obs.bind(op="recipe", recipe=token, video_id=pipeline.video_id(url), trace=None, path=None)
+    obs.event("recipe_started")
+    stages: list[dict] = []  # base data: when each stage started and how long it took
+
+    def stage(name: str, fn):
+        t = time.time()
+        try:
+            return fn()
+        finally:
+            stages.append({"stage": name, "at": obs.now_iso(t), "seconds": round(time.time() - t, 2)})
+            obs.event("recipe_stage", **stages[-1])
+
     try:
         store.set_status(token, "watching", "Watching the video", started=t0)
-        ex, ex_model = pipeline.extract(url, usage)
+        ex, ex_model = stage("extract", lambda: pipeline.extract(url, usage))
         if not ex.is_recipe:
-            store.set_status(token, "error", "This video doesn't look like a cooking recipe.")
+            obs.event("recipe_rejected", level=logging.WARNING, reason="not_a_recipe")
+            store.set_status(token, "error", "This video doesn't look like a cooking recipe.", usage=usage.calls)
             return
         store.set_status(token, "adapting", "Writing the Sinhala recipe")
-        si, si_model, remaining, rounds = pipeline.adapt(ex, usage)
+        si, si_model, remaining, rounds = stage("adapt", lambda: pipeline.adapt(ex, usage))
         store.set_status(token, "voicing", "Recording the Sinhala audio")
         recipe = {
             "token": token, "video_id": pipeline.video_id(url), "video_url": pipeline.canonical_url(url),
@@ -95,14 +128,19 @@ def _job(token: str, url: str):
             "checks": {"passed": not remaining, "remaining_problems": remaining, "fix_rounds": rounds},
             "models": {"extract": ex_model, "adapt": si_model},
         }
-        recipe["audio"] = voice.voice_recipe(recipe["sinhala"], store.rdir(token) / "audio", usage)
-        recipe.update({"usage": usage.calls, "cost_usd": usage.total_usd(), "seconds": round(time.time() - t0, 1),
-                       "created": time.time()})
+        recipe["audio"] = stage("voice", lambda: voice.voice_recipe(recipe["sinhala"], store.rdir(token) / "audio",
+                                                                    usage))
+        recipe.update({"usage": usage.calls, "takes": usage.takes, "stages": stages, "cost_usd": usage.total_usd(),
+                       "seconds": round(time.time() - t0, 1), "created": time.time()})
         store.save_recipe(token, recipe)
         store.set_status(token, "done", "Ready")
+        obs.event("recipe_done", seconds=recipe["seconds"], fix_rounds=rounds, checks_passed=not remaining,
+                  steps=len(recipe["sinhala"]["steps"]), ingredients=len(recipe["sinhala"]["ingredients"]))
     except Exception as e:
-        log.exception("job failed")
-        store.set_status(token, "error", f"Something went wrong: {str(e)[:300]}")
+        log.exception("recipe failed after %.1fs", time.time() - t0)
+        # keep what a failed run spent: it never reaches a recipe.json
+        store.set_status(token, "error", f"Something went wrong: {str(e)[:300]}", usage=usage.calls,
+                         takes=usage.takes, stages=stages)
     finally:
         with _jobs_lock:
             _running.discard(token)
@@ -114,7 +152,7 @@ def start_job(token: str, url: str):
             return
         _running.add(token)
     store.set_status(token, "queued", "Starting", started=time.time())
-    threading.Thread(target=_job, args=(token, url), daemon=True).start()
+    threading.Thread(target=obs.in_context(_job), args=(token, url), daemon=True).start()
 
 
 # ---------- the sender's side ----------
@@ -244,16 +282,23 @@ def ensure_qa_audio(token: str, qid: int, text: str) -> threading.Event:
             return ev
 
     def run():
+        obs.bind(op="answer_audio", recipe=token, question=qid, trace=None, path=None)
+        usage = Usage()
         try:
-            voice.speak(text, _qa_mp3(token, qid), stage="tts-qa", retries=1)  # one re-take: the chef is waiting
+            voice.speak(text, _qa_mp3(token, qid), usage, stage="tts-qa", retries=1)  # one re-take: he is waiting
         except Exception:
-            log.exception("qa audio failed for %s/%s", token, qid)
+            log.exception("answer audio failed")
             with _qa_audio_lock:
                 _qa_audio.pop(key, None)  # allow one more try on the next request
         finally:
+            if usage.calls:  # the voice calls belong with the question's own base data
+                try:
+                    store.add_qa_usage(token, qid, usage.calls, usage.takes)
+                except Exception:
+                    log.exception("could not save the answer audio's usage")
             ev.set()
 
-    threading.Thread(target=run, daemon=True).start()
+    threading.Thread(target=obs.in_context(run), daemon=True).start()
     return ev
 
 
@@ -270,6 +315,11 @@ async def ask(token: str, text: str = Form(""), audio_file: UploadFile | None = 
         raise HTTPException(400, "empty question")
     _qa_counts[(token, day)] += 1
     usage = Usage()
+    obs.bind(op="question", recipe=token)
+    t0 = time.time()
+    # sizes only: what he asked is in qa.json, not in the logs
+    obs.event("question_asked", by_voice=bool(data), audio_bytes=len(data) if data else None,
+              text_chars=len(text.strip()) or None)
 
     def work():
         # Blocking work (ffmpeg + a ~10 s Gemini call) runs in the thread pool. Run inline in this async handler,
@@ -279,18 +329,21 @@ async def ask(token: str, text: str = Form(""), audio_file: UploadFile | None = 
         item = {"asked_text": text.strip(), "by_voice": bool(data), **ans, "usage": usage.calls,
                 "cost_usd": usage.total_usd()}
         qid = store.add_qa(token, item)
+        obs.bind(question=qid)
         ensure_qa_audio(token, qid, ans.get("speech_si") or ans["answer_si"])
         return qid, ans
 
     try:
-        qid, ans = await run_in_threadpool(work)
+        qid, ans = await run_in_threadpool(obs.in_context(work))
     except (qa.TooShort, qa.Unclear) as e:
         reason = "too_short" if isinstance(e, qa.TooShort) else "unclear"
-        log.info("question not heard (%s): %r", reason, str(e)[:80])
+        obs.event("question_not_heard", reason=reason, seconds=round(time.time() - t0, 2), usage=usage.calls)
         return JSONResponse({"error": SAY[reason], "reason": reason}, status_code=422)
     except Exception:
-        log.exception("qa failed")
+        log.exception("question failed after %.1fs", time.time() - t0)
         return JSONResponse({"error": SAY["server"], "reason": "server"}, status_code=502)
+    obs.event("question_answered", question=qid, seconds=round(time.time() - t0, 2), model=ans.get("model"),
+              scaled=bool(ans.get("scaled")))
     return {"id": qid, "heard_si": ans.get("heard_si", ""), "answer_si": ans["answer_si"],
             "audio": f"/r/{token}/qa/{qid}.mp3"}
 

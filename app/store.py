@@ -92,3 +92,15 @@ def add_qa(token: str, item: dict) -> int:
         log.append(item)
         _write(rdir(token) / "qa.json", log)
         return item["id"]
+
+
+def add_qa_usage(token: str, qid: int, calls: list[dict], takes: list[dict]) -> None:
+    """Add the voice calls made for an answer to that question's own record."""
+    with _lock:
+        log = qa_log(token)
+        for q in log:
+            if q.get("id") == qid:
+                q["usage"] = (q.get("usage") or []) + calls
+                q["takes"] = (q.get("takes") or []) + takes
+                _write(rdir(token) / "qa.json", log)
+                return

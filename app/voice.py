@@ -18,10 +18,10 @@ from pathlib import Path
 
 from google.genai import types
 
+from . import obs
 from .gemini import Usage, generate
 from .numbers_si import spell_out
 
-log = logging.getLogger("voice")
 
 VOICE = os.environ.get("TTS_VOICE", "Kore")
 # Clips generated at once. See bench/REPORT.md (TTS workers) before raising it: more workers hit 429 rate limits.
@@ -117,16 +117,21 @@ def speak(text: str, out: Path, usage: Usage | None = None, stage: str = "tts", 
         try:
             score = cer(text, hear(mp3, usage, stage=f"listen-{stage}"))
         except Exception as e:  # noqa: BLE001
-            log.warning("%s: could not hear the clip back (%s); keeping it", stage, str(e)[:120])
+            obs.event("clip_check_failed", level=logging.WARNING, stage=stage, take=take + 1, error=str(e)[:200])
             best = best or (0.0, mp3)
             break
         if best is None or score < best[0]:
             best = (score, mp3)
+        # base data for the hear-back check: how far each take was from its script
+        rec = obs.event("clip_take", level=logging.INFO if score <= MAX_CER else logging.WARNING, stage=stage,
+                        take=take + 1, off_script=score, limit=MAX_CER, bytes=len(mp3), script_chars=len(text))
+        if usage is not None:
+            usage.takes.append({k: rec[k] for k in ("at", "stage", "take", "off_script", "limit", "bytes",
+                                                    "script_chars")})
         if score <= MAX_CER:
             break
-        log.warning("%s: take %d heard back %.0f%% off the script, recording again", stage, take + 1, score * 100)
     if best[0] > MAX_CER:
-        log.warning("%s: kept the closest take, still %.0f%% off", stage, best[0] * 100)
+        obs.event("clip_kept_off_script", level=logging.WARNING, stage=stage, off_script=best[0], limit=MAX_CER)
     _write_once(best[1], out)
     return out
 
@@ -164,7 +169,8 @@ def voice_recipe(recipe_si: dict, audio_dir: Path, usage: Usage, workers: int | 
         # text_si, not the model's speech_si: that one rephrased the step, and what he hears must be what he reads
         jobs.append((s["n"], spoken(s["text_si"]), audio_dir / f"step-{s['n']}.mp3"))
     with ThreadPoolExecutor(workers or WORKERS) as ex:
-        list(ex.map(lambda j: speak(j[1], j[2], usage, stage=f"tts-{j[0]}"), jobs))
+        # in_context: pool threads don't inherit which recipe this is, and every record should say
+        list(ex.map(obs.in_context(lambda j: speak(j[1], j[2], usage, stage=f"tts-{j[0]}")), jobs))
     concat([j[2] for j in jobs], audio_dir / "all.mp3")
     return {
         "intro": "intro.mp3",
