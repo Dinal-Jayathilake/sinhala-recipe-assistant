@@ -198,7 +198,9 @@ details > summary::-webkit-details-marker { display: none; }
 .field-input { flex: 1; min-width: 0; height: 100%; border: 0; padding: 0; background: transparent; color: var(--text); font-size: var(--fs-md); font-weight: 600; }
 .field-input::placeholder { color: var(--text-2); font-weight: 500; }
 .field-input:focus-visible { outline: none; }
-.field .sub { width: var(--ctl-lg); height: var(--ctl-lg); border-radius: 50%; display: grid; place-items: center; flex: none; background-color: var(--accent); color: var(--on-accent); transition: background-color var(--d1) ease; }
+/* margin, padding, font and line-height are reset because the chef page's subtitle class is also called .sub, and
+   its top margin pushed this button out of the bottom of the field */
+.field .sub { width: var(--ctl-lg); height: var(--ctl-lg); margin: 0; padding: 0; line-height: 1; border-radius: 50%; display: grid; place-items: center; flex: none; background-color: var(--accent); color: var(--on-accent); transition: background-color var(--d1) ease; }
 .field:has(.field-input:placeholder-shown) .sub { background-color: var(--surface-3); color: var(--text-2); }
 .field .sub:disabled { opacity: .6; }
 .field-error { display: flex; gap: var(--sp-2); align-items: flex-start; margin-top: var(--sp-3); color: var(--danger-text); font-size: var(--fs-sm); font-weight: 600; }
