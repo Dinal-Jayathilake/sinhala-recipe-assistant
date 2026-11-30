@@ -163,6 +163,7 @@
         {% if q.answer_en %}<p class="tr">{{ q.answer_en }}</p>{% endif %}
         {% if q.id is not none %}{% set qs = clip_seconds(token, 'qa-' ~ q.id ~ '.mp3') %}
         <a class="mini" href="/r/{{ token }}/qa/{{ q.id }}.mp3" data-play aria-label="Play the spoken answer">{{ icon('play', 'i-play') }}{{ icon('pause', 'i-pause') }}<span>{% if qs %}{{ (qs|round|int) // 60 }}:{{ '%02d' % ((qs|round|int) % 60) }}{% else %}Answer{% endif %}</span></a>
+        <span class="seek-wrap">{{ seek_bar('/r/' ~ token ~ '/qa/' ~ q.id ~ '.mp3', 'The spoken answer, position', qs) }}</span>
         {% endif %}
       </div>
       {% endfor %}

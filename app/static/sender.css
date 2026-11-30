@@ -181,6 +181,7 @@
 
 /* questions asked */
 .side-sender .qa { display: grid; gap: 4px; justify-items: start; }
+.side-sender .qa .seek-wrap { justify-self: stretch; }
 .side-sender .qa + .qa { padding-top: 14px; border-top: 1px solid var(--border); }
 .side-sender .qa small { color: var(--text-2); font-size: 12px; font-weight: 700; }
 .side-sender .qa p { margin: 0; font-size: 14px; }
