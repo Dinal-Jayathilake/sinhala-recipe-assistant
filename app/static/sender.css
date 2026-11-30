@@ -115,6 +115,12 @@
 /* a one-off note: "Recipe removed" */
 .side-sender .toast { align-self: center; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--pill); background: var(--text); color: var(--bg); font-weight: 700; font-size: 14px; }
 .side-sender .toast .i { width: 16px; height: 16px; }
+/* a passing note ("Recipe removed"): floats over the bottom of the screen, then leaves by itself */
+.side-sender .s-main > .toast.float { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 60; margin: 0; white-space: nowrap;
+  transform: translateX(-50%); box-shadow: 0 8px 24px rgb(0 0 0 / .22); pointer-events: none; animation: s-toast 3.6s ease both; }
+@keyframes s-toast { 0% { opacity: 0; transform: translate(-50%, 12px); } 8%, 88% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, 8px); visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .side-sender .s-main > .toast.float { animation-name: s-toast-calm; } }
+@keyframes s-toast-calm { 0%, 92% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
 .side-sender .toast.bad { align-self: stretch; border-radius: 16px; background: var(--danger-subtle); color: var(--danger-text); }
 
 /* ---------- rows: one white sheet, a hairline between rows ---------- */

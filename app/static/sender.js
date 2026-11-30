@@ -13,6 +13,7 @@
 
   // a one-off note ("Recipe removed", "being made right now") is not shown again on reload
   if (/[?&](removed|busy)=1/.test(location.search) && history.replaceState) history.replaceState(null, '', location.pathname);
+  $$('[data-toast]').forEach(function (el) { setTimeout(function () { el.hidden = true; }, 3800); });   // out of the way once it has faded
 
   // ---------- buttons that start slow work say so ----------
   $$('form').forEach(function (f) {

@@ -19,7 +19,7 @@
   <p class="why">Ready in two to four minutes, a little longer for a long video. You can close this page while it works.</p>
 </form>
 
-{% if removed %}<p class="toast" role="status">{{ icon('check') }}Recipe removed</p>{% endif %}
+{% if removed %}<p class="toast float" role="status" data-toast>{{ icon('check') }}Recipe removed</p>{% endif %}
 
 <section class="recipes" aria-labelledby="rail-title">
   <div class="sec"><h2 id="rail-title">Your recipes</h2>{% if recipes %}<small>{{ recipes|length }}</small>{% endif %}</div>
