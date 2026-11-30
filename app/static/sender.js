@@ -1,13 +1,18 @@
-/* The sender's side: live progress, copy link, play a step (with its seek bar, seek.js), confirm a re-make, show
-   password. Plain JS, no deps. */
+/* The sender's side: live progress (the stage list, both for a first make and for "Making it again"), the round
+   copy-link button, play a step or an answer (with its seek bar, seek.js), the ⋮ menu and its two confirm sheets,
+   show password. Plain JS, no deps. Everything here is an enhancement: the pages work without it. */
 (function () {
   'use strict';
   var doc = document;
   function $(s, el) { return (el || doc).querySelector(s); }
   function $$(s, el) { return Array.prototype.slice.call((el || doc).querySelectorAll(s)); }
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // progressive enhancements that only make sense with JS
   $$('[data-js-only][hidden]').forEach(function (el) { el.hidden = false; });
+
+  // a one-off note ("Recipe removed", "being made right now") is not shown again on reload
+  if (/[?&](removed|busy)=1/.test(location.search) && history.replaceState) history.replaceState(null, '', location.pathname);
 
   // ---------- buttons that start slow work say so ----------
   $$('form').forEach(function (f) {
@@ -29,15 +34,20 @@
     pw.focus();
   });
 
-  // ---------- copy the chef's link ----------
+  // ---------- copy the cook's link: the round button turns into a green tick for a moment ----------
+  var copyStatus = $('[data-copy-status]');
   $$('[data-copy]').forEach(function (b) {
-    var span = $('span', b), label = span.textContent;
+    var timer = null;
     b.addEventListener('click', function () {
       var text = b.dataset.copy;
       var done = function () {
-        span.textContent = 'Copied';
-        b.classList.add('is-done');
-        setTimeout(function () { span.textContent = label; b.classList.remove('is-done'); }, 2200);
+        b.classList.add('did'); b.setAttribute('aria-label', 'Link copied');
+        if (copyStatus) copyStatus.textContent = 'Link copied';
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          b.classList.remove('did'); b.setAttribute('aria-label', 'Copy link');
+          if (copyStatus) copyStatus.textContent = '';
+        }, 1600);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
       else fallback();
@@ -50,20 +60,94 @@
     });
   });
 
-  // ---------- re-make: tap twice ----------
-  $$('form[data-confirm]').forEach(function (f) {
-    var b = $('button', f), span = $('span', b), label = span.textContent, armed = null;
-    f.addEventListener('submit', function (e) {
-      if (armed) return;
+  // ---------- accordion rows: <details> that open with a short slide (they open without JS too) ----------
+  if (!calm) $$('details.acc').forEach(function (d) {
+    var sum = $('summary', d), body = $('.acc-in', d), anim = null;
+    if (!sum || !body || !body.animate) return;
+    sum.addEventListener('click', function (e) {
       e.preventDefault();
-      f.classList.add('is-armed'); span.textContent = f.dataset.confirm;
-      armed = setTimeout(function () { armed = null; f.classList.remove('is-armed'); span.textContent = label; }, 4000);
+      if (anim) anim.cancel();
+      var opening = !d.open;
+      if (opening) d.open = true;
+      var h = body.scrollHeight;
+      anim = body.animate(opening ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }]
+                                  : [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+                          { duration: opening ? 300 : 220, easing: 'cubic-bezier(.2, .8, .2, 1)' });
+      body.style.overflow = 'hidden';
+      d.classList.toggle('closing', !opening);   // the chevron turns back as it starts to close
+      anim.onfinish = function () {
+        anim = null; body.style.overflow = ''; d.classList.remove('closing');
+        if (!opening) d.open = false;
+      };
     });
   });
 
-  // ---------- step audio ----------
+  // ---------- the ⋮ menu and its confirm sheets ----------
+  var more = $('#more'), menu = $('#menu'), scrim = $('#scrim'), opener = null;
+  function menuItems() { return $$('[role=menuitem]', menu); }
+  function openMenu() {
+    menu.hidden = false; more.setAttribute('aria-expanded', 'true');
+    var first = menuItems()[0]; if (first) first.focus();
+  }
+  function closeMenu(focusBack) {
+    if (!menu || menu.hidden) return;
+    menu.hidden = true; more.setAttribute('aria-expanded', 'false');
+    if (focusBack) more.focus();
+  }
+  function openDialog(name) {
+    var dlg = $('#dlg-' + name); if (!dlg || !scrim) return;
+    $$('.dialog', scrim).forEach(function (d) { d.hidden = d !== dlg; });
+    scrim.hidden = false;
+    doc.documentElement.classList.add('sheet-open');
+    var cancel = $('[data-cancel]', dlg); if (cancel) cancel.focus();   // the safe choice has the focus
+  }
+  function closeDialog() {
+    if (!scrim || scrim.hidden) return;
+    scrim.hidden = true;
+    doc.documentElement.classList.remove('sheet-open');
+    if (opener) opener.focus();
+  }
+  if (more && menu) {
+    more.addEventListener('click', function () { if (menu.hidden) openMenu(); else closeMenu(true); });
+    menu.addEventListener('keydown', function (e) {
+      var items = menuItems(), i = items.indexOf(doc.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      else if (e.key === 'Tab') closeMenu(false);
+    });
+    menuItems().forEach(function (b) {
+      b.addEventListener('click', function () { closeMenu(false); opener = more; openDialog(b.dataset.open); });
+    });
+    doc.addEventListener('click', function (e) {
+      if (!menu.hidden && !menu.contains(e.target) && !more.contains(e.target)) closeMenu(false);
+    });
+  }
+  if (scrim) {
+    scrim.addEventListener('click', function (e) {
+      if (e.target === scrim || (e.target.closest && e.target.closest('[data-cancel]'))) closeDialog();
+    });
+    scrim.addEventListener('keydown', function (e) {   // keep Tab inside the open sheet
+      if (e.key !== 'Tab') return;
+      var dlg = $$('.dialog', scrim).filter(function (d) { return !d.hidden; })[0]; if (!dlg) return;
+      var f = $$('button:not([disabled]), [href], input:not([type=hidden])', dlg);
+      if (!f.length) return;
+      if (e.shiftKey && doc.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && doc.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+  }
+  doc.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (scrim && !scrim.hidden) { e.preventDefault(); closeDialog(); }
+    else if (menu && !menu.hidden) { e.preventDefault(); closeMenu(true); }
+  });
+
+  // ---------- step and answer audio ----------
   var player = $('#player'), current = null;
-  function paint(btn, playing) { if (btn) { btn.classList.toggle('is-playing', playing); btn.setAttribute('aria-pressed', playing ? 'true' : 'false'); } }
+  function paint(btn, playing) {
+    if (!btn) return;
+    btn.classList.toggle('is-playing', playing); btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    if (playing) btn.classList.add('was-played');   // its seek bar stays once a clip has been started
+  }
   if (player) {
     $$('[data-play]').forEach(function (a) { a.setAttribute('role', 'button'); a.setAttribute('aria-pressed', 'false'); });
     doc.addEventListener('click', function (e) {
@@ -88,17 +172,19 @@
     player.addEventListener('ended', function () { paint(current, false); current = null; });
   }
 
-  // ---------- live progress ----------
+  // ---------- live progress: a first make, or a finished recipe being made again ----------
   var box = $('#progress');
   if (!box) return;
   var token = box.dataset.token, order = ['queued', 'watching', 'adapting', 'voicing', 'done'];
+  var remake = box.hasAttribute('data-remake');   // its list starts at "Watching the video"
   var started = parseFloat(box.dataset.started) || Date.now() / 1000;
   var clock = $('[data-elapsed]', box);
   function fmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
-  setInterval(function () { if (clock) clock.textContent = fmt(Date.now() / 1000 - started); }, 1000);
+  if (clock) setInterval(function () { clock.textContent = fmt(Date.now() / 1000 - started); }, 1000);
 
   var said = box.dataset.state, live = $('[data-stage-status]', box);
   function paintStages(state) {
+    if (remake && state === 'queued') state = 'watching';
     var i = order.indexOf(state);
     if (state !== said && live) {    // tell screen readers when a stage moves on; the list itself only changes classes
       var now = $('.stage[data-s="' + state + '"] .stage-name', box);
@@ -125,7 +211,11 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (s) {
         if (s.started) started = s.started;
-        if (s.state === 'done' || s.state === 'error') { location.reload(); return; }
+        if (s.state === 'done' || s.state === 'error') {
+          paintStages('done');   // the last stage ticks before the page comes back in its new state
+          setTimeout(function () { location.reload(); }, calm ? 0 : 500);
+          return;
+        }
         paintStages(s.state);
         wait = 2500;
         setTimeout(poll, wait);

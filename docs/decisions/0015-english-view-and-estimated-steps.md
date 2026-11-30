@@ -29,3 +29,9 @@ Chosen option: "Build the English view from stored data" and "keep guessed value
 * Bad, because the flags depend on the extractor being honest; a confident guess with the flag left false still looks stated. The prompt asks for it, nothing checks it.
 * Bad, because the English step text is the extractor's own and may still show its unrounded Celsius (176 °C) where `temp_c` says 175.
 * Neutral: recipes stored before this have no flags; they read as false (not known to be a guess), and the English view still renders them.
+
+## Update, 30 Nov 2026: English mirror from the same adapt call
+The English view showed the extracted English (cups, °F, the video's wording) and had no English for what only the Sinhala step adds (substitutes, notes, the no-oven kitchen note). `RecipeSi` now carries optional `*_en` fields beside the Sinhala ones (`title_en`, `summary_en`, `time_en`, `equipment_en`, `kitchen_note_en`, `tips_en`; per ingredient `name_en`, `amount_en`, `substitute_en`, `note_en`; per step `text_en`, `cue_en`), written by the same adapt call as a faithful translation of what the cook reads: same metric numbers and °C, same substitutes and warnings. The Q&A answer gains `question_en` the same way. There is no extra model invocation; the cost is more output tokens on each adapt call (roughly the English length of the recipe again) and a few on each answer.
+
+* The script check never looks at `*_en` fields. `checks.check_english_mirror` requires each step's `text_en` to carry the same numbers as `text_si` (brackets ignored as in the speech check), and flags a missing `text_en` only once some other step has one.
+* `english_view` prefers the mirror and sets `mirrored`; recipes made before it have no `*_en` fields, still load, and fall back to the extracted English until they are made again. Counted items now fall back to the video's wording ("4 cloves"), not a bare "4".

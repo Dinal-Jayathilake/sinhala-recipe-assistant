@@ -18,7 +18,7 @@ A little warmth keeps it from feeling clinical: faint grain on artwork, tiles an
 4. **One focal point.** One filled green control per screen. Secondary actions are outlined (1.5 px, `--border-control`).
 5. **It works without JavaScript.** Every play control is a link to the MP3, and the whole recipe, every step included, is readable with scripts off. JavaScript adds cook mode, ticks, seek bars and questions.
 6. **Nothing moves the layout.** Labels that change reserve their width, fonts use `font-display: swap`, and pictures have a fixed aspect ratio with a placeholder behind them.
-7. **Never leave someone wondering where they are.** In-page links glide (instantly under reduced motion), the place you land on glows soft green for a moment and takes focus, and there is always a way back: "උඩටම යන්න" on the chef's page, "All recipes" in words on the sender's.
+7. **Never leave someone wondering where they are.** In-page links glide (instantly under reduced motion), the place you land on glows soft green for a moment and takes focus, and there is always a way back: "උඩටම යන්න" on the chef's page, the app bar's back arrow ("All recipes") on the sender's.
 
 ## 3. Tokens
 
@@ -67,7 +67,7 @@ Rules:
 | `SRA Sinhala` | Noto Sans Sinhala, 400–700 | all Sinhala text; its digits file covers numbers inside Sinhala |
 | `SRA Yaldevi` | Yaldevi, 700 | Sinhala recipe titles and section headings |
 | `SRA Urbanist` | Urbanist, 500–800 | all English text |
-| `SRA Flair` | Instrument Serif italic | the second line of a headline |
+| `SRA Flair` | Instrument Serif italic | the second line of a sender-side headline only; never on the cook's page |
 | `SRA Hand` | Caveat, 600 | the short handwritten note on artwork ("1:42 so far") |
 
 Sinhala lines run at 1.7 to 1.75 because the vowel signs above and below need room. Numbers that change (the elapsed clock, tallies) use tabular figures. Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`.
@@ -77,27 +77,29 @@ Sinhala lines run at 1.7 to 1.75 because the vowel signs above and below need ro
 * **Space:** 4, 8, 12, 16, 20, 24, 32, 40, 48, 64 and 80 px. The page gutter is 16 px on phones and 32 px from 600 px up. The chef's page is at most 40 rem wide.
 * **Controls:** 24, 32, 40, 48, 56 and 64 px.
 * **Corners:** 8 px inside a sheet, 24 px for sheets and tiles, 32 px for big panels, round for controls.
-* **Motion:** `--ease-out: cubic-bezier(.2, .8, .2, 1)` with 120, 200 and 320 ms. The new step slides in from the side you're moving towards, the answer sheet rises from the ask bar. In-page links scroll smoothly (`scroll-behavior` on `html`), and the heading or step you land on fades from soft green over 1.6 s once scrolling stops. Under `prefers-reduced-motion` the slide, spinners and smooth scrolling stop; the landing glow is a colour fade and stays.
+* **Motion:** `--ease-out: cubic-bezier(.2, .8, .2, 1)` with 120, 200 and 320 ms. On the cook's page the new step or view slides in from the side you are moving towards (24 px, children staggered by 30 ms), a tick draws itself, the language thumb slides, the mic turns into the send arrow, and the answer sheet rises from the question bar. Under `prefers-reduced-motion` all of these, the spinners and smooth scrolling stop.
 
 ## 4. Components
 
 | Component | Where | Notes |
 |---|---|---|
-| **Headline** (`.hi`) | home, sign in, progress, 404 | Urbanist, with an Instrument Serif italic second line. |
-| **Field** (`.field`, `.field-input`, `.sub`) | home, sign in | A round white field with a leading icon. The submit arrow stays grey until something is typed. |
-| **List sheet** (`.glist`, `.gr`) | home, review sections | Thumbnail, title, a status line and a chevron, with inset dividers. "Writing the Sinhala" shows in green with a spinner, "Didn't work" in red with an icon. |
-| **Big art** (`.big-art`, `.hand`) | progress, 404s | The hand-drawn pot on a soft green panel, with the elapsed time written by hand. |
-| **Stages** (`.stages`, `.stage`) | progress | Five rows: a soft green circle with a check when done, a ring with a spinner for the current one, an empty ring for the rest. |
-| **Review header** (`.r-head`, `.send-row`) | review | The video picture, both titles, made-in time, checks and cost, then the one green button "Share on WhatsApp" (WhatsApp), an outlined "Copy link" and "Open the recipe page". |
-| **Review sections** (`.gsec`) | review | Ingredients, steps, tips, what the video didn't say, the chef's questions and how it was made, each a row that opens in place. Ingredients and steps show what the tool understood next to what the chef reads; on a phone the EN and SI labels hang in their own column. |
-| **Bento** (`.bento`, `.tile`) | chef top | The green lead tile plays the ingredients clip (its link covers the tile) and carries that clip's seek bar where the progress line used to be; the white tile glides to cook mode and shows the number of steps. |
-| **Ingredient row** (`.ings`, `.ing`, `.check`) | chef | A round checkbox, the name, the amount, then the note and the substitute ("නැත්නම් …") in a quiet fill. Ticked rows are struck through and the tally shows "2 / 16". |
-| **Step** (`.step`, `.step-no`, `.step-bar`, `.cue`) | chef cook mode | The number in a black circle, "පියවර 12න් 2" and the time, a progress line, the step at 24 px, "බලාගන්න" (what to look for), then the green play button, its seek bar (the step's duration sits beside its number). Next or Back pressed low on a long step scrolls the new step's start into view; a jump from "සියලුම පියවර" glides to the step, lights it and moves focus to it. |
-| **Ask bar** (`.askbar`, `.mic`, `.square`, `.ask-form`) | chef, floating at the bottom | A white pill: keyboard button, "ප්‍රශ්නයක් අහන්න / කතා කරන්න, නැත්නම් ලියන්න", and a black mic. Recording shows a cancel button, level bars, a clock and a green send button. |
-| **Answer sheet** (`.sheet[data-sheet]`) | above the ask bar | One thing at a time. While an answer is on its way: a single wait line (one spinner, one progress line) whose words move from hearing the question to finding the answer to preparing the voice; the ask bar below rests, dimmed, with no spinner of its own. Then the written answer, its play button and seek bar appear together with the voice already playing. If the voice takes more than 30 seconds, or the phone won't start it by itself, the written answer shows and the play button carries the state. The question's words are not echoed in the sheet. Every answer is also kept in "ඔබේ ප්‍රශ්න" lower on the page; the two seek bars move together. |
+| **Headline** (`.s-title`) | sender's pages | Urbanist 800, 28 px. Only the home page's second line, "Get it in Sinhala.", is Instrument Serif italic (`.tagline`); this is the one place the serif appears. Sign in and 404 put their second line in plain bold grey (`.plain`). |
+| **Paste box** (`.paste`, `.paste-in`, `.paste-go`) | home, sign in | A 60 px white pill with a leading icon and a round 48 px green arrow, grey until something is typed; red ring and a red line under it on an error. |
+| **Rows** (`.rows`, `.rrow`) | home, recipe | One white sheet (20 px corners), hairlines between rows. On home: a 48 px thumbnail, the English title and a plain status line (green "Ready to share · 2 h ago", "Writing the Sinhala recipe…", "Making it again · Recording the audio", red "Didn't work · not a recipe"), then a chevron. On a recipe the rows are `<details class="acc">` accordions (`.rrow.plain`): the chevron turns 90° and the body slides open (sender.js; without JS they simply open). A one-off black pill note (`.toast`) says "Recipe removed". |
+| **Big art** (`.s-art`, `.s-hand`) | first make | The hand-drawn pot on a soft green panel, with the elapsed time written by hand. |
+| **Stages** (`.stages`, `.stage`) | first make, making it again | A white sheet of rows: a green filled circle with a tick when done, a green spinner for the current one, an empty ring for the rest. Five rows for a first make, four (Watching the video, Writing the Sinhala recipe, Recording the audio, Ready to share) when a finished recipe is made again; both are driven by `/api/status` polling and the page reloads when the job ends. |
+| **Recipe header and send card** (`.r-head`, `.status`, `.badge`, `.send`, `.round`) | recipe | English title, the Sinhala title under it in grey, then badges: green "Ready to share" ("Updated just now" for 2 minutes after it finishes), total time, "Serves N". The send card "Send it to the cook": the green "Share on WhatsApp" with a round 60 px copy-link button beside it (turns into a green tick for 1.6 s; hidden without JS), and a full-width outlined "Open the recipe page ↗". No cost, timings or model names on the page. |
+| **Check the recipe / After sending** (`.group`, `.acc`, `.cols`, `.pair`, `.mini`, `.qa`) | recipe | Ingredients, Steps and Cooking tips open into two columns, "From the video" (English as extracted) and "For the cook" (Sinhala). Each step has a small play pill with its clip length (`.mini`); its seek bar appears once the clip has been started. "What the video didn't say" lists assumptions and what was left out. "Questions asked" shows how and when, the question in Sinhala with its English in grey when stored, the answer with its English, and a play pill for the spoken answer. |
+| **Cook's page: three views** (`.view[data-view]`, `.appbar`, `.where`, `.track`) | cook | One page, three views switched by chef.js without a reload: *Get ready* (title, time and servings, the green lead player "Listen to the ingredients", the ingredient sheet, "Start cooking"), *Step* (the step's words at 21 px / 20 px English, the "Look for" cue card when there is one, one player "Listen to step 3", Back and Next) and *Finished* (a green tick that draws itself, "Enjoy!", the tips on a white sheet, "Listen to the whole recipe", "Watch the original video", "Start again", which returns to Get ready and clears the ticks). The sticky app bar has a back arrow (hidden on Get ready; on step 1 it goes to Get ready, later steps one step back, Finished to the last step), where you are in the middle ("Step 3 of 11"), the language switch and the light/dark button; under it a thin black line fills as the steps go by. The view, step and ticks are kept in sessionStorage (`cook:<token>`), so a refresh or a language switch keeps the place. Without JavaScript every view shows, stacked, with every step, and the play buttons are links to the MP3s. |
+| **Language switch** (`.langsw`) | cook app bar | A segmented pill "සිං \| EN" whose black thumb slides to the chosen side. It sets the `lang` cookie and reloads; `?lang=si\|en` on `/r/{token}` does the same without JavaScript. The page is drawn in that language (`<html lang>`, every label from `ui.STRINGS`, recipe text from `english_view()` in English, falling back to the Sinhala piece by piece). Audio is always Sinhala. |
+| **Player** (`.player`, `.player.lead`, `.disc`, `.player-lbl`) | cook, answers | One audio player everywhere: a 52 px green play disc (play, pause, spinner), what it plays in bold, the seek bar under the label. The lead player sits on light green, the others on white (grey inside the answer sheet). |
+| **Ingredient sheet** (`.ings`, `.ing-row`, `.tick`) | Get ready | One white sheet of rows: a round tick (the check draws itself), the name, the amount, and, only where the recipe has one, a quiet grey line "නැත්නම්: … / Or: …". A tick dims the row; the count reads "3 / 11". When the last one is ticked, "Start cooking" pulses gently twice. |
+| **Buttons** (`.go`, `.quiet`) | every view | `.go` is the one green, 60 px pill on a screen; `.quiet` is outlined. Back and Next are equal halves at the bottom of a step; on the last step Next reads "ඉවරයි / Done" with a tick. Next also reads the new step out when the cook has been listening to steps. |
+| **Question bar** (`.askbar`, `.ask`, `.mic`, `.rec`) | cook, floating at the bottom | Always open: a white pill with the text box ("ප්‍රශ්නයක් අහන්න… / Ask a question…") and a round black mic. Typing turns the mic into a green up-arrow that sends; an empty box and a tap records. While recording the pill turns light green and shows a cancel button, level bars, the clock and "tap when done". |
+| **Answer sheet** (`.sheet[data-sheet]`, `.sheet-top`) | above the question bar | Rises from the bar. "Answer" and an OK button, then one thing at a time: a single wait line (one spinner, one progress line) whose words move from hearing the question to finding the answer to preparing the voice; then the written answer (the English `answer_en` on the English page, else the Sinhala) and its player, with the voice already playing. If the voice takes more than 30 seconds, or the phone won't start it by itself, the written answer shows and the play button carries the state. Earlier answers are not listed on the cook's page (the sender's page shows them). |
 | **Seek bar** (`.seek`, `.seek-in`, `.seek-t`) | under every clip: lead tile, each step, the whole recipe, answers, review steps | A native range input: a 6 px `--accent-track` line filled with `--accent` up to a 24 px `--accent` dot, whose clear border makes a 44 px hit area. Elapsed time on the left, the clip's length on the right (read from the MP3 header by `ui.mp3_seconds`, so it shows before anything loads). Dragging seeks live (at most every 150 ms); letting go of a clip that isn't playing plays it from there; a clip that isn't loaded yet starts where its bar was put. Arrows move 5 s. Screen readers hear "තත්පර 12, මුළු විනාඩි 1 තත්පර 5" / "12 s of 1 min 5 s". `static/seek.js` drives it; hidden without JavaScript, where the play link opens the phone's own player. The dot touches the line's very start at 0:00 and its very end when the clip is over; its 44 px touch area reaches 10 px past the line on each side. |
 | **To the top** (`.to-top`) | every page | One round 48 px button with an up arrow, floating at the bottom right once the page has been scrolled about a screen down. On the chef's page it rides just above the ask bar and steps aside while the answer sheet is open; on a wide screen it sits in the margin beside the column, so it never covers a control. Its label for screen readers is "උඩටම යන්න" on the chef's side and "Back to top" on the sender's. Needs JavaScript. |
-| **Back** (`.btn-back`, `.page-end`) | progress, review | "← All recipes" in words at the top (it used to be an icon alone), and "Back to top" and "All recipes" at the end of the review page. |
+| **App bar, menu and confirm sheet** (`.appbar`, `.icon-btn`, `.menu`, `.scrim`, `.dialog`) | sender's pages | Back arrow ("All recipes") or the pot on the left, "Sinhala recipes" in the middle, the light/dark switch on the right. On a ready recipe a ⋮ "More actions" button opens a popover with "Make it again" and a red "Remove recipe"; each opens a bottom sheet that names the recipe and says what will happen, with the safe choice focused. Escape or the backdrop closes it; Tab stays inside. Without JS the same two forms sit at the end of the page. |
 
 Icons are one inline SVG sprite per page (`ui.sprite()`): Lucide line icons, plus the WhatsApp and YouTube marks from Simple Icons. The pot artwork and its sketchy-line filters come from `ui.pot_art()` and `ui.doodles()`.
 
@@ -135,7 +137,7 @@ All fonts are under the SIL OFL 1.1; the licence texts are in `app/static/fonts/
 | `noto-sans-sinhala-num.woff2` | Noto Sans Sinhala, Latin file | NUM | 400–700 | 5 KB |
 | `yaldevi-700-si.woff2` | Yaldevi | SI | 700 | 35 KB |
 | `urbanist.woff2` | Urbanist | basic Latin and punctuation | 500–800 | 20 KB |
-| `instrument-serif-italic.woff2` | Instrument Serif italic | basic Latin and punctuation | 400 | 22 KB |
+| `instrument-serif-italic.woff2` | Instrument Serif italic (home headline only) | basic Latin and punctuation | 400 | 22 KB |
 | `caveat.woff2` | Caveat | digits, letters and punctuation, kerning only | 600 | 7 KB |
 
 * SI is `U+0964-0965, 0D80-0DFF, 200B-200D, 25CC`: the Sinhala block, dandas, joiners and the dotted circle.
@@ -143,23 +145,30 @@ All fonts are under the SIL OFL 1.1; the licence texts are in `app/static/fonts/
 
 Icons: Lucide (`lucide-static`, ISC) and Simple Icons (CC0). The SVG paths are copied into `app/ui.py`, and credits are in `app/static/ICONS-LICENSE.txt`.
 
-## 7. Sinhala strings to check
+## 7. The cook's page strings
 
-New with this look:
+Every word on the cook's page comes from one table, `ui.STRINGS = {"si": {...}, "en": {...}}`: the template gets it as `t`, chef.js and ask.js as `window.SRA.t`. `{n}` and `{total}` are filled in where they appear. Some of the Sinhala to check:
 
-| Where | Sinhala | Meaning |
+| Key | Sinhala | English |
 |---|---|---|
-| Lead tile | අමුද්‍රව්‍ය අහන්න | Listen to the ingredients |
-| Under it | මුලින්ම මේක අහලා බඩු ලෑස්ති කරගන්න | Listen to this first and get everything ready |
-| Second tile | පියවරෙන් පියවර · පියවර 12 | Step by step · 12 steps |
-| Servings | 3 දෙනෙකුට | For 3 people |
-| Ask bar | ප්‍රශ්නයක් අහන්න · කතා කරන්න, නැත්නම් ලියන්න | Ask a question · Speak, or type |
-| All steps | සියලුම පියවර | All the steps |
-| Floating button | උඩටම යන්න | Go right to the top |
-| Seek bar label (screen readers) | පියවර 3: ඉස්සරහට හෝ පස්සට යන්න | Step 3: go forward or back |
-| Seek bar position (screen readers) | තත්පර 12, මුළු විනාඩි 1 තත්පර 5 | 12 seconds, of 1 minute 5 seconds in all |
+| `where_home` | බඩු ලෑස්ති කරගන්න | Get everything ready |
+| `step_of` | පියවර {total}න් {n} | Step {n} of {total} |
+| `ing_listen` | අමුද්‍රව්‍ය අහන්න | Listen to the ingredients |
+| `or` | නැත්නම් | Or |
+| `start` | උයන්න පටන් ගන්න | Start cooking |
+| `listen_step` | පියවර {n} අහන්න | Listen to step {n} |
+| `look_for` | බලාගන්න | Look for |
+| `prev` / `next` / `finish` | කලින් / ඊළඟ / ඉවරයි | Back / Next / Done |
+| `done_h` | රසට කන්න! | Enjoy! |
+| `all_listen` | මුළු රෙසිපියම අහන්න | Listen to the whole recipe |
+| `video` | මුල් වීඩියෝව බලන්න | Watch the original video |
+| `again` | මුල ඉඳන් ආයෙත් | Start again |
+| `ask_ph` | ප්‍රශ්නයක් අහන්න… | Ask a question… |
+| `answer` / `ok` | උත්තරය / හරි | Answer / OK |
+| `w_find` / `w_voice` | උත්තරය හොයනවා… / හඬ ලෑස්ති කරනවා… | Finding the answer… / Preparing the voice… |
+| `to_top` | උඩටම යන්න | Back to top |
 
-Unchanged from before: "ලෑස්ති කරගත්ත ඒවා ලකුණු කරන්න." (tick what you've got ready), "නැත්නම්" (or else), "පියවර 12න් 2" (step 2 of 12), "බලාගන්න" (watch for).
+The error lines (`err_*`) are the server's own Sinhala messages, with English beside them.
 
 ## 8. Known gaps
 

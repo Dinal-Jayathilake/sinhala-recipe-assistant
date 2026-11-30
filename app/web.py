@@ -27,7 +27,6 @@ ROOT = Path(__file__).resolve().parent
 PASSWORD = os.environ.get("APP_PASSWORD", "")
 SECRET = os.environ.get("APP_SECRET", "") or hashlib.sha256((PASSWORD + "salt-si-recipes").encode()).hexdigest()
 QUESTIONS_PER_RECIPE_PER_DAY = int(os.environ.get("QA_LIMIT", "80"))
-CHEF_ANSWERS = 10  # earlier answers shown on the chef's page, newest first
 
 app = FastAPI(title="Sinhala recipe assistant", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
@@ -158,9 +157,9 @@ def start_job(token: str, url: str):
 # ---------- the sender's side ----------
 
 @app.get("/", response_class=HTMLResponse)
-def home(req: Request):
+def home(req: Request, removed: int = 0):
     need_auth(req)
-    return tpl.TemplateResponse(req, "home.html", {"recipes": store.list_recipes()})
+    return tpl.TemplateResponse(req, "home.html", {"recipes": store.list_recipes(), "removed": bool(removed)})
 
 
 @app.post("/new")
@@ -196,21 +195,44 @@ def with_fresh_audio(token: str, recipe: Optional[dict]) -> Optional[dict]:
 
 
 @app.get("/h/{token}", response_class=HTMLResponse)
-def sender_view(req: Request, token: str):
+def sender_view(req: Request, token: str, busy: int = 0):
     need_auth(req)
     st = store.get_status(token)
     if not st:
         raise HTTPException(404)
-    recipe = with_fresh_audio(token, store.get_recipe(token)) if st["state"] == "done" else None
+    # The stored recipe is loaded whatever the status: while a finished recipe is being made again its recipe.json
+    # stays (the cook's link keeps working), and the page shows that recipe's header with the stages under it.
+    recipe = with_fresh_audio(token, store.get_recipe(token))
+    remake = bool(recipe) and st["state"] not in ("done", "error")
     chef_url = str(req.base_url).rstrip("/") + f"/r/{token}"
     if req.headers.get("x-forwarded-proto") == "https":
         chef_url = chef_url.replace("http://", "https://")
     share = None
-    if recipe:
+    if recipe and st["state"] == "done":
         msg = f"{recipe['sinhala']['title_si']}\n🍳 රෙසිපිය අහන්න / කියවන්න:\n{chef_url}"
         share = "https://wa.me/?text=" + urllib.parse.quote(msg)
+    fresh = st["state"] == "done" and time.time() - float(st.get("updated") or 0) < 120  # "Updated just now"
     return tpl.TemplateResponse(req, "sender.html", {"st": st, "r": recipe, "token": token, "chef_url": chef_url,
-                                                   "share": share, "qa": good_answers(token)})
+                                                   "share": share, "qa": good_answers(token), "remake": remake,
+                                                   "fresh": fresh, "busy": bool(busy)})
+
+
+@app.post("/h/{token}/delete")
+def delete_recipe(req: Request, token: str):
+    """Remove a recipe, its audio and its questions; the cook's link stops working. Refused while its job runs."""
+    need_auth(req)
+    try:
+        store.rdir(token)
+    except ValueError:
+        raise HTTPException(404)
+    with _jobs_lock:  # held while deleting, so a job can't start on a half-removed folder
+        if token in _running:
+            return RedirectResponse(f"/h/{token}?busy=1", status_code=303)
+        found = store.delete_recipe(token)
+    if not found:
+        raise HTTPException(404)
+    obs.event("recipe_removed", recipe=token)
+    return RedirectResponse("/?removed=1", status_code=303)
 
 
 @app.get("/api/status/{token}")
@@ -236,8 +258,12 @@ def chef(req: Request, token: str):
     r = with_fresh_audio(token, store.get_recipe(token))
     if not r:
         raise HTTPException(404, "not found")
-    qa = [q for q in good_answers(token) if q.get("id") is not None][-CHEF_ANSWERS:][::-1]
-    return tpl.TemplateResponse(req, "chef.html", {"r": r, "si": r["sinhala"], "token": token, "qa": qa})
+    lang = ui.cook_lang(req)  # ?lang=si|en, else the `lang` cookie, else Sinhala
+    resp = tpl.TemplateResponse(req, "chef.html", {"r": r, "token": token, "lang": lang, "t": ui.STRINGS[lang],
+                                                   "c": ui.cook_view(r, lang)})
+    if req.query_params.get("lang") in ui.LANGS:  # the switch without JavaScript: remember the choice
+        resp.set_cookie("lang", lang, max_age=60 * 60 * 24 * 365, samesite="lax")
+    return resp
 
 
 @app.get("/r/{token}/a/{name}")
@@ -345,7 +371,8 @@ async def ask(token: str, text: str = Form(""), audio_file: UploadFile | None = 
     obs.event("question_answered", question=qid, seconds=round(time.time() - t0, 2), model=ans.get("model"),
               scaled=bool(ans.get("scaled")))
     return {"id": qid, "heard_si": ans.get("heard_si", ""), "answer_si": ans["answer_si"],
-            "answer_en": ans.get("answer_en") or "", "audio": f"/r/{token}/qa/{qid}.mp3"}
+            "answer_en": ans.get("answer_en") or "", "question_en": ans.get("question_en") or "",
+            "audio": f"/r/{token}/qa/{qid}.mp3"}
 
 
 @app.get("/r/{token}/qa/{qid}.mp3")

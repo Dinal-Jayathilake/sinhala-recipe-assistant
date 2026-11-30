@@ -1,15 +1,16 @@
 {% extends "base.html" %}
-{% block lang %}si{% endblock %}
-{% block title %}ලින්ක් එක වැඩ කරන්නේ නෑ{% endblock %}
-{% block bodyclass %}side-chef no-bar{% endblock %}
-{% block preload %}<link rel="preload" href="{{ font('yaldevi-700-si.woff2') }}" as="font" type="font/woff2" crossorigin>{% endblock %}
-{% block sprite %}{{ sprite(['pot']) }}{% endblock %}
+{% block lang %}{{ lang }}{% endblock %}
+{% block title %}{{ t.lost_title }}{% endblock %}
+{% block bodyclass %}side-chef cook-{{ lang }} no-bar{% endblock %}
+{% block preload %}{% if lang == 'si' %}<link rel="preload" href="{{ font('yaldevi-700-si.woff2') }}" as="font" type="font/woff2" crossorigin>{% endif %}{% endblock %}
+{% block totop %}{{ t.to_top }}{% endblock %}
+{% block sprite %}{{ sprite(['pot', 'arrow-up']) }}{% endblock %}
 {% block body %}
 <main class="c-wrap c-lost">
   <section class="lost-in" aria-labelledby="lost-h">
     <div class="big-art">{{ pot_art() }}</div>
-    <h1 class="c-title" id="lost-h">මේ ලින්ක් එක වැඩ කරන්නේ නෑ</h1>
-    <p class="lede">ලින්ක් එක එවපු කෙනාගෙන් ආයෙත් ඉල්ලන්න.</p>
+    <h1 class="c-title" id="lost-h">{{ t.lost_h }}</h1>
+    <p class="lede">{{ t.lost_p }}</p>
   </section>
 </main>
 {% endblock %}

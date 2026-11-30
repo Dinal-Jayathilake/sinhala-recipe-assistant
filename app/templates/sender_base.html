@@ -1,15 +1,15 @@
 {% extends "base.html" %}
+{# The sender's pages: an app bar (way back on the left, where you are in the middle, actions on the right) over one
+   narrow column. Styles: app.css for the shared tokens, then sender.css for everything these pages draw. #}
+{% block head %}<link rel="stylesheet" href="{{ asset('/static/sender.css') }}">{% block shead %}{% endblock %}{% endblock %}
 {% block body %}
 <a class="skip" href="#main">Skip to content</a>
-{% block topbar %}
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="/">{{ pot_art() }}<span>Sinhala recipes</span></a>
-    <div class="topbar-end">{% block topnav %}{% endblock %}{{ theme_toggle("Switch between light and dark") }}</div>
-  </div>
+<header class="appbar">
+  {% block appbar_left %}<a class="icon-btn brand-btn" href="/" aria-label="Your recipes">{{ pot_art() }}</a>{% endblock %}
+  <span class="where">Sinhala recipes</span>
+  <div class="appbar-end">{% block appbar_right %}{% endblock %}{{ theme_toggle("Switch between light and dark") }}</div>
 </header>
-{% endblock %}
-<main id="main" class="wrap {% block mainclass %}{% endblock %}">
+<main id="main" class="s-main {% block mainclass %}{% endblock %}">
 {% block main %}{% endblock %}
 </main>
 {% block scripts %}{% endblock %}

@@ -277,26 +277,26 @@ def test_spoken_answer_says_the_written_numbers():
     assert qa.speech_for(out) == "කඩල ග්‍රෑම් 420ක් ගන්න."
 
 
-def test_chef_page_keeps_earlier_answers(web):
+def test_only_clean_answers_are_kept_as_history_and_shown_to_the_sender(web):
+    """The cook's page no longer lists earlier answers; they are the model's history and the sender's record.
+    An answer saved with raw JSON, or a question that arrived garbled, is in neither."""
     web, store, tok = web
     bench = Path(__file__).resolve().parent.parent / "bench" / "results"
     store.save_recipe(tok, {"token": tok, "video_id": "Gynu6NydVJQ", "video_url": "https://www.youtube.com/watch?v=Gynu6NydVJQ",
-                            "english": json.loads((bench / "extract/3.8-flash/Gynu6NydVJQ.json").read_text()),
-                            "sinhala": json.loads((bench / "adapt/4-hydrogen/Gynu6NydVJQ.json").read_text())})
+                            "english": json.loads((bench / "extract/3.8-flash/Gynu6NydVJQ.json").read_text(encoding="utf-8")),
+                            "sinhala": json.loads((bench / "adapt/4-hydrogen/Gynu6NydVJQ.json").read_text(encoding="utf-8"))})
     from fastapi.testclient import TestClient
-    page = TestClient(web.app).get(f"/r/{tok}").text
-    assert 'id="answers" aria-labelledby="qa-h" hidden' in page  # nothing asked yet
+    assert web.good_answers(tok) == []
     first = store.add_qa(tok, {"heard_si": "පළමු ප්‍රශ්නය", "answer_si": "පළමු උත්තරය", "by_voice": True})
     store.add_qa(tok, {"asked_text": "දෙවැනි ප්‍රශ්නය", "heard_si": "", "answer_si": "දෙවැනි උත්තරය"})
-    page = TestClient(web.app).get(f"/r/{tok}").text
-    assert 'aria-labelledby="qa-h" hidden' not in page
-    assert page.index("දෙවැනි උත්තරය") < page.index("පළමු උත්තරය")  # newest first
-    assert "දෙවැනි ප්‍රශ්නය" in page and f'/r/{tok}/qa/{first}.mp3' in page
     store.add_qa(tok, {"heard_si": "බටර්?", "answer_si": LEAKED})  # saved before the fix
-    page = TestClient(web.app).get(f"/r/{tok}").text
-    assert "Format strictly" not in page and "පළමු උත්තරය" in page
     store.add_qa(tok, {"asked_text": "????? ???????", "heard_si": "????? ???????", "answer_si": "ආයෙත් අහන්න."})
-    assert "????? ???????" not in TestClient(web.app).get(f"/r/{tok}").text
+    assert [q["answer_si"] for q in web.good_answers(tok)] == ["පළමු උත්තරය", "දෙවැනි උත්තරය"]
+    page = TestClient(web.app).get(f"/h/{tok}").text
+    assert "පළමු උත්තරය" in page and "දෙවැනි ප්‍රශ්නය" in page and f"/r/{tok}/qa/{first}.mp3" in page
+    assert "Format strictly" not in page and "????? ???????" not in page
+    cook = TestClient(web.app).get(f"/r/{tok}").text
+    assert "පළමු උත්තරය" not in cook  # the cook's page shows an answer when it is asked, not a list of old ones
 
 
 def test_question_ids_are_never_reused(web):
@@ -376,3 +376,36 @@ def test_answers_stored_before_the_translation_still_work(web, monkeypatch):
     assert out["answer_en"] == "Yes." and len(seen[0]["contents"]) == 5  # the old answer is history
     from fastapi.testclient import TestClient
     assert TestClient(web.app).get(f"/r/{tok}").status_code == 200
+
+
+# ---------- English of the question ----------
+
+def test_question_en_is_returned_and_english_there_never_retries(monkeypatch):
+    seen = fake_model(monkeypatch, Reply(parsed=qa.Answer(
+        answer_si="ඔව්.", speech_si="ඔව්.", answer_en="Yes.", question_en="Is it ready?")))
+    out = qa.answer(RECIPE, text="හරිද?")
+    assert len(seen) == 1 and out["question_en"] == "Is it ready?" and out["heard_si"] == "හරිද?"
+    assert "question_en" in qa.Answer.model_json_schema()["properties"] and "question_en" in qa.SYSTEM
+    fake_model(monkeypatch, Reply(parsed=qa.Answer(answer_si="ඔව්.", speech_si="ඔව්.", question_en='{"x": 1}')))
+    assert qa.answer(RECIPE, text="හරිද?")["question_en"] == ""
+
+
+def test_missing_question_en_is_fine(monkeypatch):
+    fake_model(monkeypatch, Reply(parsed=qa.Answer(answer_si="ඔව්.", speech_si="ඔව්.")))
+    assert qa.answer(RECIPE, text="හරිද?")["question_en"] == ""
+    fake_model(monkeypatch, Reply(text="ඔව්, හරි."))
+    assert qa.answer(RECIPE, text="හරිද?")["question_en"] == ""
+    assert qa.salvage('x {"answer_si": "ඔව්", "question_en": "Ready?"}')["question_en"] == "Ready?"
+    assert qa.salvage('{"answer_si": "ඔව්", "question_en": "Ready?", "speech_si": "ඔ')["question_en"] == "Ready?"
+    assert qa.salvage('{"answer_si": "ඔව්"}')["question_en"] == ""
+
+
+def test_ask_returns_and_stores_the_question_in_english(web, monkeypatch):
+    web, store, tok = web
+    store.save_recipe(tok, RECIPE)
+    fake_model(monkeypatch, Reply(parsed=qa.Answer(answer_si="ඔව්.", speech_si="ඔව්.", question_en="Is it right?")))
+    monkeypatch.setattr(web, "ensure_qa_audio", lambda *a: threading.Event())
+    from fastapi.testclient import TestClient
+    r = TestClient(web.app).post(f"/r/{tok}/ask", data={"text": "හරිද?"})
+    assert r.status_code == 200 and r.json()["question_en"] == "Is it right?"
+    assert store.qa_log(tok)[-1]["question_en"] == "Is it right?"

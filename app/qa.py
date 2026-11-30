@@ -34,6 +34,8 @@ Answer like a helpful person standing next to him in the kitchen:
 answer_si is the answer for reading (digits allowed). speech_si is the same answer as natural speech for a voice to read: no brackets or symbols, and exactly the same numbers as answer_si, written as digits (fractions too: 3/4, 1 1/2, never as words) with the unit word before them, e.g. ග්‍රෑම් 140ක්, තේ හැඳි 3/4ක්.
 
 answer_en is a plain, faithful English translation of answer_si, for a helper who doesn't read Sinhala to check the answer. Translate, don't add or drop anything: the same numbers, with units as English words or g, ml, kg, °C. Plain text only. The Sinhala-only rules above apply to answer_si and speech_si, not to answer_en.
+
+question_en is a plain English translation of his question as you understood it (empty if you couldn't understand it), so the helper can see what was answered. Plain text only.
 """
 
 UNIT_SI = {"g": "ග්‍රෑම්", "kg": "කිලෝ", "ml": "මිලි ලීටර්", "l": "ලීටර්", "cm": "සෙන්ටිමීටර්",
@@ -188,6 +190,8 @@ class Answer(BaseModel):
     speech_si: str = Field(description="the same answer as natural Sinhala speech for a voice to read")
     answer_en: str = Field("", description="a plain, faithful English translation of answer_si, same numbers; "
                                            "for a helper who can't read Sinhala")
+    question_en: str = Field("", description="a plain English translation of the cook's question as understood; "
+                                             "empty if it can't be understood")
 
 
 def _run_tool(scaler, call) -> dict:
@@ -242,9 +246,9 @@ def salvage(raw: str) -> dict:
             continue
         if isinstance(obj, dict) and isinstance(obj.get("answer_si"), str) and obj["answer_si"].strip():
             return {"answer_si": obj["answer_si"], "speech_si": str(obj.get("speech_si") or obj["answer_si"]),
-                    "answer_en": str(obj.get("answer_en") or "")}
+                    "answer_en": str(obj.get("answer_en") or ""), "question_en": str(obj.get("question_en") or "")}
     out = {}
-    for k in ("answer_si", "speech_si", "answer_en"):
+    for k in ("answer_si", "speech_si", "answer_en", "question_en"):
         m = re.search(_FIELD % k, raw, re.S)
         if m:
             try:
@@ -254,6 +258,7 @@ def salvage(raw: str) -> dict:
     if out.get("answer_si", "").strip():
         out.setdefault("speech_si", out["answer_si"])
         out.setdefault("answer_en", "")
+        out.setdefault("question_en", "")
         return out
     text = re.split(r"\{|```|\bjson\b", raw, maxsplit=1, flags=re.I)[0]
     text = re.sub(r"(?:[\s:,-]*[A-Za-z]+)+[\s:,.-]*$", "", text).strip()  # "... Format strictly as" before the JSON
@@ -261,10 +266,10 @@ def salvage(raw: str) -> dict:
 
 
 def clean_en(text) -> str:
-    """The English translation, or "" when there is none or it holds JSON (a missing translation is fine; JSON
+    """An English translation (answer_en, question_en), or "" when there is none or it holds JSON (a missing translation is fine; JSON
     shown to a tester is not)."""
     text = str(text or "").strip()
-    if re.search(r'[{}]|```|"(?:answer|speech)_(?:si|en)"', text):
+    if re.search(r'[{}]|```|"(?:answer|speech|question)_(?:si|en)"', text):
         return ""
     return text
 
@@ -288,7 +293,7 @@ def speech_for(out: dict) -> str:
 
 def problems(out: dict) -> set[str]:
     """Anything in the answer that isn't plain Sinhala: JSON, English words, other scripts. Only answer_si and
-    speech_si are policed: answer_en is English on purpose, and is cleaned by clean_en instead."""
+    speech_si are policed: answer_en and question_en are English on purpose, and are cleaned by clean_en instead."""
     if not out.get("answer_si", "").strip():
         return {"empty answer"}
     return script_problems(out["answer_si"]) | script_problems(out.get("speech_si", ""))
@@ -316,10 +321,14 @@ def answer(recipe: dict, *, text: Optional[str] = None, audio: Optional[bytes] =
                 break
             raise
         en = out.pop("answer_en", "")
+        q_en = out.pop("question_en", "")
         out = {k: _tidy(v) for k, v in out.items()}
         out["answer_en"] = clean_en(en)
+        out["question_en"] = clean_en(q_en)
         if en and not out["answer_en"]:
             obs.event("answer_en_dropped", level=logging.WARNING, attempt=attempt + 1)
+        if q_en and not out["question_en"]:
+            obs.event("question_en_dropped", level=logging.WARNING, attempt=attempt + 1)
         bad = problems(out)
         if best is None or len(bad) < len(best[1]):
             best = (out, bad, model, scaled)

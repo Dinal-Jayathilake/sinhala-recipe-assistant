@@ -4,10 +4,11 @@
  * listening to these events on `document`:
  *   ask:state    {state: "idle"|"recording"|"sending", seconds?, level?}
  *   ask:question {qid, text, byVoice}
- *   ask:answer   {qid, id, heard_si, answer_si, audio}
+ *   ask:answer   {qid, id, heard_si, answer_si, answer_en, audio}
  *   ask:failed   {qid?, reason: "network"|"server"|"too_short"|"unclear"|"no_mic"|"limit", message}
  *   ask:audio    {id, state: "loading"|"playing"|"paused"|"ended"|"blocked"|"error"}
  * Markup hooks: <form data-ask-form> with [name=text], <button data-ask-mic>, optional <button data-ask-cancel>.
+ * The mic button sends the typed question when there is one, and records otherwise.
  * API: Ask.play(id[, url]) toggles an answer's voice, Ask.stopAudio(), Ask.send(text), Ask.toggleMic().
  * Ask.media is the answer player and Ask.key() names the answer loaded in it ("qa:<id>", or null), for seek bars.
  *
@@ -19,15 +20,10 @@
   var T = (window.SRA || {}).token;
   if (!T) return;
 
-  var SAY = {
-    network: 'සමාවෙන්න, අන්තර්ජාලය හරියට නෑ වගේ. ආයෙත් අහන්න.',
-    server: 'සමාවෙන්න, දැන් උත්තර දෙන්න බැරි වුණා. ආයෙත් අහන්න.',
-    too_short: 'ප්‍රශ්නය ඇහුණේ නෑ. බොත්තම ඔබලා ටිකක් වෙලා කතා කරන්න.',
-    no_mic: 'මයික් එක පාවිච්චි කරන්න බෑ. ප්‍රශ්නය ලියලා යවන්න.',
-    mic_denied: 'මයික් එකට අවසර නෑ. ප්‍රශ්නය ලියලා යවන්න, නැත්නම් සැකසුම් වලින් අවසර දෙන්න.',
-    limit: 'අද ප්‍රශ්න ගොඩක් අහලා. හෙට ආයෙත් උත්සාහ කරන්න.',
-    unclear: 'සමාවෙන්න, ප්‍රශ්නය හරියට ඇහුණේ නෑ. ආයෙත් ටිකක් ළඟින් කියන්න.'
-  };
+  // what to say when something goes wrong, in the page's language (ui.STRINGS via window.SRA.t)
+  var TT = (window.SRA || {}).t || {};
+  var SAY = {};
+  ['network', 'server', 'too_short', 'no_mic', 'mic_denied', 'limit', 'unclear'].forEach(function (k) { SAY[k] = TT['err_' + k] || ''; });
   var MAX_SECONDS = 30, MIN_SECONDS = 0.8;
   var SILENT = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAykAWlpaWlpaWlpaWlpaWlpaWnt7e3t7e3t7e3t7e3t7e3t7nJycnJycnJycnJycnJycnL29vb29vb29vb29vb29vb293t7e3t7e3t7e3t7e3t7e3t7/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCowAAAAAAAAMpso+sIAAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';
 
@@ -124,10 +120,11 @@
         return r.json().catch(function () { return {}; }).then(function (j) {
           if (!r.ok) {
             var reason = j.reason || (r.status === 429 ? 'limit' : r.status === 422 ? 'too_short' : 'server');
-            fire('failed', { qid: qid, reason: reason, message: j.error || SAY[reason] || SAY.server });
+            fire('failed', { qid: qid, reason: reason, message: SAY[reason] || j.error || SAY.server });
             return;
           }
-          fire('answer', { qid: qid, id: j.id, heard_si: j.heard_si || '', answer_si: j.answer_si || '', audio: j.audio || urlFor(j.id) });
+          fire('answer', { qid: qid, id: j.id, heard_si: j.heard_si || '', answer_si: j.answer_si || '', answer_en: j.answer_en || '',
+                            audio: j.audio || urlFor(j.id) });
           playAnswer(j.id, j.audio);
         });
       })
@@ -252,12 +249,24 @@
     var inp = f.querySelector('[name=text]');
     var t = inp ? inp.value : '';
     if (!t.trim()) return;
-    if (inp) inp.value = '';
+    if (inp) { inp.value = ''; inp.dispatchEvent(new Event('input', { bubbles: true })); }
     sendText(t);
   });
   document.addEventListener('click', function (e) {
     var m = e.target.closest && e.target.closest('[data-ask-mic]');
-    if (m) { e.preventDefault(); toggleMic(); return; }
+    if (m) {
+      e.preventDefault();
+      // words in the box: the button is a send arrow and sends them; an empty box: it records
+      var f = m.closest('[data-ask-form]'), inp = f && f.querySelector('[name=text]');
+      if (inp && inp.value.trim() && !(rec && rec.state === 'recording')) {
+        var t = inp.value; inp.value = '';
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+        sendText(t);
+        return;
+      }
+      toggleMic();
+      return;
+    }
     var c = e.target.closest && e.target.closest('[data-ask-cancel]');
     if (c) { e.preventDefault(); cancelRec(); }
   });

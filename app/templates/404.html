@@ -1,10 +1,10 @@
 {% extends "sender_base.html" %}
 {% block title %}Not found · Sinhala recipes{% endblock %}
-{% block mainclass %}narrow lost{% endblock %}
+{% block mainclass %}lost{% endblock %}
 {% block main %}
-<section class="hi" aria-labelledby="lost-title">
-  <h1 id="lost-title">No recipe here. <span>The link may be cut short.</span></h1>
-  <p class="lede">This link doesn't match a recipe. It may have been copied only in part, or the recipe was removed.</p>
-  <a class="btn btn-go btn-lg" href="/">All recipes</a>
+<section class="hero" aria-labelledby="lost-title">
+  <h1 id="lost-title" class="s-title">No recipe here. <span class="plain">The link may be cut short.</span></h1>
+  <p class="why">This link doesn't match a recipe. It may have been copied only in part, or the recipe was removed.</p>
 </section>
+<a class="go" href="/">All recipes</a>
 {% endblock %}

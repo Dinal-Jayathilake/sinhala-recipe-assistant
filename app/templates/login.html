@@ -1,22 +1,23 @@
 {% extends "sender_base.html" %}
 {% block title %}Sign in · Sinhala recipes{% endblock %}
-{% block mainclass %}narrow login{% endblock %}
+{% block mainclass %}login{% endblock %}
+{% block appbar_left %}<span class="icon-btn brand-btn" aria-hidden="true">{{ pot_art() }}</span>{% endblock %}
 {% block main %}
-<section class="hi" aria-labelledby="login-title">
-  <h1 id="login-title">Sign in. <span>Then paste a video.</span></h1>
-  <p class="lede">Enter the password to make recipes and share them.</p>
+<section class="hero" aria-labelledby="login-title">
+  <h1 id="login-title" class="s-title">Sign in. <span class="plain">Then paste a video.</span></h1>
+  <p class="why">Enter the password to make recipes and share them.</p>
 </section>
 <form class="intake" method="post" action="/login">
   <label class="label" for="pw">Password</label>
-  <div class="field pw{% if bad %} is-bad{% endif %}">
+  <div class="paste pw{% if bad %} is-bad{% endif %}">
     {{ icon('lock') }}
-    <input class="field-input" id="pw" name="password" type="password" autocomplete="current-password" autofocus required
+    <input class="paste-in" id="pw" name="password" type="password" autocomplete="current-password" autofocus required
            {% if bad %}aria-invalid="true" aria-describedby="pw-error"{% endif %}>
     <button class="pw-toggle" type="button" data-pw-toggle aria-label="Show password" aria-pressed="false" data-js-only hidden>{{ icon('eye') }}</button>
   </div>
-  {% if bad %}<p class="field-error" id="pw-error" role="alert">{{ icon('alert') }}<span>That password didn't work. Check it and try again.</span></p>{% endif %}
+  {% if bad %}<p class="field-bad" id="pw-error" role="alert">{{ icon('alert') }}<span>That password didn't work. Check it and try again.</span></p>{% endif %}
   <input type="hidden" name="next" value="{{ next }}">
-  <button class="btn btn-go btn-lg btn-block" type="submit">Sign in</button>
+  <button class="go" type="submit">Sign in</button>
 </form>
 {% endblock %}
 {% block scripts %}<script src="{{ asset('/static/sender.js') }}" defer></script>{% endblock %}

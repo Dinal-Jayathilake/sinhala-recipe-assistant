@@ -72,6 +72,9 @@ def adapt(ex: Extraction, usage: Usage, max_fixes: int = 2) -> tuple[RecipeSi, s
     if problems:
         obs.event("checks_still_failing", level=logging.WARNING, stage="adapt", round=rounds,
                   problems=problems[:40], count=len(problems))
+    mirror = checks.check_english_mirror(r)
+    if mirror:
+        obs.event("english_mirror_differs", level=logging.WARNING, problems=mirror[:40], count=len(mirror))
     return r, model, problems, rounds
 
 

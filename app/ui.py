@@ -49,6 +49,7 @@ _LUCIDE = {
     "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     "arrow-up": '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
     "chevron-right": '<path d="m9 18 6-6-6-6"/>',
+    "chevron-left": '<path d="m15 18-6-6 6-6"/>',
     "list-ordered": '<path d="M10 12h11"/><path d="M10 18h11"/><path d="M10 6h11"/><path d="M4 10h2"/><path d="M4 6h1v4"/>'
                     '<path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/>',
     "receipt": '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/>'
@@ -80,6 +81,9 @@ _LUCIDE = {
                 '<path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/>',
     "link": '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>'
             '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    "more": '<circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>',
+    "trash": '<path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>'
+             '<path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
     "ticket": '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>'
               '<path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
 }
@@ -104,10 +108,11 @@ _SOLID = {"play", "pause"}  # outline shapes that read better filled at button s
 
 CHEF_ICONS = ("play", "pause", "mic", "keyboard", "send", "x", "check", "clock", "users", "arrow-left",
               "arrow-right", "external", "bulb", "spinner", "flame", "list", "list-ordered", "question", "alert",
-              "wifi-off", "youtube", "pot", "eye", "sun", "moon", "arrow-up")
+              "wifi-off", "youtube", "pot", "eye", "sun", "moon", "arrow-up", "chevron-left")
 SENDER_ICONS = ("play", "pause", "check", "arrow-left", "arrow-right", "external", "copy", "refresh", "alert",
               "spinner", "circle-check", "circle-x", "lock", "mic", "keyboard", "whatsapp", "youtube", "clock",
-              "users", "x", "pot", "question", "bulb", "eye", "link", "arrow-up", "chevron-right", "receipt", "sun", "moon")
+              "users", "x", "pot", "question", "bulb", "eye", "link", "arrow-up", "chevron-right", "receipt", "sun", "moon",
+              "more", "trash")
 
 
 def icon(name: str, cls: str = "") -> Markup:
@@ -369,6 +374,121 @@ def video_id_for(token: str) -> str:
     return ""
 
 
+# ---------- the cook's page: words in two languages ----------
+# Every word the cook's page shows, in Sinhala and English. The template gets the table as `t`; chef.js and ask.js
+# get the same table as JSON (window.SRA.t). "{n}" and "{total}" are filled in where they appear.
+STRINGS = {
+    "si": {
+        "lang_name": "සිං", "lang_label": "භාෂාව", "back": "ආපසු", "theme": "එළිය හෝ අඳුරු පෙනුම මාරු කරන්න",
+        "to_top": "උඩටම යන්න",
+        "where_home": "ලෑස්ති වෙන්න", "where_done": "ඉවරයි", "step_of": "පියවර {total}න් {n}",
+        "time": "මුළු කාලය", "serves": "{n} දෙනෙකුට",
+        "ing_h": "අමුද්‍රව්‍ය", "ing_listen": "අමුද්‍රව්‍ය අහන්න", "ing_seek": "අමුද්‍රව්‍ය: ඉස්සරහට හෝ පස්සට යන්න",
+        "ing_ready": "{name} ලෑස්තියි", "or": "නැත්නම්", "tools": "අවශ්‍ය උපකරණ", "kitchen_note": "කුස්සියට ඉඟියක්",
+        "start": "උයන්න පටන් ගන්න",
+        "listen_step": "පියවර {n} අහන්න", "step_seek": "පියවර {n}: ඉස්සරහට හෝ පස්සට යන්න", "look_for": "බලාගන්න",
+        "prev": "කලින්", "next": "ඊළඟ", "finish": "ඉවරයි",
+        "done_h": "රසට කන්න!", "tips_h": "ඉඟි", "all_listen": "මුළු රෙසිපියම අහන්න",
+        "all_seek": "මුළු රෙසිපිය: ඉස්සරහට හෝ පස්සට යන්න", "video": "මුල් වීඩියෝව බලන්න", "again": "මුල ඉඳන් ආයෙත්",
+        "ask_ph": "ප්‍රශ්නයක් අහන්න…", "ask_label": "ප්‍රශ්නය", "mic": "කතා කරලා අහන්න", "send": "යවන්න",
+        "stop": "කතා කරලා ඉවර නම් ඔබන්න", "cancel": "අවලංගු කරන්න",
+        "answer": "උත්තරය", "ok": "හරි", "hear": "උත්තරය අහන්න", "answer_seek": "උත්තරය: ඉස්සරහට හෝ පස්සට යන්න",
+        "w_hear": "ප්‍රශ්නය අහගන්නවා…", "w_find": "උත්තරය හොයනවා…", "w_soon": "තව ටිකයි…", "w_voice": "හඬ ලෑස්ති කරනවා…",
+        "voice_err": "හඬ ආවේ නෑ. ආයෙත් ඔබන්න.",
+        "err_network": "සමාවෙන්න, අන්තර්ජාලය හරියට නෑ වගේ. ආයෙත් අහන්න.",
+        "err_server": "සමාවෙන්න, දැන් උත්තර දෙන්න බැරි වුණා. ආයෙත් අහන්න.",
+        "err_too_short": "ප්‍රශ්නය ඇහුණේ නෑ. බොත්තම ඔබලා ටිකක් වෙලා කතා කරන්න.",
+        "err_no_mic": "මයික් එක පාවිච්චි කරන්න බෑ. ප්‍රශ්නය ලියලා යවන්න.",
+        "err_mic_denied": "මයික් එකට අවසර නෑ. ප්‍රශ්නය ලියලා යවන්න, නැත්නම් සැකසුම් වලින් අවසර දෙන්න.",
+        "err_limit": "අද ප්‍රශ්න ගොඩක් අහලා. හෙට ආයෙත් උත්සාහ කරන්න.",
+        "err_unclear": "සමාවෙන්න, ප්‍රශ්නය හරියට ඇහුණේ නෑ. ආයෙත් ටිකක් ළඟින් කියන්න.",
+        "lost_title": "ලින්ක් එක වැඩ කරන්නේ නෑ", "lost_h": "මේ ලින්ක් එක වැඩ කරන්නේ නෑ",
+        "lost_p": "ලින්ක් එක එවපු කෙනාගෙන් ආයෙත් ඉල්ලන්න.",
+    },
+    "en": {
+        "lang_name": "EN", "lang_label": "Language", "back": "Back", "theme": "Switch between light and dark",
+        "to_top": "Back to top",
+        "where_home": "Get ready", "where_done": "Finished", "step_of": "Step {n} of {total}",
+        "time": "Total time", "serves": "Serves {n}",
+        "ing_h": "Ingredients", "ing_listen": "Listen to the ingredients", "ing_seek": "Ingredients: move forward or back",
+        "ing_ready": "{name} is ready", "or": "Or", "tools": "You will need", "kitchen_note": "Kitchen tip",
+        "start": "Start cooking",
+        "listen_step": "Listen to step {n}", "step_seek": "Step {n}: move forward or back", "look_for": "Look for",
+        "prev": "Back", "next": "Next", "finish": "Done",
+        "done_h": "Enjoy!", "tips_h": "Tips", "all_listen": "Listen to the whole recipe",
+        "all_seek": "Whole recipe: move forward or back", "video": "Watch the original video", "again": "Start again",
+        "ask_ph": "Ask a question…", "ask_label": "Question", "mic": "Ask by voice", "send": "Send",
+        "stop": "Tap when you have finished speaking", "cancel": "Cancel",
+        "answer": "Answer", "ok": "OK", "hear": "Listen to the answer", "answer_seek": "Answer: move forward or back",
+        "w_hear": "Listening to your question…", "w_find": "Finding the answer…", "w_soon": "Almost there…",
+        "w_voice": "Preparing the voice…", "voice_err": "The voice didn't come. Tap again.",
+        "err_network": "Sorry, the internet connection seems weak. Please ask again.",
+        "err_server": "Sorry, the answer couldn't be found just now. Please ask again.",
+        "err_too_short": "The question wasn't heard. Hold on a little longer while you speak.",
+        "err_no_mic": "The microphone can't be used. Type your question instead.",
+        "err_mic_denied": "No permission for the microphone. Type your question, or allow it in settings.",
+        "err_limit": "A lot of questions were asked today. Please try again tomorrow.",
+        "err_unclear": "Sorry, the question wasn't clear. Please say it again, a little closer.",
+        "lost_title": "This link doesn't work", "lost_h": "This link doesn't work",
+        "lost_p": "Ask the person who sent it for the link again.",
+    },
+}
+LANGS = ("si", "en")
+
+
+def cook_lang(request) -> str:
+    """The cook's language: ?lang=si|en first (it works without JavaScript), then the `lang` cookie, else Sinhala."""
+    q = request.query_params.get("lang")
+    if q in LANGS:
+        return q
+    c = request.cookies.get("lang")
+    return c if c in LANGS else "si"
+
+
+_SINHALA = re.compile(r"[\u0D80-\u0DFF]")
+
+
+def lang_attr(text, page_lang: str) -> Markup:
+    """' lang="si"' on a piece of Sinhala shown on the English page (a fallback), so it gets the Sinhala font."""
+    return Markup(' lang="si"') if page_lang == "en" and text and _SINHALA.search(str(text)) else Markup("")
+
+
+def cook_view(recipe: dict, lang: str) -> dict:
+    """What the cook's page shows, in one language. Audio is always Sinhala; in English the words come from
+    english_view(), falling back to the Sinhala piece by piece where there is no English."""
+    si = recipe.get("sinhala") or {}
+    t = STRINGS[lang]
+    ings = [{"id": i.get("id"), "name": i.get("name_si") or "", "amount": i.get("amount_si") or "",
+             "sub": i.get("substitute_si") or None} for i in si.get("ingredients") or []]
+    steps = [{"n": s.get("n"), "text": s.get("text_si") or "", "cue": s.get("cue_si") or None}
+             for s in si.get("steps") or []]
+    view = {"title": si.get("title_si") or "", "time": si.get("time_si") or "",
+            "serves": t["serves"].replace("{n}", str(si["servings"])) if si.get("servings") else "",
+            "ingredients": ings, "steps": steps, "tips": list(si.get("tips_si") or []),
+            "kitchen_note": si.get("kitchen_note_si") or None, "tools": list(si.get("equipment_si") or [])}
+    if lang != "en":
+        return view
+    ev = english_view(recipe)
+    en_ing = {i.get("id"): i for i in ev.get("ingredients") or []}
+    for i in ings:
+        e = en_ing.get(i["id"]) or {}
+        i["name"] = e.get("name") or i["name"]
+        i["amount"] = e.get("amount") or i["amount"]
+        i["sub"] = e.get("substitute") or i["sub"]
+    en_steps = {s.get("n"): s for s in ev.get("steps") or []}
+    for s in steps:
+        e = en_steps.get(s["n"]) or {}
+        s["text"] = e.get("text") or s["text"]
+        if s["cue"]:
+            s["cue"] = e.get("cue") or s["cue"]
+    view["title"] = ev.get("title") or view["title"]
+    view["time"] = ev.get("time") or (minutes_en(ev["total_minutes"]) if ev.get("total_minutes") else view["time"])
+    view["tips"] = list(ev.get("tips") or view["tips"])
+    view["kitchen_note"] = ev.get("kitchen_note") or view["kitchen_note"]
+    view["tools"] = list(ev.get("equipment") or view["tools"])
+    return view
+
+
 # ---------- friendly 404s ----------
 
 _CHEF_PAGE = re.compile(r"^/r/[^/]+/?$")
@@ -385,13 +505,16 @@ def install(app, tpl) -> None:
     env.filters.update(ago=ago, elapsed=elapsed, seconds_en=seconds_en, minutes_en=minutes_en, minutes_si=minutes_si,
                        usd=usd)
     env.globals.update(icon=icon, sprite=sprite, seek_bar=seek_bar, clip_seconds=clip_seconds, theme_toggle=theme_toggle, doodles=doodles, pot_art=pot_art, asset=asset, font=font,
-                       video_id_for=video_id_for, english_view=english_view, step_flags=step_flags,
+                       video_id_for=video_id_for, english_view=english_view, step_flags=step_flags, lang_attr=lang_attr,
                        state_label=lambda s: STATE_LABELS.get(s, s or "Unknown"),
                        CHEF_ICONS=CHEF_ICONS, SENDER_ICONS=SENDER_ICONS)
 
     def not_found(request):
         chef = bool(_CHEF_PAGE.match(request.url.path))
-        return tpl.TemplateResponse(request, "404_chef.html" if chef else "404.html", {}, status_code=404)
+        if chef:
+            lang = cook_lang(request)
+            return tpl.TemplateResponse(request, "404_chef.html", {"lang": lang, "t": STRINGS[lang]}, status_code=404)
+        return tpl.TemplateResponse(request, "404.html", {}, status_code=404)
 
     async def http_error(request, exc):
         # Only page-style 404s get HTML. Redirects (need_auth's 303), API errors, audio and static files pass through.

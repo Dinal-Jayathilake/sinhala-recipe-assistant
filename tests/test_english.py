@@ -53,7 +53,7 @@ def test_amounts_follow_the_sinhala_side_in_its_order():
     assert rows["butter"]["name"] == "unsalted butter, softened" and rows["butter"]["note_si"] == "මෘදු කරගන්න"
     assert rows["chicken"]["amount"] == "1 1/4 kg"
     assert rows["salt"]["amount"] == "1/4 tsp" and rows["parsley"]["amount"] == "2 tbsp"
-    assert rows["garlic"]["amount"] == "4"
+    assert rows["garlic"]["amount"] == "4 cloves"  # a counted item reads as the video says it, not a bare "4"
     assert rows["pepper"]["amount"] == "to taste" and rows["pepper"]["estimated"] is True  # no metric: the video's words
     assert rows["parsley"]["substitute_si"] == "කොත්තමල්ලි කොළ" and rows["salt"]["substitute_si"] is None
 
@@ -114,3 +114,45 @@ def test_every_stored_recipe_renders():
             assert isinstance(i["amount"], str) and isinstance(i["estimated"], bool), name
         for s in v["steps"]:
             assert s["temp_estimated"] in (True, False) and s["duration_estimated"] in (True, False), name
+
+
+# ---------- the English mirror written by the adapt call ----------
+
+def _mirrored():
+    import copy
+    r = copy.deepcopy(RECIPE)
+    si = r["sinhala"]
+    si.update(title_en="Garlic bread", summary_en="Soft bread with garlic butter.", time_en="About 25 minutes",
+              equipment_en=["Oven", "Baking tray"], kitchen_note_en="No oven? Cook it in a pan with a lid.",
+              tips_en=["Use soft butter."])
+    rows = {i["id"]: i for i in si["ingredients"]}
+    rows["butter"].update(name_en="Butter", amount_en="140 g (about 10 tbsp)", note_en="Soften it")
+    rows["parsley"].update(name_en="Parsley", amount_en="2 tbsp", substitute_en="Coriander leaves")
+    si["steps"] = [{"n": 1, "text_si": "x", "text_en": "Heat the oven to about 175°C."},
+                   {"n": 2, "text_si": "x", "text_en": "Mix 140 g butter with the garlic.", "cue_en": "A smooth paste"},
+                   {"n": 3, "text_si": "x", "text_en": "Bake for about 10 minutes at 180°C."}]
+    return r
+
+
+def test_mirror_is_preferred_when_present():
+    v = english_view(_mirrored())
+    assert v["mirrored"] is True
+    assert (v["title"], v["summary"], v["time"]) == ("Garlic bread", "Soft bread with garlic butter.", "About 25 minutes")
+    assert v["equipment"] == ["Oven", "Baking tray"] and v["kitchen_note"].startswith("No oven")
+    assert v["kitchen_note_si"].startswith("ඕවන්")
+    rows = {i["id"]: i for i in v["ingredients"]}
+    assert rows["butter"]["name"] == "Butter" and rows["butter"]["amount"] == "140 g (about 10 tbsp)"
+    assert rows["butter"]["note"] == "Soften it" and rows["butter"]["note_si"] == "මෘදු කරගන්න"
+    assert rows["parsley"]["substitute"] == "Coriander leaves" and rows["parsley"]["substitute_si"] == "කොත්තමල්ලි කොළ"
+    assert rows["garlic"]["name"] == "garlic cloves, minced" and rows["garlic"]["amount"] == "4 cloves"  # no mirror: fallback
+    s1, s2, _ = v["steps"]
+    assert s1["text"] == "Heat the oven to about 175°C." and s1["temp_c"] == 175 and s1["temp_estimated"] is True
+    assert s2["cue"] == "A smooth paste"
+
+
+def test_without_the_mirror_the_view_is_unchanged():
+    v = english_view(RECIPE)
+    assert v["mirrored"] is False and v["time"] is None and v["kitchen_note"] is None
+    assert v["title"] == "Garlic bread" and v["steps"][0]["text"] == "Preheat the oven to 350F."
+    assert all(i["substitute"] is None and i["note"] is None for i in v["ingredients"])
+    assert v["equipment"] == ["oven", "baking sheet"] and v["tips"] == ["Use soft butter."]

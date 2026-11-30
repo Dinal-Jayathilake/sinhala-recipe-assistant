@@ -20,7 +20,7 @@ LANGUAGE
 - Everyday spoken Sinhala as used in a Sri Lankan home kitchen: simple, warm, direct. Not formal or literary Sinhala.
 - Use the polite instruction forms common in Sinhala recipes: "කපාගන්න", "දාන්න", "හොඳට කලවම් කරන්න".
 - Use the words Sri Lankan cooks actually use. Where the everyday word is an English loanword, write it in Sinhala script (බටර්, චීස්, ඕවන්, ෆ්‍රයිං පෑන්, ස්පැගටි).
-- Write ONLY in Sinhala script. No English or Latin letters except the unit abbreviations g, kg, ml, °C. Never use letters from Tamil, Telugu, Arabic, Hindi or any other script.
+- Write ONLY in Sinhala script (this applies to the Sinhala fields; the *_en fields are English, see ENGLISH MIRROR). No English or Latin letters except the unit abbreviations g, kg, ml, °C. Never use letters from Tamil, Telugu, Arabic, Hindi or any other script.
 - Words that are easy to get wrong: a white, yellow, brown or Spanish onion is ලොකු ලූනු (never සුදු ලූනු, which means garlic); shallots are රතු ලූනු; spring onions or scallions are ලූනු කොළ; bell pepper or capsicum is මාළු මිරිස්; coriander or cilantro leaves are කොත්තමල්ලි කොළ.
 
 MEASUREMENTS (use the provided "use" values exactly; do not recalculate)
@@ -43,6 +43,10 @@ STEPS
 
 INTRO SPEECH
 - intro_speech_si: spoken introduction to be read aloud first: the dish name, one line about it, how many people it serves, then the full ingredient list with amounts (numbers as digits, no brackets), then the equipment needed.
+
+ENGLISH MIRROR (for helpers who can't read Sinhala; the cook never sees it)
+- Every *_en field is a plain, faithful English translation of the Sinhala field beside it, as you just wrote it: title_en, summary_en, time_en, equipment_en, kitchen_note_en, tips_en; per ingredient name_en, amount_en, substitute_en, note_en; per step text_en, cue_en.
+- Same numbers, same metric units (g, ml, tsp, tbsp, °C), same substitutes, approximations and warnings, e.g. amount_en "140 g (about 10 tbsp)", "4 cloves". Do not copy the video's wording or its cups, ounces or °F. Do not add or drop information. Leave a *_en field empty or null when its Sinhala field is.
 
 Return JSON only, matching the schema.
 """

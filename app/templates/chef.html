@@ -1,158 +1,117 @@
 {% extends "base.html" %}
-{% block lang %}si{% endblock %}
-{% block title %}{{ si.title_si }}{% endblock %}
-{% block bodyclass %}side-chef{% endblock %}
-{% block totop %}උඩටම යන්න{% endblock %}
+{% block lang %}{{ lang }}{% endblock %}
+{% block title %}{{ c.title }}{% endblock %}
+{% block bodyclass %}side-chef cook-{{ lang }}{% endblock %}
+{% block totop %}{{ t.to_top }}{% endblock %}
 {% block preload %}
 <link rel="preload" href="{{ font('noto-sans-sinhala-si.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ font('yaldevi-700-si.woff2') }}" as="font" type="font/woff2" crossorigin>
+{% if lang == 'si' %}<link rel="preload" href="{{ font('yaldevi-700-si.woff2') }}" as="font" type="font/woff2" crossorigin>
+{% else %}<link rel="preload" href="{{ font('urbanist.woff2') }}" as="font" type="font/woff2" crossorigin>{% endif %}
 {% endblock %}
 {% block sprite %}{{ sprite(CHEF_ICONS) }}{% endblock %}
-{% macro disc() %}<span class="disc" aria-hidden="true">{{ icon('play', 'i-play') }}{{ icon('pause', 'i-pause') }}{{ icon('spinner', 'i-spinner') }}</span>{% endmacro %}
+{# One audio player, the same everywhere: a round play button, what it plays, a seek line. Without JavaScript the
+   button is a plain link to the MP3. #}
+{% macro player(href, label, seek_label, lead=false, attrs='') -%}
+<div class="player{% if lead %} lead{% endif %}">
+  <a class="disc" href="{{ href }}" data-play {{ attrs|safe }} aria-label="{{ label }}"><span aria-hidden="true">{{ icon('play', 'i-play') }}{{ icon('pause', 'i-pause') }}{{ icon('spinner', 'i-spinner') }}</span></a>
+  <b class="player-lbl">{{ label }}</b>
+  {{ seek_bar(href, seek_label, clip_seconds(token, href.rsplit('/', 1)[-1])) }}
+</div>
+{%- endmacro %}
 {% block body %}
-{% set n_steps = si.steps|length %}
-<main class="c-wrap">
-  <header class="c-head">
-    <div class="c-title-row"><h1 class="c-title">{{ si.title_si }}</h1>{{ theme_toggle("එළිය හෝ අඳුරු පෙනුම මාරු කරන්න") }}</div>
-    <p class="metas lg">
-      {% if si.time_si %}<span>{{ icon('clock') }}<span class="vh">මුළු කාලය </span>{{ si.time_si }}</span>{% endif %}
-      {% if si.servings %}<span>{{ icon('users') }}{{ si.servings }} දෙනෙකුට</span>{% endif %}
-    </p>
-  </header>
-
-  <div class="bento">
-    {% if r.audio and r.audio.intro %}
-    {% set href = '/r/' ~ token ~ '/a/' ~ r.audio.intro %}
-    {# The link covers the whole tile (app.css); the seek bar sits on top of it, where the progress line used to be. #}
-    <div class="tile tile-go">
-      <a class="play play-lead" href="{{ href }}" data-play>
-        {{ disc() }}<span class="lbl-wrap"><span class="lbl">අමුද්‍රව්‍ය අහන්න</span><span class="sub">මුලින්ම මේක අහලා බඩු ලෑස්ති කරගන්න</span></span>
-      </a>
-      {{ seek_bar(href, 'අමුද්‍රව්‍ය: ඉස්සරහට හෝ පස්සට යන්න', clip_seconds(token, r.audio.intro)) }}
+{% set n_steps = c.steps|length %}
+{% set other = 'en' if lang == 'si' else 'si' %}
+<header class="appbar cook-bar">
+  <div class="appbar-in">
+    <button class="icon-btn" type="button" data-back aria-label="{{ t.back }}" hidden>{{ icon('chevron-left') }}</button>
+    <p class="where" data-where aria-live="polite">{{ t.where_home }}</p>
+    <div class="appbar-end">
+      <nav class="langsw" data-lang="{{ lang }}" aria-label="{{ t.lang_label }}">
+        <a href="?lang=si" hreflang="si" lang="si" data-set-lang="si"{% if lang == 'si' %} aria-current="true"{% endif %}>සිං</a>
+        <a href="?lang=en" hreflang="en" lang="en" data-set-lang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>EN</a>
+      </nav>
+      {{ theme_toggle(t.theme) }}
     </div>
-    {% endif %}
-    <a class="tile" href="#cook"><span class="icn" aria-hidden="true">{{ icon('list-ordered') }}</span><span class="lbl-wrap"><span class="lbl">පියවරෙන් පියවර</span><span class="sub">පියවර {{ n_steps }}</span></span></a>
   </div>
+  <div class="track" data-track aria-hidden="true"><i></i></div>
+</header>
 
-  <section class="c-sec" id="ingredients" aria-labelledby="ing-h">
-    <div class="list-h">
-      <h2 id="ing-h">අමුද්‍රව්‍ය</h2>
-      <span class="tally" data-tally data-total="{{ si.ingredients|length }}">{{ icon('check') }}<span>{{ si.ingredients|length }}</span></span>
+<main class="c-wrap cook">
+  {# Get ready #}
+  <section class="view is-on" data-view="home" id="ready" aria-labelledby="title">
+    <h1 class="c-title" id="title">{{ c.title }}</h1>
+    {% if c.time or c.serves %}
+    <p class="metas lg">
+      {% if c.time %}<span>{{ icon('clock') }}<span class="vh">{{ t.time }} </span><span{{ lang_attr(c.time, lang) }}>{{ c.time }}</span></span>{% endif %}
+      {% if c.serves %}<span>{{ icon('users') }}{{ c.serves }}</span>{% endif %}
+    </p>
+    {% endif %}
+    {% if r.audio and r.audio.intro %}{{ player('/r/' ~ token ~ '/a/' ~ r.audio.intro, t.ing_listen, t.ing_seek, lead=true) }}{% endif %}
+    <div class="sec">
+      <h2>{{ t.ing_h }}</h2>
+      <small data-tally data-total="{{ c.ingredients|length }}">{{ c.ingredients|length }}</small>
     </div>
-    <p class="sec-note">ලෑස්ති කරගත්ත ඒවා ලකුණු කරන්න.</p>
-    <ul class="ings sheet">
-      {% for i in si.ingredients %}
-      <li class="ing">
-        <label>
-          <input class="check" type="checkbox" data-ing="{{ i.id }}" aria-label="{{ i.name_si }} ලෑස්තියි">
-          <span class="ing-text">
-            <span class="ing-name">{{ i.name_si }}</span>
-            <span class="ing-amt">{{ i.amount_si }}</span>
-            {% if i.note_si %}<span class="ing-note">{{ i.note_si }}</span>{% endif %}
-            {% if i.substitute_si %}<span class="ing-sub"><b>නැත්නම්</b> {{ i.substitute_si }}</span>{% endif %}
+    <ul class="ings">
+      {% for i in c.ingredients %}
+      <li>
+        <button class="ing-row" type="button" data-ing="{{ i.id }}" aria-pressed="false">
+          <span class="tick" aria-hidden="true">{{ icon('check') }}</span>
+          <span class="txt">
+            <b{{ lang_attr(i.name, lang) }}>{{ i.name }}</b>
+            <span class="amt"{{ lang_attr(i.amount, lang) }}>{{ i.amount }}</span>
+            {% if i.sub %}<span class="alt">{{ t.or }}: <span{{ lang_attr(i.sub, lang) }}>{{ i.sub }}</span></span>{% endif %}
           </span>
-          {% if i.estimated %}<span class="pill approx">ආසන්න</span>{% endif %}
-        </label>
+        </button>
       </li>
       {% endfor %}
     </ul>
-    {% if si.equipment_si %}
-    <h3>අවශ්‍ය උපකරණ</h3>
-    <p class="tools">{{ si.equipment_si|join(', ') }}</p>
+    {% if c.tools %}<p class="tools"><b>{{ t.tools }}:</b> <span{{ lang_attr(c.tools|join(', '), lang) }}>{{ c.tools|join(', ') }}</span></p>{% endif %}
+    {% if c.kitchen_note %}
+    <div class="cue">{{ icon('flame') }}<p><b>{{ t.kitchen_note }}</b><span{{ lang_attr(c.kitchen_note, lang) }}>{{ c.kitchen_note }}</span></p></div>
     {% endif %}
-    {% if si.kitchen_note_si %}
-    <aside class="note cue">
-      {{ icon('flame') }}
-      <p><b>කුස්සියට ඉඟියක්</b>{{ si.kitchen_note_si }}</p>
-    </aside>
-    {% endif %}
+    <a class="go" href="#cook" data-start>{{ t.start }}{{ icon('arrow-right') }}</a>
   </section>
 
-  <section class="c-sec" id="cook" aria-labelledby="cook-h">
-    <div class="list-h"><h2 id="cook-h">පියවරෙන් පියවර</h2></div>
-    <div class="cook">
-      <ol class="steps">
-        {% for s in si.steps %}
-        <li class="step{% if loop.first %} is-current{% endif %}" id="step-{{ s.n }}" data-i="{{ loop.index0 }}" style="--p: {{ '%.3f'|format(loop.index / n_steps) }}">
-          <div class="step-head">
-            <span class="step-no" aria-hidden="true">{{ s.n }}</span>
-            <p class="step-meta">
-              <span class="step-of">පියවර {{ n_steps }}න් {{ s.n }}</span>
-              {% if s.duration_minutes %}<span class="step-time">{{ s.duration_minutes|minutes_si }}ක් පමණ</span>{% endif %}
-            </p>
-          </div>
-          <div class="step-bar" aria-hidden="true"><span></span></div>
-          <p class="step-text">{{ s.text_si }}</p>
-          {% if s.cue_si %}<div class="cue">{{ icon('eye') }}<p><b class="cue-lbl">බලාගන්න</b>{{ s.cue_si }}</p></div>{% endif %}
-          <div class="step-tools">
-            {% set clip = r.audio.steps[s.n|string] if r.audio and r.audio.steps else none %}
-            {% if clip %}
-            <a class="play" href="/r/{{ token }}/a/{{ clip }}" data-play data-step-audio aria-label="මේ පියවර අහන්න">
-              {{ disc() }}<span class="lbl" data-lbl="අහන්න" data-lbl-on="නවත්වන්න">අහන්න</span>
-            </a>
-            {{ seek_bar('/r/' ~ token ~ '/a/' ~ clip, 'පියවර ' ~ s.n ~ ': ඉස්සරහට හෝ පස්සට යන්න', clip_seconds(token, clip)) }}
-            {% endif %}
-          </div>
-        </li>
-        {% endfor %}
-      </ol>
-      <div class="step-nav">
-        <button class="btn btn-line btn-chef" type="button" data-cook-prev>{{ icon('arrow-left') }}<span>කලින්</span></button>
-        <button class="btn btn-line btn-chef" type="button" data-cook-next><span>ඊළඟ</span>{{ icon('arrow-right') }}</button>
-      </div>
-    </div>
-    <p class="vh" aria-live="polite" data-step-status></p>
-  </section>
-
-  <section class="c-sec" id="all-steps" aria-labelledby="all-h">
-    <div class="list-h"><h2 id="all-h">සියලුම පියවර</h2></div>
-    <ol class="all sheet">
-      {% for s in si.steps %}
-      <li><button class="all-row" type="button" data-jump="{{ loop.index0 }}"><span class="all-n">{{ s.n }}.</span><span class="all-text">{{ s.text_si }}{% if s.duration_minutes %} <span class="all-dur">{{ s.duration_minutes|minutes_si }}</span>{% endif %}</span></button></li>
+  {# Cooking: one step at a time #}
+  <section class="view view-step" data-view="step" id="cook" aria-label="{{ t.step_of|replace('{n}', '1')|replace('{total}', n_steps|string) }}">
+    <ol class="steps">
+      {% for s in c.steps %}
+      {% set clip = r.audio.steps[s.n|string] if r.audio and r.audio.steps else none %}
+      <li class="step{% if loop.first %} is-current{% endif %}" id="step-{{ s.n }}" data-i="{{ loop.index0 }}">
+        <p class="step-of">{{ t.step_of|replace('{n}', s.n|string)|replace('{total}', n_steps|string) }}</p>
+        <p class="step-text"{{ lang_attr(s.text, lang) }}>{{ s.text }}</p>
+        {% if s.cue %}<div class="cue">{{ icon('eye') }}<p><b>{{ t.look_for }}</b><span{{ lang_attr(s.cue, lang) }}>{{ s.cue }}</span></p></div>{% endif %}
+        {% if clip %}{{ player('/r/' ~ token ~ '/a/' ~ clip, t.listen_step|replace('{n}', s.n|string), t.step_seek|replace('{n}', s.n|string), attrs='data-step-audio') }}{% endif %}
+      </li>
       {% endfor %}
     </ol>
-    {% if r.audio and r.audio.all %}
-    <div class="clip">
-      <a class="play play-quiet" href="/r/{{ token }}/a/{{ r.audio.all }}" data-play>
-        {{ disc() }}<span class="lbl">මුළු රෙසිපියම අහන්න</span>
-      </a>
-      {{ seek_bar('/r/' ~ token ~ '/a/' ~ r.audio.all, 'මුළු රෙසිපිය: ඉස්සරහට හෝ පස්සට යන්න', clip_seconds(token, r.audio.all)) }}
+    <div class="nav">
+      <button class="quiet" type="button" data-cook-prev>{{ icon('arrow-left') }}<span>{{ t.prev }}</span></button>
+      <button class="go" type="button" data-cook-next><span data-next-lbl>{{ t.next }}</span>{{ icon('arrow-right', 'i-next') }}{{ icon('check', 'i-done') }}</button>
     </div>
+  </section>
+
+  {# Finished #}
+  <section class="view" data-view="done" id="done" aria-labelledby="done-h">
+    <div class="done">
+      <span class="big" aria-hidden="true">{{ icon('check') }}</span>
+      <h2 id="done-h">{{ t.done_h }}</h2>
+    </div>
+    {% if c.tips %}
+    <div class="sec"><h2>{{ t.tips_h }}</h2></div>
+    <ul class="tips-sheet">{% for tip in c.tips %}<li{{ lang_attr(tip, lang) }}>{{ tip }}</li>{% endfor %}</ul>
     {% endif %}
-  </section>
-
-  {% if si.tips_si %}
-  <section class="c-sec" id="tips" aria-labelledby="tips-h">
-    <div class="list-h"><h2 id="tips-h">ඉඟි</h2></div>
-    <ul class="tips">{% for t in si.tips_si %}<li>{{ t }}</li>{% endfor %}</ul>
-  </section>
-  {% endif %}
-
-  <a class="video-row" href="{{ r.video_url }}" target="_blank" rel="noopener"><span class="thumb" aria-hidden="true"><span class="thumb-img" style="background-image:url(https://i.ytimg.com/vi/{{ r.video_id }}/mqdefault.jpg)"></span></span><span class="g">මුල් වීඩියෝව බලන්න<span lang="en">YouTube</span></span>{{ icon('external', 'ext') }}</a>
-
-  {# Earlier answers come from the server, newest first, so a reload or a locked phone doesn't lose them. #}
-  <section class="c-sec" id="answers" aria-labelledby="qa-h"{% if not qa %} hidden{% endif %}>
-    <div class="list-h"><h2 id="qa-h">ඔබේ ප්‍රශ්න</h2></div>
-    <ol class="qa-thread" data-qa-list>
-      {%- for q in qa %}
-      <li class="qa-card">
-        <p class="qa-ask">{{ icon('mic' if q.by_voice else 'keyboard') }}<span>{{ q.heard_si or q.asked_text }}</span></p>
-        <div class="qa-ans"><p>{{ q.answer_si }}</p>
-          <a class="play play-quiet" href="/r/{{ token }}/qa/{{ q.id }}.mp3" role="button" aria-pressed="false" data-answer="{{ q.id }}"><span class="disc" aria-hidden="true">{{ icon('play', 'i-play') }}{{ icon('pause', 'i-pause') }}{{ icon('spinner', 'i-spinner') }}</span><span class="lbl">උත්තරය අහන්න</span></a>
-          {{ seek_bar('qa:' ~ q.id, 'උත්තරය: ඉස්සරහට හෝ පස්සට යන්න', clip_seconds(token, 'qa-' ~ q.id ~ '.mp3')) }}
-        </div>
-      </li>
-      {%- endfor %}
-    </ol>
+    {% if r.audio and r.audio.all %}{{ player('/r/' ~ token ~ '/a/' ~ r.audio.all, t.all_listen, t.all_seek) }}{% endif %}
+    <a class="quiet" href="{{ r.video_url }}" target="_blank" rel="noopener">{{ t.video }}{{ icon('external') }}</a>
+    <button class="quiet" type="button" data-again data-js-only>{{ icon('arrow-left') }}{{ t.again }}</button>
   </section>
 </main>
 
 <div class="sheet" data-sheet hidden>
   <div class="sheet-in" role="region" aria-labelledby="sheet-q">
-    <div class="sheet-q">
-      <span class="badge badge-sm">{{ icon('mic', 'q-icon') }}</span>
-      <p class="sheet-q-text" id="sheet-q" data-sheet-q>උත්තරය</p>
-      <button class="sheet-close" type="button" data-sheet-close>හරි</button>
+    <div class="sheet-top">
+      <span id="sheet-q" data-sheet-q>{{ t.answer }}</span>
+      <button class="sheet-close" type="button" data-sheet-close>{{ t.ok }}</button>
     </div>
     <div class="sheet-a" data-sheet-a aria-live="polite"></div>
   </div>
@@ -160,24 +119,18 @@
 
 <div class="askbar" data-askbar data-state="idle">
   <div class="askbar-in">
-    <form class="ask-form" id="ask-form" data-ask-form hidden>
-      <label class="vh" for="ask-text">ප්‍රශ්නය</label>
-      <input id="ask-text" name="text" type="text" placeholder="ප්‍රශ්නය මෙතන ලියන්න…" autocomplete="off" lang="si" enterkeyhint="send">
-      <button class="send" type="submit">{{ icon('send') }}<span>යවන්න</span></button>
+    <form class="ask" id="ask-form" data-ask-form autocomplete="off">
+      <button class="icon-btn ask-cancel" type="button" data-ask-cancel aria-label="{{ t.cancel }}" hidden>{{ icon('x') }}</button>
+      <label class="vh" for="ask-text">{{ t.ask_label }}</label>
+      <input id="ask-text" name="text" type="text" placeholder="{{ t.ask_ph }}" autocomplete="off" lang="{{ lang }}" enterkeyhint="send">
+      <span class="rec" aria-hidden="true"><span class="lvl"><span></span><span></span><span></span><span></span><span></span></span><span class="m-time"></span><span class="rec-lbl">{{ t.stop }}</span></span>
+      <button class="mic" type="button" data-ask-mic aria-label="{{ t.mic }}">{{ icon('mic', 'i-mic') }}{{ icon('arrow-up', 'i-send') }}</button>
     </form>
-    <div class="ask-row">
-      <button class="mic" type="button" data-ask-mic>
-        <span class="m-disc" aria-hidden="true">{{ icon('mic', 'i-mic') }}{{ icon('send', 'i-send') }}</span><span class="rec" aria-hidden="true"><span class="lvl"><span></span><span></span><span></span><span></span><span></span></span><span class="m-time"></span></span>
-        <span class="m-lbl"><b>ප්‍රශ්නයක් අහන්න</b><span class="m-sub">කතා කරන්න, නැත්නම් ලියන්න</span></span>
-      </button>
-      <button class="square" type="button" data-ask-type aria-label="ලියලා අහන්න" aria-expanded="false" aria-controls="ask-form">{{ icon('keyboard') }}</button>
-      <button class="square" type="button" data-ask-cancel aria-label="අවලංගු කරන්න" hidden>{{ icon('x') }}</button>
-    </div>
   </div>
 </div>
 <audio id="player" preload="none"></audio>
-<script>window.SRA = {token: {{ token|tojson }}};</script>
-<script src="{{ asset('/static/seek.js') }}" defer></script>
-<script src="{{ asset('/static/ask.js') }}" defer></script>
-<script src="{{ asset('/static/chef.js') }}" defer></script>
+<script>window.SRA = {token: {{ token|tojson }}, lang: {{ lang|tojson }}, steps: {{ n_steps }}, t: {{ t|tojson }}};</script>
+<script src="{{ asset('/static/seek.js') }}"></script>
+<script src="{{ asset('/static/ask.js') }}"></script>
+<script src="{{ asset('/static/chef.js') }}"></script>
 {% endblock %}

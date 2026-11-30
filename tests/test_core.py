@@ -149,3 +149,50 @@ def test_an_approximate_temperature_still_passes_the_number_check():
     e.steps[0].temperature_estimated = True
     r = recipe_si(step_text="ඕවන් එක 175°C පමණ ට රත් කරන්න.", step_speech="ඕවන් එක අංශක 175ක් පමණට රත් කරන්න.")
     assert checks.run_all(e, r, conversion_table(e)) == []
+
+
+# ---------- English mirror fields ----------
+
+def test_recipe_without_any_english_mirror_still_validates_and_passes():
+    e = extraction()
+    old = recipe_si().model_dump()
+    for k in [k for k in old if k.endswith("_en")]:
+        del old[k]
+    for part in old["ingredients"] + old["steps"]:
+        for k in [k for k in part if k.endswith("_en")]:
+            del part[k]
+    r = RecipeSi.model_validate(old)
+    assert r.title_en == "" and r.steps[0].text_en == "" and r.ingredients[0].amount_en == ""
+    assert checks.run_all(e, r, conversion_table(e)) == []
+
+
+def test_script_check_ignores_english_mirror_fields():
+    r = recipe_si()
+    r.title_en, r.summary_en, r.tips_en, r.equipment_en = "Garlic bread", "Bread", ["Use soft butter"], ["Oven"]
+    r.kitchen_note_en, r.time_en = "No oven? Use a pan.", "25 minutes"
+    r.ingredients[0].name_en, r.ingredients[0].amount_en = "Butter", "140 g (about 10 tbsp)"
+    r.ingredients[0].substitute_en, r.ingredients[0].note_en = "Margarine", "Softened"
+    r.steps[0].text_en, r.steps[0].cue_en = "Heat the oven to 175°C.", "Hot"
+    assert checks.check_script(r) == []
+    e = extraction()
+    assert checks.run_all(e, r, conversion_table(e)) == []
+
+
+def test_english_mirror_numbers_must_match_the_sinhala_step():
+    r = recipe_si()
+    assert checks.check_english_mirror(r) == []  # no mirror at all: nothing to say
+    r.steps[0].text_en = "Heat the oven to 175 degrees C."  # unit letters differ: fine
+    assert checks.check_english_mirror(r) == []
+    r.steps[0].text_en = "Heat the oven to 350°F."
+    assert any("step 1" in p and "350" in p for p in checks.check_english_mirror(r))
+    r.steps[0].text_en = "Heat the oven to 175°C (about 350°F)."  # brackets are asides
+    assert checks.check_english_mirror(r) == []
+
+
+def test_missing_english_step_is_reported_only_once_the_mirror_has_started():
+    r = recipe_si()
+    r.steps.append(StepSi(n=2, text_si="ග්‍රෑම් 140 බටර් දාන්න.", speech_si="ග්‍රෑම් 140ක් බටර් දාන්න."))
+    assert checks.check_english_mirror(r) == []
+    r.steps[0].text_en = "Heat the oven to 175°C."
+    probs = checks.check_english_mirror(r)
+    assert len(probs) == 1 and "step 2" in probs[0] and "missing" in probs[0]

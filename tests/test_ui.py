@@ -79,5 +79,42 @@ def test_chef_page_has_a_seek_bar_per_clip_and_a_way_back_to_the_top(site):
 def test_review_page_says_where_back_goes_and_has_seek_bars(site):
     client, tok, n = site
     page = client.get(f"/h/{tok}").text
-    assert '<span>All recipes</span>' in page and 'class="round"' not in page
+    assert 'aria-label="All recipes"' in page and 'class="round"' in page   # back arrow; the round copy-link button
     assert page.count('class="seek"') == n and "Back to top" in page and "/static/seek.js" in page
+
+
+def test_cook_page_is_sinhala_by_default_with_three_views_and_no_earlier_answers(site):
+    client, tok, n = site
+    page = client.get(f"/r/{tok}").text
+    assert '<html lang="si"' in page
+    for view in ("home", "step", "done"):
+        assert f'data-view="{view}"' in page
+    assert "උයන්න පටන් ගන්න" in page and "ප්‍රශ්නයක් අහන්න…" in page and "රසට කන්න!" in page
+    assert page.count("<li class=\"step") == n and 'class="appbar' in page and 'class="langsw"' in page
+    assert "data-qa-list" not in page and "data-ask-type" not in page   # no answers list, no keyboard toggle
+    assert "data-theme-toggle" in page and "Start cooking" not in page
+    assert "SRA Flair" not in page and "f-flair" not in page and 'class="hi' not in page
+    assert 'window.SRA = {' in page and '"start": ' in page   # the strings table reaches chef.js as JSON
+
+
+def test_cook_page_in_english_from_the_cookie(site):
+    client, tok, n = site
+    client.cookies.set("lang", "en")
+    page = client.get(f"/r/{tok}").text
+    from app import store
+    r = store.get_recipe(tok)
+    en_step = next(s["text"] for s in r["english"]["steps"] if s.get("text"))
+    assert '<html lang="en"' in page
+    assert "Start cooking" in page and "Ask a question…" in page and "Listen to the ingredients" in page
+    assert "Enjoy!" in page and "Step 1 of " + str(n) in page
+    assert en_step.split()[0] in page and "උයන්න පටන් ගන්න" not in page.split("<script>window.SRA")[0]
+    assert r["english"]["title"] in page
+
+
+def test_lang_query_sets_the_cookie(site):
+    client, tok, _ = site
+    resp = client.get(f"/r/{tok}?lang=en")
+    assert '<html lang="en"' in resp.text and "lang=en" in resp.headers.get("set-cookie", "")
+    assert '<html lang="si"' in client.get(f"/r/{tok}?lang=si").text
+    client.cookies.set("lang", "si")
+    assert "Start cooking" not in client.get(f"/r/{tok}?lang=xx").text

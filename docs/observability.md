@@ -78,6 +78,7 @@ a bare `log.info(...)` or `print()` is added).
 | `model_chain_failed` | ERROR | every model in a stage's chain failed | `stage`, `models`, `error` |
 | `checks_failed` | INFO | automatic checks sent the text back for a fix round | `stage`, `round`, `problems` |
 | `checks_still_failing` | WARNING | fix rounds ran out with problems left | `round`, `problems` |
+| `english_mirror_differs` | WARNING | the English beside a Sinhala step has different numbers or is missing; logged only, never a fix round | `problems`, `count` |
 | `clip_take` | INFO / WARNING | one recording was heard back; WARNING when it was off the script | `take`, `off_script`, `limit` |
 | `clip_check_failed` | WARNING | a clip could not be heard back, so it was kept unchecked | `take`, `error` |
 | `clip_kept_off_script` | WARNING | no take passed, the closest was kept | `off_script` |
@@ -87,9 +88,11 @@ a bare `log.info(...)` or `print()` is added).
 | `question_failed` | ERROR | answering crashed | `seconds`, `error` |
 | `answer_not_clean` | WARNING | an answer had English or JSON in it and was asked again | `problems` |
 | `answer_en_dropped` | WARNING | the answer's English translation held JSON, so it was left out (no retry) | `attempt` |
+| `question_en_dropped` | WARNING | the question's English translation held JSON, so it was left out (no retry) | `attempt` |
 | `answer_speech_numbers_differ` | WARNING | the spoken answer's numbers differed, so the written one is read | |
 | `answer_audio_failed` | ERROR | the answer's voice could not be made | `error` |
 | `answer_audio_usage_not_saved` | ERROR | the voice was made but its base data could not be stored | `error` |
+| `recipe_removed` | INFO | the sender removed a recipe (its folder and index entry are gone) | `recipe` |
 | `login_failed` | WARNING | a wrong password was entered | |
 | `request_failed` | ERROR | a request ended in a 5xx | `method`, `status`, `seconds` |
 | `request_crashed` | ERROR | a request raised an error nothing handled | `method`, `seconds`, `error` |

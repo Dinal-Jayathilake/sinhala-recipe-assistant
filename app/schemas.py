@@ -62,6 +62,9 @@ class Extraction(BaseModel):
 
 # ---------- Stage 2: Sinhala adaptation ----------
 
+# The *_en fields mirror the Sinhala ones (ADR-0015 update): optional, so recipes stored before them still load.
+EN = "Faithful English translation of the Sinhala field beside it, for readers who can't read Sinhala, not for the cook"
+
 class IngredientSi(BaseModel):
     id: str = Field(description="same id as the English ingredient")
     name_si: str = Field(description="ingredient name a Sri Lankan cook would use, in Sinhala script")
@@ -71,6 +74,11 @@ class IngredientSi(BaseModel):
     substitute_si: Optional[str] = Field(None, description="if not easily found in Sri Lanka: what to use instead, in Sinhala")
     note_si: Optional[str] = Field(None, description="prep or other short note in Sinhala")
     estimated: bool = Field(description="true if the video never gave this amount")
+    name_en: str = Field("", description=f"{EN}: name_si as a plain English ingredient name")
+    amount_en: str = Field("", description=f"{EN}: amount_si in English, same numbers and metric units, "
+                           "e.g. '140 g (about 10 tbsp)', '4 cloves'")
+    substitute_en: Optional[str] = Field(None, description=f"{EN}: substitute_si")
+    note_en: Optional[str] = Field(None, description=f"{EN}: note_si")
 
 
 class StepSi(BaseModel):
@@ -79,6 +87,8 @@ class StepSi(BaseModel):
     speech_si: str = Field(description="the same step written to be read aloud: short sentences; numbers as digits with the unit word before them (ග්‍රෑම් 140, විනාඩි 5ක්, අංශක 180ට)")
     duration_minutes: Optional[float] = None
     cue_si: Optional[str] = Field(None, description="how to tell it's done, in Sinhala")
+    text_en: str = Field("", description=f"{EN}: text_si, with the same actions, metric numbers, °C and warnings")
+    cue_en: Optional[str] = Field(None, description=f"{EN}: cue_si")
 
 
 class RecipeSi(BaseModel):
@@ -92,3 +102,9 @@ class RecipeSi(BaseModel):
     steps: list[StepSi]
     tips_si: list[str] = Field(default_factory=list)
     intro_speech_si: str = Field(description="spoken intro + ingredient list to be read aloud; numbers as digits")
+    title_en: str = Field("", description=f"{EN}: title_si")
+    summary_en: str = Field("", description=f"{EN}: summary_si")
+    time_en: Optional[str] = Field(None, description=f"{EN}: time_si")
+    equipment_en: list[str] = Field(default_factory=list, description=f"{EN}: equipment_si, item for item")
+    kitchen_note_en: Optional[str] = Field(None, description=f"{EN}: kitchen_note_si")
+    tips_en: list[str] = Field(default_factory=list, description=f"{EN}: tips_si, item for item")

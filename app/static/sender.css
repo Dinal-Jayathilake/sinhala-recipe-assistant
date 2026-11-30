@@ -1,0 +1,252 @@
+/* The sender's pages (home, sign in, a recipe, progress, not found). Loaded after app.css, whose design tokens it
+   uses (colours for light and dark, spacing, fonts); every rule is scoped under .side-sender so nothing here can
+   reach the cook's page. Layout, sizes and motion follow the approved mockup (docs/visual-design.md, "Sender's
+   pages"): one narrow column, white sheets of rows on the grey page, one filled green button per screen. */
+
+.side-sender {
+  --s-ease: cubic-bezier(.2, .8, .2, 1);
+  --s-col: 560px;
+}
+
+/* ---------- basics these pages rely on (kept here so they don't depend on app.css's component rules) ---------- */
+.side-sender .vh { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.side-sender .i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.side-sender .i-solid, .side-sender .i-brand { fill: currentColor; stroke: none; }
+.side-sender .i.spin { animation: s-spin 900ms linear infinite; }
+@keyframes s-spin { to { transform: rotate(360deg); } }
+.side-sender [lang="si"] { font-family: var(--f-si); line-height: 1.65; }
+.side-sender .muted { color: var(--text-2); }
+.side-sender .skip { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 12px 16px; border-radius: var(--pill); background: var(--text); color: var(--bg); font-weight: 700; }
+.side-sender .skip:focus { top: 12px; }
+
+/* ---------- app bar: back on the left, where you are in the middle, actions on the right ---------- */
+.side-sender .appbar { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 8px;
+  max-width: calc(var(--s-col) + 2 * 16px); margin: 0 auto; padding: 10px max(10px, env(safe-area-inset-right, 0px)) 6px max(10px, env(safe-area-inset-left, 0px)); }
+.side-sender .where { font-weight: 700; font-size: 15px; text-align: center; color: var(--text-2); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.side-sender .appbar-end { display: flex; align-items: center; gap: 0; justify-self: end; }
+.side-sender .icon-btn, .side-sender .theme-toggle { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--text);
+  text-decoration: none; transition: background-color .12s ease, transform .12s ease; }
+.side-sender .icon-btn:hover, .side-sender .theme-toggle:hover { background: var(--surface-2); }
+.side-sender .icon-btn:active, .side-sender .theme-toggle:active { transform: scale(.94); }
+.side-sender .icon-btn .i, .side-sender .theme-toggle .i { width: 22px; height: 22px; }
+.side-sender .theme-toggle .i-sun { display: none; }
+:root[data-theme="dark"] .side-sender .theme-toggle .i-sun { display: block; }
+:root[data-theme="dark"] .side-sender .theme-toggle .i-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .side-sender .theme-toggle .i-sun { display: block; }
+  :root:not([data-theme="light"]) .side-sender .theme-toggle .i-moon { display: none; }
+}
+.side-sender .brand-btn .pot-art { width: 40px; height: 29px; }
+.side-sender .brand-btn:hover { background: none; }
+
+/* the ⋮ menu: a small popover under its button */
+.side-sender .more-wrap { position: relative; }
+.side-sender .menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 20; min-width: 210px; padding: 6px; border-radius: 16px; background: var(--surface);
+  box-shadow: var(--float), inset 0 0 0 1px var(--border); display: grid; transform-origin: top right;
+  transition: transform .2s var(--s-ease), opacity .15s ease, visibility 0s; }
+.side-sender .menu[hidden] { display: grid !important; visibility: hidden; opacity: 0; transform: scale(.92); pointer-events: none;
+  transition: transform .15s ease, opacity .15s ease, visibility 0s linear .15s; }
+.side-sender .menu button { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 12px; border-radius: 10px; font-weight: 700; text-align: left; color: var(--text); white-space: nowrap; }
+.side-sender .menu button:hover, .side-sender .menu button:focus-visible { background: var(--surface-2); }
+.side-sender .menu .i { width: 19px; height: 19px; }
+.side-sender .menu .bad { color: var(--danger-text); }
+.side-sender .menu .bad:hover, .side-sender .menu .bad:focus-visible { background: var(--danger-subtle); }
+
+/* ---------- the column ---------- */
+.side-sender .s-main { display: flex; flex-direction: column; gap: 16px; max-width: calc(var(--s-col) + 2 * 20px); margin: 0 auto;
+  padding: 16px max(20px, env(safe-area-inset-right, 0px)) 64px max(20px, env(safe-area-inset-left, 0px)); }
+.side-sender .s-main > * { margin: 0; }
+.side-sender .s-title { font: 800 28px/1.15 var(--f-en); letter-spacing: -.015em; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.side-sender .s-title > span { display: block; }
+/* the one place the serif appears: the home page's second headline line */
+.side-sender .s-title .tagline { margin-top: 2px; font: italic 400 34px/1.1 var(--f-flair); letter-spacing: 0; color: var(--text); }
+.side-sender .s-title .plain { color: var(--text-2); }
+.side-sender .hero { display: grid; gap: 8px; padding-top: 8px; }
+.side-sender .why { margin: 0; color: var(--text-2); font-size: 15px; }
+.side-sender .sec { display: flex; align-items: baseline; justify-content: space-between; margin-top: 4px; }
+.side-sender .sec h2 { font: 800 18px/1.3 var(--f-en); margin: 0; }
+.side-sender .sec small { color: var(--text-2); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.side-sender .group { font: 700 13px/1 var(--f-en); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin: 8px 4px -8px; }
+.side-sender .recipes { display: grid; gap: 12px; }
+
+/* ---------- buttons ---------- */
+.side-sender .go { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 60px; padding: 0 20px; border-radius: var(--pill);
+  background: var(--accent); color: var(--on-accent); font: 700 18px/1.2 var(--f-en); text-decoration: none; text-align: center;
+  transition: background-color .12s ease, transform .12s ease; }
+.side-sender .go:hover { background: var(--accent-hover); }
+.side-sender .go:active:not(:disabled) { transform: scale(.98); }
+.side-sender .go .i { width: 20px; height: 20px; }
+.side-sender .go:disabled { opacity: .6; cursor: default; }
+.side-sender .quiet { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 56px; padding: 0 20px; border-radius: var(--pill);
+  font: 700 16px/1.2 var(--f-en); color: var(--text); text-decoration: none; text-align: center; box-shadow: inset 0 0 0 1.5px var(--border-control);
+  transition: background-color .12s ease, transform .12s ease; }
+.side-sender .quiet:hover { background: var(--surface-2); }
+.side-sender .quiet:active { transform: scale(.98); }
+.side-sender .quiet .i { width: 18px; height: 18px; }
+.side-sender .quiet.bad { color: var(--danger-text); }
+.side-sender .go.kill { background: var(--danger-text); color: var(--on-text); }
+.side-sender .go.kill:hover { background: color-mix(in srgb, var(--danger-text) 88%, var(--text)); }
+.side-sender .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.side-sender .stack { display: grid; gap: 10px; }
+
+/* ---------- the paste box (and the password field) ---------- */
+.side-sender .intake { display: grid; gap: 12px; }
+.side-sender .label { font-size: 14px; font-weight: 700; margin-bottom: -4px; }
+.side-sender .paste { display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 6px 6px 6px 16px; border-radius: var(--pill); background: var(--surface);
+  box-shadow: inset 0 0 0 1.5px var(--border-control); color: var(--text-2); transition: box-shadow .15s ease; }
+.side-sender .paste:focus-within { box-shadow: inset 0 0 0 2px var(--text); }
+.side-sender .paste.is-bad { box-shadow: inset 0 0 0 2px var(--danger-text); }
+.side-sender .paste-in { flex: 1; min-width: 0; height: 48px; border: 0; padding: 0 4px; background: transparent; color: var(--text); font: 500 16px/1 var(--f-en); }
+.side-sender .paste-in::placeholder { color: var(--text-2); }
+.side-sender .paste-in:focus-visible { outline: none; }
+.side-sender .paste-go, .side-sender .pw-toggle { width: 48px; height: 48px; flex: none; border-radius: 50%; display: grid; place-items: center; transition: background-color .12s ease, transform .12s ease; }
+.side-sender .paste-go { background: var(--accent); color: var(--on-accent); }
+.side-sender .paste-go:hover { background: var(--accent-hover); }
+.side-sender .paste-go:active { transform: scale(.93); }
+.side-sender .paste:has(.paste-in:placeholder-shown) .paste-go { background: var(--surface-2); color: var(--text-2); }
+.side-sender .paste-go:disabled { opacity: .6; }
+.side-sender .pw-toggle { color: var(--text-2); }
+.side-sender .pw-toggle[aria-pressed="true"] { color: var(--text); background: var(--surface-2); }
+.side-sender .field-bad { display: flex; gap: 8px; align-items: flex-start; margin: 0; color: var(--danger-text); font-size: 15px; font-weight: 600; }
+.side-sender .field-bad .i { width: 18px; height: 18px; margin-top: 2px; }
+.side-sender .intake .why { font-size: 14px; padding: 0 4px; }
+.side-sender .login .intake .go { margin-top: 8px; }
+
+/* a one-off note: "Recipe removed" */
+.side-sender .toast { align-self: center; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--pill); background: var(--text); color: var(--bg); font-weight: 700; font-size: 14px; }
+.side-sender .toast .i { width: 16px; height: 16px; }
+.side-sender .toast.bad { align-self: stretch; border-radius: 16px; background: var(--danger-subtle); color: var(--danger-text); }
+
+/* ---------- rows: one white sheet, a hairline between rows ---------- */
+.side-sender .rows { list-style: none; margin: 0; padding: 0; background: var(--surface); border-radius: 20px; overflow: hidden; }
+.side-sender .rows > li + li { border-top: 1px solid var(--border); }
+.side-sender .rrow { display: grid; grid-template-columns: 48px minmax(0, 1fr) 20px; gap: 12px; align-items: center; width: 100%; min-height: 64px; padding: 12px 14px;
+  text-align: left; color: var(--text); text-decoration: none; cursor: pointer; transition: background-color .12s ease; }
+.side-sender a.rrow:hover, .side-sender summary.rrow:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+.side-sender .rrow.plain { grid-template-columns: minmax(0, 1fr) 20px; min-height: 60px; }
+.side-sender .rtx { min-width: 0; display: grid; gap: 1px; }
+.side-sender .rrow b { display: block; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.side-sender .rrow small { color: var(--text-2); font-size: 14px; line-height: 1.35; }
+.side-sender .rrow small.ok { color: var(--accent-text); font-weight: 700; }
+.side-sender .rrow small.bad { color: var(--danger-text); font-weight: 700; }
+.side-sender .rrow small.busy { color: var(--text); font-weight: 600; }
+.side-sender .rrow > .chev { width: 18px; height: 18px; color: var(--text-2); transition: transform .25s var(--s-ease); }
+.side-sender .thumb { position: relative; display: block; width: 48px; height: 48px; border-radius: 12px; overflow: hidden; background: var(--accent-subtle); }
+.side-sender .thumb-img { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.side-sender .empty-card { margin: 0; padding: 20px 16px; border-radius: 20px; background: var(--surface); color: var(--text-2); }
+.side-sender .empty-card b { color: var(--text); }
+
+/* accordion rows: <details>, the chevron turns, the body opens underneath (sender.js adds the slide) */
+.side-sender details.acc > summary { list-style: none; }
+.side-sender details.acc > summary::-webkit-details-marker { display: none; }
+.side-sender details.acc[open]:not(.closing) > summary > .chev { transform: rotate(90deg); }
+.side-sender .acc-in { padding: 2px 14px 14px; display: grid; gap: 12px; }
+.side-sender .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font: 700 12px/1 var(--f-en); letter-spacing: .05em; text-transform: uppercase; color: var(--text-2);
+  padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.side-sender .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
+.side-sender .pair + .pair { padding-top: 12px; border-top: 1px solid var(--border); }
+.side-sender .pair small { display: block; color: var(--text-2); font-size: 13px; }
+.side-sender .pair [lang="si"] { font-size: 14px; line-height: 1.6; }
+.side-sender .pair b { font-weight: 700; }
+.side-sender .pair .n { display: block; font: 700 12px/1.6 var(--f-en); color: var(--text-2); }
+.side-sender .tag { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--pill); background: var(--surface-2); font-size: 12px; font-weight: 700; color: var(--text-2); vertical-align: 1px; }
+.side-sender .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; }
+.side-sender .empty { margin: 0; color: var(--text-2); font-size: 14px; }
+
+/* a small play button with the clip's length; its seek bar shows once the clip has been started */
+.side-sender .mini { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; height: 32px; padding: 0 12px 0 8px; border-radius: var(--pill);
+  background: var(--surface-2); color: var(--text); font: 700 12px/1 var(--f-en); text-decoration: none; font-variant-numeric: tabular-nums;
+  transition: background-color .12s ease, transform .12s ease; }
+.side-sender .mini:hover { background: var(--surface-3); }
+.side-sender .mini:active { transform: scale(.95); }
+.side-sender .mini .i { width: 14px; height: 14px; }
+.side-sender .mini .i-pause, .side-sender .mini.is-playing .i-play { display: none; }
+.side-sender .mini.is-playing .i-pause { display: block; }
+.side-sender .mini.is-playing { background: var(--accent-subtle); color: var(--accent-text); }
+.side-sender .seek-wrap { display: none; }
+.js .side-sender .mini.was-played + .seek-wrap { display: block; margin-top: 2px; }
+
+/* questions asked */
+.side-sender .qa { display: grid; gap: 4px; justify-items: start; }
+.side-sender .qa + .qa { padding-top: 14px; border-top: 1px solid var(--border); }
+.side-sender .qa small { color: var(--text-2); font-size: 12px; font-weight: 700; }
+.side-sender .qa p { margin: 0; font-size: 14px; }
+.side-sender .qa .tr { color: var(--text-2); font-size: 13px; margin-bottom: 4px; }
+
+/* ---------- a recipe: header, badges, the send card ---------- */
+.side-sender .r-head { display: grid; gap: 4px; }
+.side-sender .r-si { margin: 0; color: var(--text-2); font-weight: 600; font-size: 15px; }
+.side-sender .status { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
+.side-sender .badge { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--pill); background: var(--surface-2);
+  font-weight: 700; font-size: 13px; color: var(--text-2); }
+.side-sender .badge .i { width: 14px; height: 14px; }
+.side-sender .badge.ok { background: var(--accent-subtle); color: var(--accent-text); }
+.side-sender .badge.busy { color: var(--text); }
+.side-sender .send { display: grid; gap: 12px; padding: 16px; border-radius: 24px; background: var(--surface); }
+.side-sender .send .cap { margin: 0; font: 700 14px/1.3 var(--f-en); color: var(--text-2); }
+.side-sender .sharerow { display: flex; gap: 10px; align-items: center; }
+.side-sender .sharerow .go { flex: 1; min-width: 0; }
+.side-sender .round { width: 60px; height: 60px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--border-control);
+  transition: background-color .12s ease, transform .12s ease, color .15s ease, box-shadow .15s ease; }
+.side-sender .round:hover { background: var(--surface-2); }
+.side-sender .round:active { transform: scale(.94); }
+.side-sender .round .i { grid-area: 1 / 1; width: 22px; height: 22px; transition: opacity .15s ease, transform .22s var(--s-ease); }
+.side-sender .round .i-done { opacity: 0; transform: scale(.5); }
+.side-sender .round.did { color: var(--accent-text); background: var(--accent-subtle); box-shadow: none; }
+.side-sender .round.did .i-copy { opacity: 0; transform: scale(.5); }
+.side-sender .round.did .i-done { opacity: 1; transform: none; }
+
+/* ---------- the bottom-sheet confirm ---------- */
+.side-sender .scrim { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / .42); display: flex; align-items: flex-end; justify-content: center;
+  transition: opacity .2s ease, visibility 0s; }
+.side-sender .scrim[hidden] { display: flex !important; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity .2s ease, visibility 0s linear .2s; }
+.side-sender .dialog { width: 100%; max-width: calc(var(--s-col) + 40px); padding: 22px 20px max(20px, env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0; background: var(--surface);
+  display: grid; gap: 14px; transition: transform .3s var(--s-ease); }
+.side-sender .dialog[hidden] { display: none !important; }
+.side-sender .scrim[hidden] .dialog { transform: translateY(100%); }
+.side-sender .dialog h3 { margin: 0; font: 800 20px/1.25 var(--f-en); }
+.side-sender .dialog p { margin: 0; color: var(--text-2); }
+.side-sender .dialog p b { color: var(--text); }
+.side-sender .dialog .go, .side-sender .dialog .quiet { min-height: 56px; font-size: 16px; }
+html.sheet-open { overflow: hidden; }
+.side-sender .nojs-actions { display: grid; gap: 10px; margin-top: 16px; }
+
+/* ---------- stages: a first make and "Making it again" ---------- */
+.side-sender .stages { list-style: none; margin: 0; padding: 4px 0; background: var(--surface); border-radius: 20px; }
+.side-sender .stage { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; padding: 12px 16px; color: var(--text-2); transition: color .2s ease; }
+.side-sender .stage-name { display: grid; font-weight: 700; }
+.side-sender .stage-note { font-size: 14px; font-weight: 500; }
+.side-sender .stage-mark { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--border-control); display: grid; place-items: center; color: var(--on-accent);
+  transition: background-color .2s ease, box-shadow .2s ease; }
+.side-sender .stage-mark .i { width: 15px; height: 15px; stroke-width: 3; }
+.side-sender .stage.is-now { color: var(--text); }
+.side-sender .stage.is-now .stage-mark { box-shadow: none; color: var(--accent); }
+.side-sender .stage.is-now .stage-mark .i { width: 24px; height: 24px; stroke-width: 2.5; }
+.side-sender .stage.is-done { color: var(--text); }
+.side-sender .stage.is-done .stage-mark { background: var(--accent); box-shadow: none; }
+
+/* the first make: the pot and a hand-written clock */
+.side-sender .first-make { display: grid; gap: 16px; }
+.side-sender .s-art { position: relative; display: grid; place-items: center; padding: 40px 16px 16px; border-radius: 24px; background-color: var(--accent-subtle); background-image: var(--grain); }
+.side-sender .s-art .pot-art { width: min(92%, 320px); height: auto; }
+.side-sender .s-hand { position: absolute; left: 16px; top: 16px; margin: 0; transform: rotate(-4deg); font: 600 24px/1 var(--f-hand); color: var(--text); font-variant-numeric: tabular-nums; }
+.side-sender .err-detail { font-size: 14px; color: var(--text-2); }
+.side-sender .err-detail summary { cursor: pointer; font-weight: 700; min-height: 32px; display: inline-flex; align-items: center; }
+.side-sender .video-link { display: flex; align-items: center; gap: 12px; min-height: 48px; color: var(--text); text-decoration: none; font-weight: 600; }
+.side-sender .video-link .thumb { width: 72px; height: 48px; }
+.side-sender .video-link > .i { width: 18px; height: 18px; color: var(--text-2); }
+
+/* ---------- motion: only for people who haven't asked for less ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .side-sender .s-main > :not(.scrim):not(noscript) { animation: s-in .32s var(--s-ease) both; }
+  .side-sender .s-main > :nth-child(2) { animation-delay: 30ms; }
+  .side-sender .s-main > :nth-child(3) { animation-delay: 60ms; }
+  .side-sender .s-main > :nth-child(4) { animation-delay: 90ms; }
+  .side-sender .s-main > :nth-child(n+5) { animation-delay: 120ms; }
+  .side-sender .toast { animation: s-in .28s ease both; }
+  @keyframes s-in { from { opacity: 0; transform: translateY(6px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-sender *, .side-sender *::before, .side-sender *::after { transition-duration: 0s !important; }
+  .side-sender .i.spin { animation-duration: 2.4s; }
+}

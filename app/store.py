@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import secrets
+import shutil
 import threading
 import time
 from pathlib import Path
@@ -70,14 +71,63 @@ def get_recipe(token: str) -> Optional[dict]:
 
 
 def list_recipes() -> list[dict]:
+    """Every recipe for the sender's list. A recipe being made again still has its stored recipe.json (the cook's
+    link keeps working meanwhile), so it keeps its title and is marked `remaking`."""
     out = []
     for vid, tok in index().items():
         st = get_status(tok) or {}
-        r = get_recipe(tok) if st.get("state") == "done" else None
-        out.append({"token": tok, "video_id": vid, "state": st.get("state", "?"), "updated": st.get("updated", 0),
-                    "title": r["english"]["title"] if r else vid,
-                    "title_si": r["sinhala"]["title_si"] if r else ""})
+        state = st.get("state", "?")
+        r = get_recipe(tok)
+        out.append({"token": tok, "video_id": vid, "state": state, "updated": st.get("updated", 0),
+                    "message": st.get("message") or "",
+                    "remaking": bool(r) and state not in ("done", "error"),
+                    "title": (r.get("english") or {}).get("title") or vid if r else vid,
+                    "title_si": (r.get("sinhala") or {}).get("title_si", "") if r else ""})
     return sorted(out, key=lambda x: -x["updated"])
+
+
+def _remove_tree(d: Path) -> None:
+    """Delete a folder. shutil.rmtree first; on the Cloud Storage FUSE mount that can fail part-way (directories
+    there are implied by object names), so then unlink what is left file by file, deepest first. Symlinks are
+    removed, never followed."""
+    if not d.exists() and not d.is_symlink():
+        return
+    try:
+        shutil.rmtree(d)
+        return
+    except OSError:
+        pass
+    for root, dirs, files in os.walk(d, topdown=False, followlinks=False):
+        for name in files + [x for x in dirs if os.path.islink(os.path.join(root, x))]:
+            try:
+                os.unlink(os.path.join(root, name))
+            except FileNotFoundError:
+                pass
+        for name in dirs:
+            try:
+                os.rmdir(os.path.join(root, name))
+            except OSError:
+                pass  # a symlink (already unlinked) or a folder FUSE no longer lists
+    try:
+        d.rmdir()
+    except FileNotFoundError:
+        pass
+
+
+def delete_recipe(token: str) -> bool:
+    """Remove a recipe for good: its entry in index.json, then its folder (recipe.json, status.json, qa.json and the
+    audio). The index goes first, so a half-finished delete never shows in the list. Returns whether there was
+    anything to remove. rdir() rejects anything that isn't a plain token, so this never leaves DATA/recipes."""
+    d = rdir(token)
+    with _lock:
+        idx = index()
+        kept = {vid: tok for vid, tok in idx.items() if tok != token}
+        found = len(kept) != len(idx)
+        if found:
+            _write(DATA / "index.json", kept)
+    found = found or d.exists()
+    _remove_tree(d)
+    return found
 
 
 def qa_log(token: str) -> list[dict]:

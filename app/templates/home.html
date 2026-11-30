@@ -1,36 +1,47 @@
 {% extends "sender_base.html" %}
 {% block title %}Sinhala recipes{% endblock %}
-{% block mainclass %}narrow home{% endblock %}
+{% block mainclass %}home{% endblock %}
 {% block main %}
-<section class="hi" aria-labelledby="intake-title">
-  <h1 id="intake-title">Paste a video. <span>Get it in Sinhala.</span></h1>
+<section class="hero" aria-labelledby="intake-title">
+  <h1 id="intake-title" class="s-title">Paste a video. <span class="tagline">Get it in Sinhala.</span></h1>
 </section>
 
 <form method="post" action="/new" class="intake" id="newform">
   <label class="vh" for="url">YouTube link</label>
-  <div class="field{% if error %} is-bad{% endif %}">
+  <div class="paste{% if error %} is-bad{% endif %}">
     {{ icon('link') }}
-    <input class="field-input" id="url" name="url" type="text" inputmode="url" enterkeyhint="go" autocomplete="off" spellcheck="false"
+    <input class="paste-in" id="url" name="url" type="text" inputmode="url" enterkeyhint="go" autocomplete="off" spellcheck="false"
            placeholder="Paste a YouTube link" value="{{ url or '' }}" required
            {% if error %}aria-invalid="true" aria-describedby="url-error"{% endif %}>
-    <button class="sub" type="submit" data-busy="Starting…" aria-label="Make the Sinhala recipe">{{ icon('arrow-up') }}<span class="vh">Make the Sinhala recipe</span></button>
+    <button class="paste-go" type="submit" data-busy="Starting…" aria-label="Make the Sinhala recipe">{{ icon('arrow-right') }}<span class="vh">Make the Sinhala recipe</span></button>
   </div>
-  {% if error %}<p class="field-error" id="url-error" role="alert">{{ icon('alert') }}<span>{{ error }} Copy the link from YouTube's Share button and paste it here.</span></p>{% endif %}
-  <p class="hint">Ready in two to four minutes, a little longer for a long video. You can close this page while it works.</p>
+  {% if error %}<p class="field-bad" id="url-error" role="alert">{{ icon('alert') }}<span>{{ error }} Copy the link from YouTube's Share button and paste it here.</span></p>{% endif %}
+  <p class="why">Ready in two to four minutes, a little longer for a long video. You can close this page while it works.</p>
 </form>
 
+{% if removed %}<p class="toast" role="status">{{ icon('check') }}Recipe removed</p>{% endif %}
+
 <section class="recipes" aria-labelledby="rail-title">
-  <div class="list-h"><h2 id="rail-title">Your recipes</h2>{% if recipes %}<span>{{ recipes|length }}</span>{% endif %}</div>
+  <div class="sec"><h2 id="rail-title">Your recipes</h2>{% if recipes %}<small>{{ recipes|length }}</small>{% endif %}</div>
   {% if recipes %}
-  <ul class="glist media">
+  {% set doing = {'queued': 'Getting started…', 'watching': 'Watching the video…', 'adapting': 'Writing the Sinhala recipe…', 'voicing': 'Recording the audio…'} %}
+  {% set stage = {'queued': 'Watching the video', 'watching': 'Watching the video', 'adapting': 'Writing the Sinhala recipe', 'voicing': 'Recording the audio'} %}
+  <ul class="rows">
     {% for x in recipes %}
-    {% set kind = 'done' if x.state == 'done' else ('error' if x.state == 'error' else 'work') %}
     <li>
-      <a class="gr" href="/h/{{ x.token }}">
-        <span class="tm thumb" aria-hidden="true"><span class="thumb-img" style="background-image:url(https://i.ytimg.com/vi/{{ x.video_id }}/mqdefault.jpg)"></span></span>
-        <span class="tx">
-          <span class="ti">{{ x.title if x.state == 'done' and x.title else 'YouTube video' }}</span>
-          <span class="mt mt--{{ kind }}">{% if kind == 'work' %}{{ icon('spinner', 'spin') }}{% elif kind == 'error' %}{{ icon('alert') }}{% endif %}{{ state_label(x.state) }}{% if kind != 'work' %}, {{ x.updated|ago }}{% endif %}</span>
+      <a class="rrow" href="/h/{{ x.token }}">
+        <span class="thumb" aria-hidden="true"><span class="thumb-img" style="background-image:url(https://i.ytimg.com/vi/{{ x.video_id }}/mqdefault.jpg)"></span></span>
+        <span class="rtx">
+          <b>{{ x.title if x.title and x.title != x.video_id else 'YouTube video' }}</b>
+          {% if x.state == 'done' %}<small class="ok">Ready to share · {{ x.updated|ago }}</small>
+          {% elif x.state == 'error' %}
+            {% set m = x.message or '' %}
+            {% if m.startswith('Something went wrong') or not m %}{% set why = 'something went wrong' %}
+            {% elif 'recipe' in m and "doesn't look" in m %}{% set why = 'not a recipe' %}
+            {% else %}{% set why = (m[:1]|lower ~ m[1:])|trim('.')|truncate(48, true, '…') %}{% endif %}
+            <small class="bad">Didn't work · {{ why }}</small>
+          {% elif x.remaking %}<small class="busy">Making it again · {{ stage.get(x.state, 'Getting started') }}</small>
+          {% else %}<small class="busy">{{ doing.get(x.state, 'Working on it…') }}</small>{% endif %}
         </span>
         {{ icon('chevron-right', 'chev') }}
       </a>
@@ -38,9 +49,7 @@
     {% endfor %}
   </ul>
   {% else %}
-  <div class="empty">
-    <p><strong>No recipes yet.</strong> Paste a YouTube cooking link above and your first recipe will show up here.</p>
-  </div>
+  <p class="empty-card"><b>No recipes yet.</b> Paste a YouTube cooking link above and your first recipe will show up here.</p>
   {% endif %}
 </section>
 {% endblock %}

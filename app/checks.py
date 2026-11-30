@@ -15,6 +15,7 @@ ALLOWED_SYMBOLS = set(" \n\t.,;:!?()[]-–—/'\"%°+×x*~&‘’“”…½¼¾
 
 
 def _sinhala_strings(r: RecipeSi):
+    """The cook-facing Sinhala fields only. The *_en mirror fields are English by design and never listed here."""
     yield "title_si", r.title_si
     yield "summary_si", r.summary_si
     yield "intro_speech_si", r.intro_speech_si
@@ -96,6 +97,30 @@ def check_speech_numbers(r: RecipeSi) -> list[str]:
         if wrong or missing:
             out.append(f"step {s.n}: speech_si must say the same numbers as text_si, as digits "
                        f"(in speech but not text: {sorted(wrong)}; in text but not speech: {sorted(missing)})")
+    return out
+
+
+def _no_brackets(text: str) -> str:
+    return re.sub(r"\([^)]*\)", "", text)
+
+
+def check_english_mirror(r: RecipeSi) -> list[str]:
+    """Each step's English mirror (text_en) must carry the same numbers as text_si; units don't matter. A missing
+    text_en is reported only once the model has started filling them (some other step has one)."""
+    if not any((s.text_en or "").strip() for s in r.steps):
+        return []
+    out = []
+    for s in r.steps:
+        if not (s.text_en or "").strip():
+            out.append(f"step {s.n}: text_en is missing; write a faithful English translation of text_si")
+            continue
+        # asides in brackets ("(about 10 tbsp)") may be kept or dropped on either side, as in check_speech_numbers
+        si_all, si_main = set(_numbers_in(s.text_si)), set(_numbers_in(_no_brackets(s.text_si)))
+        en_all, en_main = set(_numbers_in(s.text_en)), set(_numbers_in(_no_brackets(s.text_en)))
+        extra, missing = en_main - si_all, si_main - en_all
+        if extra or missing:
+            out.append(f"step {s.n}: text_en must say the same numbers as text_si "
+                       f"(in text_en only: {sorted(extra)}; in text_si only: {sorted(missing)})")
     return out
 
 
@@ -182,5 +207,7 @@ def check_terms(e: Extraction, r: RecipeSi) -> list[str]:
 
 
 def run_all(e: Extraction, r: RecipeSi, table: dict) -> list[str]:
+    # check_english_mirror is not here on purpose: the English is for readers who can't read Sinhala, not for the
+    # cook, so a slip in it is logged (pipeline.adapt) and never costs a fix round or fails a recipe.
     return (check_structure(e, r) + check_terms(e, r) + check_script(r) + check_speech_numbers(r) +
             check_numbers(r, table))
