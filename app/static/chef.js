@@ -274,14 +274,19 @@
   // Keep the sheet (and "to the top") a fixed gap above the bar's visible edge, whatever the bar's height.
   // --askbar-h is how far that edge is from the bottom of the screen, measured from the edge itself and again
   // whenever the screen changes (an iPhone's toolbar sliding away changes no element's size).
-  var barIn = $('.askbar-in', bar) || bar, lastH = null;
+  // --appbar-h is the app bar's own height, so a step can fill exactly what is left between the two bars.
+  var barIn = $('.askbar-in', bar) || bar, lastH = null, appbar = $('.appbar'), lastTop = null;
   function measure() {
+    var top = appbar ? Math.ceil(appbar.getBoundingClientRect().height) : 0;
+    if (top > 0 && top !== lastTop) { lastTop = top; doc.documentElement.style.setProperty('--appbar-h', top + 'px'); }
     var h = Math.round(window.innerHeight - barIn.getBoundingClientRect().top);
     if (h > 0 && h !== lastH) { lastH = h; doc.documentElement.style.setProperty('--askbar-h', h + 'px'); }
   }
   measure();
+  doc.documentElement.classList.remove('cook-boot');   // the cook is back where they were, the heights are known: show it
   if (window.ResizeObserver) {
     var ro = new ResizeObserver(measure);
+    if (appbar) { try { ro.observe(appbar, { box: 'border-box' }); } catch (e) { ro.observe(appbar); } }
     try { ro.observe(bar, { box: 'border-box' }); ro.observe(barIn, { box: 'border-box' }); } catch (e) { ro.observe(bar); }
   }
   on(window, 'resize', measure);

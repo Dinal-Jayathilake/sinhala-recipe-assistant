@@ -455,7 +455,8 @@ def lang_attr(text, page_lang: str) -> Markup:
 
 def cook_view(recipe: dict, lang: str) -> dict:
     """What the cook's page shows, in one language. Audio is always Sinhala; in English the words come from
-    english_view(), falling back to the Sinhala piece by piece where there is no English."""
+    english_view(), so nothing on the page is left in Sinhala: a side note with no English
+    (a recipe made before the English was written) is left out, and only the name, amount and step text fall back."""
     si = recipe.get("sinhala") or {}
     t = STRINGS[lang]
     ings = [{"id": i.get("id"), "name": i.get("name_si") or "", "amount": i.get("amount_si") or "",
@@ -474,17 +475,16 @@ def cook_view(recipe: dict, lang: str) -> dict:
         e = en_ing.get(i["id"]) or {}
         i["name"] = e.get("name") or i["name"]
         i["amount"] = e.get("amount") or i["amount"]
-        i["sub"] = e.get("substitute") or i["sub"]
+        i["sub"] = e.get("substitute") or None  # no Sinhala left on the English page
     en_steps = {s.get("n"): s for s in ev.get("steps") or []}
     for s in steps:
         e = en_steps.get(s["n"]) or {}
         s["text"] = e.get("text") or s["text"]
-        if s["cue"]:
-            s["cue"] = e.get("cue") or s["cue"]
+        s["cue"] = (e.get("cue") or None) if s["cue"] else None
     view["title"] = ev.get("title") or view["title"]
     view["time"] = ev.get("time") or (minutes_en(ev["total_minutes"]) if ev.get("total_minutes") else view["time"])
-    view["tips"] = list(ev.get("tips") or view["tips"])
-    view["kitchen_note"] = ev.get("kitchen_note") or view["kitchen_note"]
+    view["tips"] = list(ev.get("tips") or [])
+    view["kitchen_note"] = ev.get("kitchen_note") or None
     view["tools"] = list(ev.get("equipment") or view["tools"])
     return view
 

@@ -8,6 +8,21 @@
 {% if lang == 'si' %}<link rel="preload" href="{{ font('yaldevi-700-si.woff2') }}" as="font" type="font/woff2" crossorigin>
 {% else %}<link rel="preload" href="{{ font('urbanist.woff2') }}" as="font" type="font/woff2" crossorigin>{% endif %}
 {% endblock %}
+{% block head %}
+{# Coming back part-way through (a refresh, the language switch): keep the page unseen until chef.js has put the
+   cook back on their step, so the first view never flashes. Lifted after a moment whatever happens. #}
+<script>
+(function (d) {
+  try {
+    var s = JSON.parse(sessionStorage.getItem('cook:' + {{ token|tojson }}));
+    if (s && (s.v === 'step' || s.v === 'done')) {
+      d.classList.add('cook-boot');
+      setTimeout(function () { d.classList.remove('cook-boot'); }, 1500);
+    }
+  } catch (e) {}
+})(document.documentElement);
+</script>
+{% endblock %}
 {% block sprite %}{{ sprite(CHEF_ICONS) }}{% endblock %}
 {# One audio player, the same everywhere: a round play button, what it plays, a seek line. Without JavaScript the
    button is a plain link to the MP3. #}
