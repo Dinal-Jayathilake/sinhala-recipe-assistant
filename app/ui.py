@@ -381,7 +381,7 @@ STRINGS = {
     "si": {
         "lang_name": "සිං", "lang_label": "භාෂාව", "back": "ආපසු", "theme": "එළිය හෝ අඳුරු පෙනුම මාරු කරන්න",
         "to_top": "උඩටම යන්න",
-        "where_home": "ලෑස්ති වෙන්න", "where_done": "ඉවරයි", "step_of": "පියවර {total}න් {n}",
+        "where_home": "", "where_done": "ඉවරයි", "step_of": "පියවර {total}න් {n}",
         "time": "මුළු කාලය", "serves": "{n} දෙනෙකුට",
         "ing_h": "අමුද්‍රව්‍ය", "ing_listen": "අමුද්‍රව්‍ය අහන්න", "ing_seek": "අමුද්‍රව්‍ය: ඉස්සරහට හෝ පස්සට යන්න",
         "ing_ready": "{name} ලෑස්තියි", "or": "නැත්නම්", "tools": "අවශ්‍ය උපකරණ", "kitchen_note": "කුස්සියට ඉඟියක්",
@@ -408,7 +408,7 @@ STRINGS = {
     "en": {
         "lang_name": "EN", "lang_label": "Language", "back": "Back", "theme": "Switch between light and dark",
         "to_top": "Back to top",
-        "where_home": "Get ready", "where_done": "Finished", "step_of": "Step {n} of {total}",
+        "where_home": "", "where_done": "Finished", "step_of": "Step {n} of {total}",
         "time": "Total time", "serves": "Serves {n}",
         "ing_h": "Ingredients", "ing_listen": "Listen to the ingredients", "ing_seek": "Ingredients: move forward or back",
         "ing_ready": "{name} is ready", "or": "Or", "tools": "You will need", "kitchen_note": "Kitchen tip",

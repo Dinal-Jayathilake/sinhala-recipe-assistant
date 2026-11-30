@@ -4,12 +4,12 @@
 {% block shead %}{% if not ready and st.state != 'error' %}<noscript><meta http-equiv="refresh" content="5"></noscript>{% endif %}{% endblock %}
 {% block mainclass %}recipe{% endblock %}
 {% block appbar_left %}<a class="icon-btn" href="/" aria-label="All recipes">{{ icon('arrow-left') }}<span class="vh">All recipes</span></a>{% endblock %}
-{% block appbar_right %}{% if ready %}
+{% block appbar_right %}{% if ready or st.state == 'error' %}
 <div class="more-wrap">
   <button class="icon-btn" id="more" type="button" aria-label="More actions" aria-haspopup="menu" aria-expanded="false" aria-controls="menu" data-js-only hidden>{{ icon('more') }}</button>
   <div class="menu" id="menu" role="menu" aria-label="More actions" hidden>
-    <button type="button" role="menuitem" data-open="remake">{{ icon('refresh') }}Make it again</button>
-    <button type="button" role="menuitem" class="bad" data-open="remove">{{ icon('trash') }}Remove recipe</button>
+    {% if ready %}<button type="button" role="menuitem" data-open="remake">{{ icon('refresh') }}Make it again</button>{% endif %}
+    <button type="button" role="menuitem" class="bad" data-open="remove">{{ icon('trash') }}{{ 'Remove recipe' if r else 'Remove from the list' }}</button>
   </div>
 </div>
 {% endif %}{% endblock %}
@@ -30,6 +30,33 @@
   </li>
   {% endfor %}
 </ol>
+{% endmacro %}
+{% macro dialogs() %}
+<div class="scrim" id="scrim" hidden>
+  {% if ready %}<div class="dialog" id="dlg-remake" role="alertdialog" aria-modal="true" aria-labelledby="dlg-remake-h" aria-describedby="dlg-remake-p" hidden>
+    <h3 id="dlg-remake-h">Make this recipe again?</h3>
+    <p id="dlg-remake-p"><b>{{ r.english.title }}</b> will be made afresh from its video. The Sinhala text and all the audio are replaced. It takes about 3 minutes. The shared link stays the same, and questions already asked are kept.</p>
+    <form class="two" method="post" action="/new">
+      <input type="hidden" name="url" value="{{ r.video_url }}"><input type="hidden" name="redo" value="1">
+      <button class="quiet" type="button" data-cancel>Cancel</button>
+      <button class="go" type="submit" data-busy="Starting…"><span>Make it again</span></button>
+    </form>
+  </div>{% endif %}
+  <div class="dialog" id="dlg-remove" role="alertdialog" aria-modal="true" aria-labelledby="dlg-remove-h" aria-describedby="dlg-remove-p" hidden>
+    <h3 id="dlg-remove-h">{{ 'Remove this recipe?' if r else 'Remove this from your list?' }}</h3>
+    <p id="dlg-remove-p">{% if r %}<b>{{ r.english.title }}</b>, its audio and its questions will be deleted, and the link you shared will stop working. This can't be undone.{% else %}This video didn't become a recipe. Removing it only takes it off your list.{% endif %}</p>
+    <form class="two" method="post" action="/h/{{ token }}/delete">
+      <button class="quiet" type="button" data-cancel>Keep it</button>
+      <button class="go kill" type="submit" data-busy="Removing…"><span>Remove</span></button>
+    </form>
+  </div>
+</div>
+<noscript>
+  <div class="nojs-actions">
+    {% if ready %}<form method="post" action="/new"><input type="hidden" name="url" value="{{ r.video_url }}"><input type="hidden" name="redo" value="1"><button class="quiet" type="submit">Make it again</button></form>{% endif %}
+    <form method="post" action="/h/{{ token }}/delete"><button class="quiet bad" type="submit">Remove recipe</button></form>
+  </div>
+</noscript>
 {% endmacro %}
 {% if busy %}<p class="toast bad" role="alert">{{ icon('alert') }}This recipe is being made right now. Remove it once that has finished.</p>{% endif %}
 
@@ -147,31 +174,7 @@
 </ul>
 
 {# the two confirmations behind the ⋮ menu; without JavaScript the same forms sit at the end of the page #}
-<div class="scrim" id="scrim" hidden>
-  <div class="dialog" id="dlg-remake" role="alertdialog" aria-modal="true" aria-labelledby="dlg-remake-h" aria-describedby="dlg-remake-p" hidden>
-    <h3 id="dlg-remake-h">Make this recipe again?</h3>
-    <p id="dlg-remake-p"><b>{{ en.title }}</b> will be made afresh from its video. The Sinhala text and all the audio are replaced. It takes about 3 minutes. The shared link stays the same, and questions already asked are kept.</p>
-    <form class="two" method="post" action="/new">
-      <input type="hidden" name="url" value="{{ r.video_url }}"><input type="hidden" name="redo" value="1">
-      <button class="quiet" type="button" data-cancel>Cancel</button>
-      <button class="go" type="submit" data-busy="Starting…"><span>Make it again</span></button>
-    </form>
-  </div>
-  <div class="dialog" id="dlg-remove" role="alertdialog" aria-modal="true" aria-labelledby="dlg-remove-h" aria-describedby="dlg-remove-p" hidden>
-    <h3 id="dlg-remove-h">Remove this recipe?</h3>
-    <p id="dlg-remove-p"><b>{{ en.title }}</b>, its audio and its questions will be deleted, and the link you shared will stop working. This can't be undone.</p>
-    <form class="two" method="post" action="/h/{{ token }}/delete">
-      <button class="quiet" type="button" data-cancel>Keep it</button>
-      <button class="go kill" type="submit" data-busy="Removing…"><span>Remove</span></button>
-    </form>
-  </div>
-</div>
-<noscript>
-  <div class="nojs-actions">
-    <form method="post" action="/new"><input type="hidden" name="url" value="{{ r.video_url }}"><input type="hidden" name="redo" value="1"><button class="quiet" type="submit">Make it again</button></form>
-    <form method="post" action="/h/{{ token }}/delete"><button class="quiet bad" type="submit">Remove recipe</button></form>
-  </div>
-</noscript>
+{{ dialogs() }}
 <audio id="player" preload="none"></audio>
 
 {% elif remake %}
@@ -185,6 +188,7 @@
 <div class="status"><span class="badge busy">{{ icon('spinner', 'spin') }}Making it again</span></div>
 <p class="why">Watching the video afresh and replacing this recipe and its audio. The link you shared stays the same, and the current version keeps working until the new one is ready.</p>
 <section id="progress" data-token="{{ token }}" data-state="{{ st.state }}" data-started="{{ st.started or '' }}" data-remake aria-label="Progress">
+  <p class="s-clock"><span class="vh">Time so far </span><b data-elapsed>{{ st.started|elapsed }}</b> so far, usually about 3 minutes</p>
   <p class="vh" role="status" data-stage-status></p>
   {{ stage_list(stages4, cur) }}
 </section>
@@ -218,6 +222,7 @@
   <span>Open the video on YouTube</span>{{ icon('external') }}
 </a>
 {% endif %}
+{{ dialogs() }}
 
 {% else %}
 {# ---------------- first make: the pot, the clock, the stages ---------------- #}

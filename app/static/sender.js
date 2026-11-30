@@ -60,25 +60,27 @@
     });
   });
 
-  // ---------- accordion rows: <details> that open with a short slide (they open without JS too) ----------
-  if (!calm) $$('details.acc').forEach(function (d) {
-    var sum = $('summary', d), body = $('.acc-in', d), anim = null;
-    if (!sum || !body || !body.animate) return;
+  // ---------- accordion rows: <details> that open without JS; with it, the body grows open (sender.css) ----------
+  $$('details.acc').forEach(function (d) {
+    var sum = $('summary', d), body = $('.acc-in', d);
+    if (!sum || !body) return;
+    var wrap = doc.createElement('div'), clip = doc.createElement('div');
+    wrap.className = 'acc-body'; clip.className = 'acc-clip';
+    body.parentNode.insertBefore(wrap, body); wrap.appendChild(clip); clip.appendChild(body);
+    d.classList.add('js-acc');
+    if (d.open) d.classList.add('is-open');
+    var closing = null;
     sum.addEventListener('click', function (e) {
       e.preventDefault();
-      if (anim) anim.cancel();
-      var opening = !d.open;
-      if (opening) d.open = true;
-      var h = body.scrollHeight;
-      anim = body.animate(opening ? [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }]
-                                  : [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
-                          { duration: opening ? 300 : 220, easing: 'cubic-bezier(.2, .8, .2, 1)' });
-      body.style.overflow = 'hidden';
-      d.classList.toggle('closing', !opening);   // the chevron turns back as it starts to close
-      anim.onfinish = function () {
-        anim = null; body.style.overflow = ''; d.classList.remove('closing');
-        if (!opening) d.open = false;
-      };
+      clearTimeout(closing);
+      if (!d.classList.contains('is-open')) {
+        d.open = true;
+        void wrap.offsetHeight;                 // so the row starts from closed
+        d.classList.add('is-open');
+      } else {
+        d.classList.remove('is-open');
+        closing = setTimeout(function () { d.open = false; }, calm ? 0 : 330);   // after it has closed
+      }
     });
   });
 

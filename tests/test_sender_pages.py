@@ -85,7 +85,7 @@ def test_remake_state_shows_the_title_and_the_stages(site):
         assert name in page
     assert 'data-remake' in page and "Open the current recipe page" in page
     assert "Share on WhatsApp" not in page and "pot-art" not in page  # no pot: that is the first make
-    assert "data-elapsed" not in page
+    assert "data-elapsed" in page and "so far" in page  # how long it has been going
 
 
 def test_first_make_keeps_the_progress_page(site):
@@ -160,3 +160,13 @@ def test_delete_recipe_falls_back_to_unlinking_files(site, monkeypatch):
     monkeypatch.setattr(store.shutil, "rmtree", broken)
     assert store.delete_recipe(tok) is True
     assert not store.rdir(tok).exists()
+
+
+def test_a_failed_entry_can_be_removed_too(site):
+    client, _, store, _ = site
+    store.set_status("failedtok", "error", "This video doesn't look like a cooking recipe.")
+    page = client.get("/h/failedtok").text
+    assert 'data-open="remove"' in page and "Remove from the list" in page and 'action="/h/failedtok/delete"' in page
+    assert 'data-open="remake"' not in page
+    assert client.post("/h/failedtok/delete", follow_redirects=False).headers["location"] == "/?removed=1"
+    assert store.get_status("failedtok") is None

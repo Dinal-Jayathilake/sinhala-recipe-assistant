@@ -122,7 +122,8 @@
 .side-sender .rows > li + li { border-top: 1px solid var(--border); }
 .side-sender .rrow { display: grid; grid-template-columns: 48px minmax(0, 1fr) 20px; gap: 12px; align-items: center; width: 100%; min-height: 64px; padding: 12px 14px;
   text-align: left; color: var(--text); text-decoration: none; cursor: pointer; transition: background-color .12s ease; }
-.side-sender a.rrow:hover, .side-sender summary.rrow:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+/* no hover fill on rows: it squared off the sheet's round corners. The chevron darkens instead. */
+.side-sender a.rrow:hover > .chev, .side-sender summary.rrow:hover > .chev { color: var(--text); }
 .side-sender .rrow.plain { grid-template-columns: minmax(0, 1fr) 20px; min-height: 60px; }
 .side-sender .rtx { min-width: 0; display: grid; gap: 1px; }
 .side-sender .rrow b { display: block; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
@@ -139,8 +140,14 @@
 /* accordion rows: <details>, the chevron turns, the body opens underneath (sender.js adds the slide) */
 .side-sender details.acc > summary { list-style: none; }
 .side-sender details.acc > summary::-webkit-details-marker { display: none; }
-.side-sender details.acc[open]:not(.closing) > summary > .chev { transform: rotate(90deg); }
+.side-sender details.acc[open]:not(.js-acc) > summary > .chev, .side-sender details.acc.is-open > summary > .chev { transform: rotate(90deg); }
 .side-sender .acc-in { padding: 2px 14px 14px; display: grid; gap: 12px; }
+/* with JavaScript the body opens by growing a grid row from 0 to its own height: one smooth move, no measured heights */
+.side-sender .acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .32s var(--s-ease); }
+.side-sender .acc.is-open > .acc-body { grid-template-rows: 1fr; }
+.side-sender .acc-clip { overflow: hidden; min-height: 0; opacity: 0; transition: opacity .2s ease; }
+.side-sender .acc.is-open > .acc-body > .acc-clip { opacity: 1; transition: opacity .28s ease .06s; }
+@media (prefers-reduced-motion: reduce) { .side-sender .acc-body, .side-sender .acc-clip { transition: none; } }
 .side-sender .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font: 700 12px/1 var(--f-en); letter-spacing: .05em; text-transform: uppercase; color: var(--text-2);
   padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 .side-sender .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
@@ -174,7 +181,8 @@
 .side-sender .qa .tr { color: var(--text-2); font-size: 13px; margin-bottom: 4px; }
 
 /* ---------- a recipe: header, badges, the send card ---------- */
-.side-sender .r-head { display: grid; gap: 4px; }
+/* one column at every width: the Sinhala title sits under the English one (app.css's older two-column rule is undone) */
+.side-sender .r-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; align-items: start; }
 .side-sender .r-si { margin: 0; color: var(--text-2); font-weight: 600; font-size: 15px; }
 .side-sender .status { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
 .side-sender .badge { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--pill); background: var(--surface-2);
@@ -213,7 +221,10 @@ html.sheet-open { overflow: hidden; }
 
 /* ---------- stages: a first make and "Making it again" ---------- */
 .side-sender .stages { list-style: none; margin: 0; padding: 4px 0; background: var(--surface); border-radius: 20px; }
-.side-sender .stage { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; padding: 12px 16px; color: var(--text-2); transition: color .2s ease; }
+.side-sender .stage { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; padding: 12px 16px; border-top: 0; color: var(--text-2); transition: color .2s ease; }
+.side-sender .stages { margin-top: 0; }
+.side-sender .stage-name { padding-top: 0; }
+.side-sender .s-clock { margin: 0 4px 8px; color: var(--text-2); font-size: 15px; } .side-sender .s-clock b { color: var(--text); font-variant-numeric: tabular-nums; }
 .side-sender .stage-name { display: grid; font-weight: 700; }
 .side-sender .stage-note { font-size: 14px; font-weight: 500; }
 .side-sender .stage-mark { width: 28px; height: 28px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--border-control); display: grid; place-items: center; color: var(--on-accent);
@@ -223,7 +234,7 @@ html.sheet-open { overflow: hidden; }
 .side-sender .stage.is-now .stage-mark { box-shadow: none; color: var(--accent); }
 .side-sender .stage.is-now .stage-mark .i { width: 24px; height: 24px; stroke-width: 2.5; }
 .side-sender .stage.is-done { color: var(--text); }
-.side-sender .stage.is-done .stage-mark { background: var(--accent); box-shadow: none; }
+.side-sender .stage.is-done .stage-mark { background: var(--accent); box-shadow: none; color: var(--on-accent); }   /* a white tick on the green */
 
 /* the first make: the pot and a hand-written clock */
 .side-sender .first-make { display: grid; gap: 16px; }
