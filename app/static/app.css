@@ -424,7 +424,7 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 /* ================= shared components (the cook's page; the sender's pages may reuse them) ================= */
 /* app bar: back on the left, where you are in the middle, switches on the right */
 .appbar { position: sticky; top: 0; z-index: 20; background-color: var(--bg); }
-.appbar-in { max-width: 40rem; margin: 0 auto; display: grid; grid-template-columns: var(--ctl-lg) minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2); padding: 10px max(var(--sp-2), calc(var(--gutter) - 8px)) 6px; }
+.appbar-in { max-width: 40rem; margin: 0 auto; display: grid; grid-template-columns: var(--ctl-lg) minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2); padding: 10px max(10px, calc(var(--gutter) - 8px)) 6px; }
 .appbar-end { display: flex; align-items: center; justify-content: flex-end; gap: var(--sp-1); min-width: var(--ctl-lg); }
 .icon-btn { width: var(--ctl-lg); height: var(--ctl-lg); flex: none; display: grid; place-items: center; border-radius: 50%; color: var(--text); touch-action: manipulation; transition: background-color var(--d1) ease, transform var(--d1) ease; }
 .icon-btn .i { width: 22px; height: 22px; }
@@ -443,7 +443,9 @@ main.wrap > * + * { margin-top: var(--sp-4); }
 .langsw a { position: relative; z-index: 1; width: 44px; height: 36px; display: grid; place-items: center; border-radius: var(--pill); font: 700 13px/1 var(--f-en); color: var(--text-2); text-decoration: none; transition: color var(--d2) ease; }
 .langsw a[lang="si"] { font-family: var(--f-si); }
 .langsw[data-lang="si"] a[lang="si"], .langsw[data-lang="en"] a[lang="en"] { color: var(--bg); }
-.appbar .theme-toggle { width: 40px; height: 40px; }
+/* the same control as on the sender pages: 48px round, a 22px icon in the text colour */
+.appbar .theme-toggle { color: var(--text); }
+.appbar .theme-toggle .i { width: 22px; height: 22px; }
 
 /* one audio player, the same everywhere: a round play button, what it plays, a seek line */
 .player { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0 var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-4) var(--sp-2) var(--sp-3); border-radius: 20px; background-color: var(--surface); }
