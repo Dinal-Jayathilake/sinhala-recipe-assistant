@@ -354,7 +354,7 @@ STATE_LABELS = {
     "watching": "Watching the video",
     "adapting": "Writing the Sinhala",
     "voicing": "Recording audio",
-    "done": "Ready to send",
+    "done": "Ready to share",
     "error": "Didn't work",
 }
 
