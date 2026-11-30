@@ -18,6 +18,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.gzip import GZipMiddleware
 
 from . import store
+from .english import english_view
+from .units import step_flags
 
 STATIC = Path(__file__).resolve().parent / "static"
 FONT_VERSION = "3"  # bump when a file in static/fonts changes (app.css uses the same ?v=)
@@ -383,7 +385,7 @@ def install(app, tpl) -> None:
     env.filters.update(ago=ago, elapsed=elapsed, seconds_en=seconds_en, minutes_en=minutes_en, minutes_si=minutes_si,
                        usd=usd)
     env.globals.update(icon=icon, sprite=sprite, seek_bar=seek_bar, clip_seconds=clip_seconds, theme_toggle=theme_toggle, doodles=doodles, pot_art=pot_art, asset=asset, font=font,
-                       video_id_for=video_id_for,
+                       video_id_for=video_id_for, english_view=english_view, step_flags=step_flags,
                        state_label=lambda s: STATE_LABELS.get(s, s or "Unknown"),
                        CHEF_ICONS=CHEF_ICONS, SENDER_ICONS=SENDER_ICONS)
 

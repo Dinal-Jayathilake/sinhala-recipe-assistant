@@ -41,3 +41,10 @@ A live answer showed the model's JSON after the Sinhala text ("... Format strict
 * An answer with English words, JSON or letters of another script is asked again once, and the cleaner of the two is kept.
 * `heard_si` is what the cook typed or what the transcription heard. The model's paraphrase ("you are asking ...") is no longer shown.
 * The spoken answer must carry the written answer's numbers. In one test the text said 1 3/4 litres and the speech said "one and a quarter"; when they differ, the written answer is read instead.
+
+## Update, 30 Nov 2026: an English translation of every answer
+Testers who don't read Sinhala could not tell whether an answer was right. The answer schema now has a third field, `answer_en`: a plain, faithful English translation of `answer_si`, with the same numbers. It is returned by `/r/{token}/ask` and stored with the question in `qa.json`, so a page can show it next to the Sinhala.
+* Only `answer_si` and `speech_si` are checked for English, JSON and other scripts. English in `answer_en` is expected and never causes the second attempt.
+* `answer_en` is optional: a missing or empty translation is fine and is stored as `""`. A translation that holds JSON is dropped rather than retried (`answer_en_dropped`), since it isn't worth another call.
+* Answers stored before this have no `answer_en`; readers use `.get("answer_en", "")`.
+* The translation comes from the same call, so it costs a few output tokens and no extra time. It is the model's own reading of its answer, not an independent check.

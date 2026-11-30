@@ -32,6 +32,8 @@ Answer like a helpful person standing next to him in the kitchen:
 - Write ONLY in Sinhala script (loanwords transliterated, e.g. ඕවන්, බටර්). Write units as Sinhala words like the recipe does (ග්‍රෑම් 380, මිලි ලීටර් 150, කිලෝ 1), not g, ml or kg. Only °C may stay as a symbol.
 
 answer_si is the answer for reading (digits allowed). speech_si is the same answer as natural speech for a voice to read: no brackets or symbols, and exactly the same numbers as answer_si, written as digits (fractions too: 3/4, 1 1/2, never as words) with the unit word before them, e.g. ග්‍රෑම් 140ක්, තේ හැඳි 3/4ක්.
+
+answer_en is a plain, faithful English translation of answer_si, for a helper who doesn't read Sinhala to check the answer. Translate, don't add or drop anything: the same numbers, with units as English words or g, ml, kg, °C. Plain text only. The Sinhala-only rules above apply to answer_si and speech_si, not to answer_en.
 """
 
 UNIT_SI = {"g": "ග්‍රෑම්", "kg": "කිලෝ", "ml": "මිලි ලීටර්", "l": "ලීටර්", "cm": "සෙන්ටිමීටර්",
@@ -184,6 +186,8 @@ def _recipe_context(recipe: dict) -> str:
 class Answer(BaseModel):
     answer_si: str = Field(description="the answer for reading, in Sinhala script; digits allowed")
     speech_si: str = Field(description="the same answer as natural Sinhala speech for a voice to read")
+    answer_en: str = Field("", description="a plain, faithful English translation of answer_si, same numbers; "
+                                           "for a helper who can't read Sinhala")
 
 
 def _run_tool(scaler, call) -> dict:
@@ -237,9 +241,10 @@ def salvage(raw: str) -> dict:
         except json.JSONDecodeError:
             continue
         if isinstance(obj, dict) and isinstance(obj.get("answer_si"), str) and obj["answer_si"].strip():
-            return {"answer_si": obj["answer_si"], "speech_si": str(obj.get("speech_si") or obj["answer_si"])}
+            return {"answer_si": obj["answer_si"], "speech_si": str(obj.get("speech_si") or obj["answer_si"]),
+                    "answer_en": str(obj.get("answer_en") or "")}
     out = {}
-    for k in ("answer_si", "speech_si"):
+    for k in ("answer_si", "speech_si", "answer_en"):
         m = re.search(_FIELD % k, raw, re.S)
         if m:
             try:
@@ -248,10 +253,20 @@ def salvage(raw: str) -> dict:
                 out[k] = m.group(1)
     if out.get("answer_si", "").strip():
         out.setdefault("speech_si", out["answer_si"])
+        out.setdefault("answer_en", "")
         return out
     text = re.split(r"\{|```|\bjson\b", raw, maxsplit=1, flags=re.I)[0]
     text = re.sub(r"(?:[\s:,-]*[A-Za-z]+)+[\s:,.-]*$", "", text).strip()  # "... Format strictly as" before the JSON
     return {"answer_si": text, "speech_si": text} if text else {}
+
+
+def clean_en(text) -> str:
+    """The English translation, or "" when there is none or it holds JSON (a missing translation is fine; JSON
+    shown to a tester is not)."""
+    text = str(text or "").strip()
+    if re.search(r'[{}]|```|"(?:answer|speech)_(?:si|en)"', text):
+        return ""
+    return text
 
 
 def _tidy(text: str) -> str:
@@ -272,7 +287,8 @@ def speech_for(out: dict) -> str:
 
 
 def problems(out: dict) -> set[str]:
-    """Anything in the answer that isn't plain Sinhala: JSON, English words, other scripts."""
+    """Anything in the answer that isn't plain Sinhala: JSON, English words, other scripts. Only answer_si and
+    speech_si are policed: answer_en is English on purpose, and is cleaned by clean_en instead."""
     if not out.get("answer_si", "").strip():
         return {"empty answer"}
     return script_problems(out["answer_si"]) | script_problems(out.get("speech_si", ""))
@@ -299,7 +315,11 @@ def answer(recipe: dict, *, text: Optional[str] = None, audio: Optional[bytes] =
             if attempt or best:
                 break
             raise
+        en = out.pop("answer_en", "")
         out = {k: _tidy(v) for k, v in out.items()}
+        out["answer_en"] = clean_en(en)
+        if en and not out["answer_en"]:
+            obs.event("answer_en_dropped", level=logging.WARNING, attempt=attempt + 1)
         bad = problems(out)
         if best is None or len(bad) < len(best[1]):
             best = (out, bad, model, scaled)

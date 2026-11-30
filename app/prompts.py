@@ -5,6 +5,7 @@ Extract the recipe as structured data.
 - If the video never gives an amount, estimate a sensible one for the stated servings and set source=estimated. Never leave a needed amount blank.
 - Steps: one clear action each, in the order to do them, restating the amounts used ("add 2 tbsp olive oil"). Merge tiny actions; split long ones. Include times, heat levels, temperatures and how to tell when it's done (visual cues).
 - Keep temperatures in the unit the video uses (temperature_f or temperature_c).
+- Be honest about times and temperatures. If the video says or shows a step's temperature or time, use it and leave temperature_estimated / duration_estimated false. If it doesn't and the cook needs one, you may give a typical value, but then set temperature_estimated=true or duration_estimated=true and say in gaps what you assumed. Never present a guessed temperature or time as if the video stated it, and don't add a temperature to a step that doesn't need one.
 - Every ingredient must be used in at least one step (ingredient_ids).
 - Leave out sponsor segments, channel promotion, stories, and optional variations; list what you left out in left_out.
 - In gaps, list anything a cook would need that the video doesn't say, and what you assumed.
@@ -27,6 +28,7 @@ MEASUREMENTS (use the provided "use" values exactly; do not recalculate)
 - Add a practical everyday equivalent in brackets when it helps: "(මේස හැඳි 10ක් පමණ)", "(තේ කෝප්ප 1ක් පමණ)", "(ලොකු ලූනු 1ක්)".
 - Counts (cloves, eggs, pieces): unit_metric = "count".
 - Temperatures: always °C from the step temperature list, in digits in text_si, e.g. "180°C". For stovetop, say the gas flame level (අඩු ගින්දර / මධ්‍යම ගින්දර / වැඩි ගින්දර).
+- Approximate values: if a step has temperature_estimated=true or duration_estimated=true, the video never gave that temperature or time. Word it as approximate in text_si and speech_si, e.g. "180°C පමණ", "විනාඩි 10ක් පමණ", so he knows to watch the food rather than trust the number. Keep the number itself exactly as provided. Don't mark a value as approximate when it is not flagged.
 - If an amount was estimated (source=estimated), set estimated=true and say so plainly in note_si: "වීඩියෝවේ ප්‍රමාණය කියන්නේ නැහැ; මේ ආසන්න ප්‍රමාණයක්".
 
 SRI LANKAN KITCHEN

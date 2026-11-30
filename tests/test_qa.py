@@ -320,3 +320,59 @@ def test_clip_links_change_when_a_recipe_is_made_again(web):
     assert web.with_fresh_audio(tok, recipe)["audio"]["steps"]["1"] == "step-1.mp3?v=2000"
     assert recipe["audio"]["intro"] == "intro.mp3"  # the stored recipe is left alone
     assert web.with_fresh_audio(tok, {"sinhala": {}}) == {"sinhala": {}}
+
+
+# ---------- English translation of the answer, for helpers who don't read Sinhala ----------
+
+def test_english_translation_is_returned_and_does_not_cause_a_retry(monkeypatch):
+    seen = fake_model(monkeypatch, Reply(parsed=qa.Answer(
+        answer_si="කඩල ග්‍රෑම් 250ක් ගන්න.", speech_si="කඩල ග්‍රෑම් 250ක් ගන්න.",
+        answer_en="Take 250 g of chickpeas (Hummus base).")))
+    out = qa.answer(RECIPE, text="කඩල කීයද?")
+    assert len(seen) == 1  # English in answer_en is expected, not a reason to ask again
+    assert out["answer_en"] == "Take 250 g of chickpeas (Hummus base)."  # English glosses are not stripped here
+    assert "answer_en" in qa.Answer.model_json_schema()["properties"]
+    assert "answer_en" in qa.SYSTEM
+
+
+def test_english_translation_with_json_is_dropped_without_a_retry(monkeypatch):
+    seen = fake_model(monkeypatch, Reply(parsed=qa.Answer(
+        answer_si="ඔව්.", speech_si="ඔව්.", answer_en='Yes. {"answer_si": "ඔව්."}')))
+    out = qa.answer(RECIPE, text="හරිද?")
+    assert len(seen) == 1 and out["answer_en"] == "" and out["answer_si"] == "ඔව්."
+
+
+def test_missing_english_translation_is_fine(monkeypatch):
+    fake_model(monkeypatch, Reply(parsed=qa.Answer(answer_si="ඔව්.", speech_si="ඔව්.")))
+    assert qa.answer(RECIPE, text="හරිද?")["answer_en"] == ""
+    fake_model(monkeypatch, Reply(text="ඔව්, හරි."))  # plain text, no JSON at all
+    assert qa.answer(RECIPE, text="හරිද?")["answer_en"] == ""
+
+
+def test_salvage_keeps_the_english_translation():
+    raw = 'Here: {"answer_si": "තෙල් දාන්න", "speech_si": "තෙල් දාන්න", "answer_en": "Add oil"}'
+    assert qa.salvage(raw)["answer_en"] == "Add oil"
+    assert qa.salvage('{"answer_si": "තෙල් දාන්න", "answer_en": "Add oil", "speech_si": "තෙල්')["answer_en"] == "Add oil"
+    assert qa.salvage('{"answer_si": "තෙල් දාන්න"}')["answer_en"] == ""
+
+
+def test_ask_returns_and_stores_the_english_translation(web, monkeypatch):
+    web, store, tok = web
+    store.save_recipe(tok, RECIPE)
+    fake_model(monkeypatch, Reply(parsed=qa.Answer(answer_si="ඔව්.", speech_si="ඔව්.", answer_en="Yes.")))
+    monkeypatch.setattr(web, "ensure_qa_audio", lambda *a: threading.Event())
+    from fastapi.testclient import TestClient
+    r = TestClient(web.app).post(f"/r/{tok}/ask", data={"text": "හරිද?"})
+    assert r.status_code == 200 and r.json()["answer_en"] == "Yes."
+    assert store.qa_log(tok)[-1]["answer_en"] == "Yes."
+
+
+def test_answers_stored_before_the_translation_still_work(web, monkeypatch):
+    web, store, tok = web
+    store.add_qa(tok, {"heard_si": "පළමු ප්‍රශ්නය", "answer_si": "පළමු උත්තරය", "speech_si": "පළමු උත්තරය"})
+    assert [q["answer_si"] for q in web.good_answers(tok)] == ["පළමු උත්තරය"]
+    seen = fake_model(monkeypatch, Reply(parsed=qa.Answer(answer_si="ඔව්.", speech_si="ඔව්.", answer_en="Yes.")))
+    out = qa.answer(RECIPE, text="හරිද?", history=web.good_answers(tok))
+    assert out["answer_en"] == "Yes." and len(seen[0]["contents"]) == 5  # the old answer is history
+    from fastapi.testclient import TestClient
+    assert TestClient(web.app).get(f"/r/{tok}").status_code == 200

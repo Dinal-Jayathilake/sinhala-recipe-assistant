@@ -107,10 +107,38 @@ def conversion_table(extraction) -> dict:
         }
     temps = {}
     for s in extraction.steps:
-        # Fahrenheit first: the extractor sometimes fills both, and its own Celsius is unrounded (425 F -> 218 C),
-        # which no oven dial shows.
-        if s.temperature_f is not None:
-            temps[s.n] = f_to_c(s.temperature_f)
-        elif s.temperature_c is not None:
-            temps[s.n] = int(s.temperature_c)
+        c = step_temp_c(s.temperature_f, s.temperature_c)
+        if c is not None:
+            temps[s.n] = c
     return {"ingredients": ing, "step_temperatures_c": temps}
+
+
+def step_temp_c(temperature_f: Optional[float], temperature_c: Optional[float]) -> Optional[int]:
+    """The °C the cook is told for a step. Fahrenheit first: the extractor sometimes fills both, and its own Celsius
+    is unrounded (425 F -> 218 C), which no oven dial shows."""
+    if temperature_f is not None:
+        return f_to_c(temperature_f)
+    if temperature_c is not None:
+        return int(temperature_c)
+    return None
+
+
+def step_flags(recipe: dict) -> dict:
+    """Per step of a stored recipe: the °C the cook is told, the time, and whether the video never gave them.
+
+    {n: {"temp_c": int|None, "temp_estimated": bool, "duration_minutes": float|None, "duration_estimated": bool}}.
+    Recipes stored before the flags existed have no *_estimated keys: they read as False (not known to be a guess).
+    A flag is only True when there is a value it applies to.
+    """
+    out = {}
+    for s in (recipe.get("english") or {}).get("steps") or []:
+        try:
+            n = int(s["n"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        temp = step_temp_c(s.get("temperature_f"), s.get("temperature_c"))
+        dur = s.get("duration_minutes")
+        out[n] = {"temp_c": temp, "temp_estimated": bool(s.get("temperature_estimated")) and temp is not None,
+                  "duration_minutes": float(dur) if dur is not None else None,
+                  "duration_estimated": bool(s.get("duration_estimated")) and dur is not None}
+    return out

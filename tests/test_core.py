@@ -117,3 +117,35 @@ def test_scale_recipe_is_arithmetic_not_guesswork():
     out = make_scaler(r)(12)
     amounts = [row["amount"] for row in out["ingredients"]]
     assert amounts == ["ග්‍රෑම් 500", "ලීටර් 2", "තේ හැඳි 1"]
+
+
+# ---------- step temperatures and times the video never gave ----------
+
+def test_step_flags_mark_guessed_temperatures_and_times():
+    from app.units import step_flags
+    e = extraction()
+    e.steps[0].temperature_c, e.steps[0].temperature_estimated = 176, True  # both filled: °F wins, rounded to 5
+    e.steps.append(Step(n=2, text="Bake", temperature_c=180, duration_minutes=10, duration_estimated=True))
+    flags = step_flags({"english": e.model_dump(mode="json")})
+    assert flags[1] == {"temp_c": 175, "temp_estimated": True, "duration_minutes": None, "duration_estimated": False}
+    assert flags[2] == {"temp_c": 180, "temp_estimated": False, "duration_minutes": 10.0, "duration_estimated": True}
+    assert conversion_table(e)["step_temperatures_c"] == {1: 175, 2: 180}  # same numbers the checks use
+
+
+def test_old_recipes_without_the_flags_read_as_not_estimated():
+    from app.units import step_flags
+    old = {"english": {"steps": [{"n": 1, "text": "Preheat", "temperature_f": 425, "temperature_c": 218},
+                                 {"n": 2, "text": "Stir", "duration_minutes": 2}]}}
+    assert step_flags(old) == {
+        1: {"temp_c": 220, "temp_estimated": False, "duration_minutes": None, "duration_estimated": False},
+        2: {"temp_c": None, "temp_estimated": False, "duration_minutes": 2.0, "duration_estimated": False}}
+    assert step_flags({}) == {}
+    s = Step.model_validate(old["english"]["steps"][0])
+    assert s.temperature_estimated is False and s.duration_estimated is False
+
+
+def test_an_approximate_temperature_still_passes_the_number_check():
+    e = extraction()
+    e.steps[0].temperature_estimated = True
+    r = recipe_si(step_text="ඕවන් එක 175°C පමණ ට රත් කරන්න.", step_speech="ඕවන් එක අංශක 175ක් පමණට රත් කරන්න.")
+    assert checks.run_all(e, r, conversion_table(e)) == []

@@ -50,5 +50,6 @@ app/units.py      deterministic unit conversion
 app/numbers_si.py digits -> Sinhala number words for speech
 app/voice.py      Gemini TTS, per-step MP3s
 app/qa.py         follow-up questions (voice/text), scale_recipe tool
+app/english.py    English view of a stored recipe, for checking it (ADR-0015)
 app/web.py        FastAPI app: sender's side (password) + chef's page (share link)
 ```

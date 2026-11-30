@@ -86,6 +86,7 @@ a bare `log.info(...)` or `print()` is added).
 | `question_not_heard` | INFO | the recording was too short or unclear | `reason`, `seconds` |
 | `question_failed` | ERROR | answering crashed | `seconds`, `error` |
 | `answer_not_clean` | WARNING | an answer had English or JSON in it and was asked again | `problems` |
+| `answer_en_dropped` | WARNING | the answer's English translation held JSON, so it was left out (no retry) | `attempt` |
 | `answer_speech_numbers_differ` | WARNING | the spoken answer's numbers differed, so the written one is read | |
 | `answer_audio_failed` | ERROR | the answer's voice could not be made | `error` |
 | `answer_audio_usage_not_saved` | ERROR | the voice was made but its base data could not be stored | `error` |

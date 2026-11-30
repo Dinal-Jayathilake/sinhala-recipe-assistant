@@ -345,7 +345,7 @@ async def ask(token: str, text: str = Form(""), audio_file: UploadFile | None = 
     obs.event("question_answered", question=qid, seconds=round(time.time() - t0, 2), model=ans.get("model"),
               scaled=bool(ans.get("scaled")))
     return {"id": qid, "heard_si": ans.get("heard_si", ""), "answer_si": ans["answer_si"],
-            "audio": f"/r/{token}/qa/{qid}.mp3"}
+            "answer_en": ans.get("answer_en") or "", "audio": f"/r/{token}/qa/{qid}.mp3"}
 
 
 @app.get("/r/{token}/qa/{qid}.mp3")

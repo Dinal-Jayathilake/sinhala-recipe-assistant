@@ -35,8 +35,12 @@ class Step(BaseModel):
     text: str = Field(description="one clear action in English, with its amounts restated")
     ingredient_ids: list[str] = Field(default_factory=list, description="ids of ingredients used in this step")
     duration_minutes: Optional[float] = None
+    duration_estimated: bool = Field(False, description="true when the video neither says nor shows this step's time "
+                                     "and duration_minutes is a typical value you supplied; false when the video gives it")
     temperature_f: Optional[float] = Field(None, description="oven/oil temperature in Fahrenheit if given in F")
     temperature_c: Optional[float] = Field(None, description="temperature in Celsius if given in C")
+    temperature_estimated: bool = Field(False, description="true when the video neither says nor shows this step's "
+                                        "temperature and you supplied a typical one; false when the video gives it")
     heat_level: Optional[str] = Field(None, description="stovetop heat: low, medium-low, medium, medium-high, high")
     visual_cue: Optional[str] = Field(None, description="how to tell it is done, as shown or said in the video")
 
